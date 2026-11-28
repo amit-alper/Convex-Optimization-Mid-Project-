@@ -1,7 +1,8 @@
-"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline."""
+"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline, optimizers."""
 
 import sys
 import unittest
+from time import perf_counter
 from unittest.mock import Mock
 
 import numpy as np
@@ -16,6 +17,9 @@ from core import weights
 from core.budget import Budget, QuietBudget
 from core.derivatives import Model
 from core.pipeline import solve
+from optimizers.bb_pgd import bb_pgd, run_bb_pgd
+from optimizers.gnc import gnc, run_gnc
+from optimizers.weighted_lm import run_weighted_lm, weighted_lm
 
 
 INSTANCES = sorted(path.name for path in (COURSE / "public").glob("*.npz"))
@@ -128,6 +132,55 @@ class PipelineTests(unittest.TestCase):
         param = load("A_1.npz")
         x, _ = solve(param, 5, lambda model, max_time: 1 / 0)
         np.testing.assert_array_equal(x, problem.project(param.x0, param))
+
+
+class OptimizerTests(unittest.TestCase):
+    def test_weighted_lm_decreases_the_weighted_cost_with_both_linear_solvers(self):
+        param = load("D_1.npz")
+        model = Model(param)
+        x = problem.project(param.x0, param)
+        rule = weights.w_for_loss(param.loss, param.delta)
+        start = model.objective(x)
+        for linear in ("direct", "cg"):
+            budget = Budget(model, 60)
+            y = weighted_lm(model, x, rule, budget, max_iters=5, linear=linear)
+            self.assertLess(model.objective(y), start, linear)
+            self.assertLessEqual(param.violation(y), 0)
+            self.assertEqual(budget.best_f, model.objective(y))      # each accepted step is offered
+
+    def test_gnc_ends_at_mu_one_and_returns_weights_in_unit_interval(self):
+        param = load("D_1.npz")
+        model = Model(param)
+        budget = Budget(model, 4)
+        x, w = gnc(model, problem.project(param.x0, param), budget, 2 * param.delta)
+        self.assertEqual(w.shape, (len(param.dist),))
+        self.assertTrue(np.all((w >= 0) & (w <= 1)))
+        self.assertTrue(any("mu=1" in tag for _, tag, _ in budget.log))
+        self.assertLessEqual(param.violation(x), 0)
+
+    def test_bb_pgd_decreases_the_objective_monotonically(self):
+        param = load("A_1.npz")
+        model = Model(param)
+        budget = Budget(model, 60)
+        x = bb_pgd(model, param.x0, budget, max_iters=200, offer_every=1)
+        values = [f for _, _, f in budget.log]
+        self.assertTrue(np.all(np.diff(values) <= 0))
+        self.assertLess(model.objective(x), model.objective(problem.project(param.x0, param)))
+
+    def test_run_functions_follow_the_optimizer_convention(self):
+        param = load("A_1.npz")
+        original_x0 = param.x0.copy()
+        start = problem.project(np.full((param.n, param.q), 0.5), param)
+        for run in (run_weighted_lm, run_gnc, run_bb_pgd):
+            record = Mock()
+            started = perf_counter()
+            x = run(param, 1.0, x0=start, record=record)
+            self.assertLess(perf_counter() - started, 1.0, run.__name__)
+            self.assertEqual(x.shape, (param.n, param.q))
+            self.assertLessEqual(param.violation(x), 0)
+            self.assertLess(problem.objective(x, param), problem.objective(start, param), run.__name__)
+            self.assertGreaterEqual(record.call_count, 2)
+            np.testing.assert_array_equal(param.x0, original_x0)
 
 
 if __name__ == "__main__":
