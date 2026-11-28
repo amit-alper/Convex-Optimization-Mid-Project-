@@ -5,8 +5,10 @@ Each experiment answers one question. Its code and write-up live here; its outpu
 
 ```
 experiments/NN-name/
-    README.md      question, process, result, conclusion, and which process made each output file
-    run.py         reproduces every output (run from the repository root)
+    README.md      question; per part: process, outputs (which process made each file), result;
+                   then the conclusion
+    run.py         runs every part (--only PART for one, --plot-only to redraw)
+    <part>.py      one part: measures, writes tables, draws figures
 results/NN-name/
     tables/        numbers: CSV and Markdown (plus saved positions .npy/.npz for redrawing)
     figures/       PNG; each title names the experiment, and its subtitle names the process and budget
@@ -34,24 +36,22 @@ Older loose outputs were moved to `results/archive/` (not tracked).
 ## Run
 
 ```sh
-python -B experiments/NN-name/run.py              # recompute and redraw
-python -B experiments/NN-name/run.py --plot-only  # redraw from results/NN-name/tables/
+python -B experiments/NN-name/run.py                   # recompute and redraw every part
+python -B experiments/NN-name/run.py --only PART       # one part
+python -B experiments/NN-name/run.py --plot-only       # redraw from results/NN-name/tables/
 python -B experiments/flowcharts.py                # redraw every process flow chart
 ```
 
-Every experiment has `results/NN-name/figures/process.png`, a flow chart of its process (in the
+Every experiment has `results/NN-name/figures/process.png`, a flow chart of its process with one
+section per part (in the
 spirit of AlphaFold's architecture figure): box color is the step type, a dashed frame with a
 return arrow is a repeated block, and each branch ends in the files it writes.
 
 ## Index
 
-| Experiment | Question | Answer |
-|---|---|---|
-| [01-graph-structure](01-graph-structure/README.md) | What do triangles and connectivity say, and how do the baselines fit? | Flagged edges track the wrong-distance rate; baselines leave far too many edges unfit |
-| [02-outlier-ensemble](02-outlier-ensemble/README.md) | Do several detectors beat one? | Yes, on edges too long to be correct |
-| [03-weight-sweep](03-weight-sweep/README.md) | Do the weight floor, power, and cycle count matter? | Barely |
-| [04-recycling-ablation](04-recycling-ablation/README.md) | Which part of trust_recycle helps? | The trusted MDS start, not the weighted cycles |
-| [05-milestone2-benchmark](05-milestone2-benchmark/README.md) | Do the new solvers beat the baselines as graded? | trusted_mds_lm beats both on every B-D instance at 20 s |
-| [06-fold-strain](06-fold-strain/README.md) | Where are the remaining errors? | Regional on C and B, scattered on D |
-| [07-a-optimality](07-a-optimality/README.md) | Can type A still improve? | No: we already reach the best of 300 restarts |
-| [08-edge-pruning](08-edge-pruning/README.md) | Does removing suspect edges during the optimization help, without the trusted start? | A little from x0 (about 2%), not from MDS; re-scoring rounds are unstable |
+| Experiment | Parts | Question | Answer |
+|---|---|---|---|
+| [01-graph-and-outliers](01-graph-and-outliers/README.md) | graph_structure, outlier_ensemble | What do the distances say about wrong edges, and can detectors find them? | Triangle flags track the wrong-distance rate; the ensemble beats any single detector |
+| [02-refinement-ablations](02-refinement-ablations/README.md) | weight_sweep, recycling, edge_pruning | Do weights, recycling, or pruning during the optimization help? | Only a few percent; the trusted start is the gain |
+| [03-benchmark-and-layouts](03-benchmark-and-layouts/README.md) | benchmark, fold_strain | As graded, do we beat both baselines, and where are the errors? | trusted_mds_lm never loses at 20 s; errors are regional on B and C |
+| [04-a-optimality](04-a-optimality/README.md) | (one) | Can type A still improve? | No: we already reach the best of 300 restarts |

@@ -1,11 +1,11 @@
 """Process flow charts, one per experiment, in the spirit of AlphaFold's architecture figure.
 
-Each chart shows what the experiment's run.py does, step by step, and which file each branch
-writes. Box color is the step type (legend at the bottom); a dashed frame with a return arrow is
+Each chart shows what the experiment does, one section per part (<part>.py), step by step, and
+which file each branch writes. Box color is the step type (legend at the bottom); a dashed frame with a return arrow is
 a repeated block (recycling). Output: results/NN-name/figures/process.png.
 
     python -B experiments/flowcharts.py          # all experiments
-    python -B experiments/flowcharts.py 04 08    # only these
+    python -B experiments/flowcharts.py 02 04    # only these
 """
 
 import sys
@@ -27,8 +27,10 @@ KINDS = {  # kind: (color, legend label)
     "file": (AQUA, "saved output"),
 }
 WIDTH = 3.0          # box width in chart units
-STEP = 3.6           # horizontal distance between columns
-UNIT = 0.62          # inches per chart unit
+STEP = 2.75          # horizontal distance between columns
+ROW = 0.72           # vertical scale of the row positions
+SHRINK = 0.8         # box width scale
+UNIT = 0.5           # inches per chart unit
 
 
 def tint(color, amount=0.84):
@@ -40,26 +42,49 @@ class Chart:
     def __init__(self, title, subtitle):
         self.title, self.subtitle = title, subtitle
         self.boxes, self.arrows, self.frames, self.loops, self.notes = {}, [], [], [], []
+        self.headers, self.prefix, self.cursor = [], "", 0.0
+
+    def k(self, key):
+        return self.prefix + key
+
+    def part(self, label, build):
+        """Add one part below the previous ones; build(chart) lays it out in its own coordinates."""
+        first, first_note = len(self.boxes), len(self.notes)
+        loops = len(self.loops)
+        self.prefix = f"p{len(self.headers)}:"
+        build(self)
+        keys = list(self.boxes)[first:]
+        _, low, _, high = self.bounds(keys, pad=0)
+        shift = self.cursor - (high + 0.6)
+        for key in keys:
+            self.boxes[key]["y"] += shift
+        self.notes[first_note:] = [(x, y + shift, t) for x, y, t in self.notes[first_note:]]
+        self.headers.append((self.cursor + 0.35, label))
+        self.cursor = low + shift - 0.4 - 0.6 * (len(self.loops) > loops) - 0.9
 
     def box(self, key, col, row, title, detail="", kind="solve", width=WIDTH):
+        if kind == "file":
+            width = max(width, 3.3)
+        width *= SHRINK
         lines = detail.count("\n") + 1 if detail else 0
-        height = 0.55 + 0.3 * lines
-        self.boxes[key] = dict(x=col * STEP, y=row, w=width, h=height, title=title, detail=detail,
+        height = 0.42 + 0.25 * lines
+        self.boxes[self.k(key)] = dict(x=col * STEP, y=row * ROW, w=width, h=height, title=title, detail=detail,
                                kind=kind)
 
     def arrow(self, a, b, label=None, elbow=False):
-        self.arrows.append((a, b, label, elbow))
+        self.arrows.append((self.k(a), self.k(b), label, elbow))
 
     def frame(self, keys, label):
-        self.frames.append((keys, label))
+        self.frames.append(([self.k(key) for key in keys], label))
 
     def loop(self, keys, label):
         """A repeated block: dashed frame plus a return arrow from the last box to the first."""
+        keys = [self.k(key) for key in keys]
         self.frames.append((keys, None))
         self.loops.append((keys, label))
 
     def note(self, col, row, text):
-        self.notes.append((col * STEP, row, text))
+        self.notes.append((col * STEP, row * ROW, text))
 
     # geometry -------------------------------------------------------------------------------
     def edge_point(self, key, side):
@@ -77,11 +102,12 @@ class Chart:
     def draw(self, path):
         x0, y0, x1, y1 = self.bounds(list(self.boxes), pad=0.5)
         used = [k for k in KINDS if any(b["kind"] == k for b in self.boxes.values())]
-        legend_width = sum(0.9 + 0.12 * len(KINDS[k][1]) for k in used)
+        legend_width = sum(0.8 + 0.115 * len(KINDS[k][1]) for k in used)
         self.legend_rows = 1 + int(legend_width > (x1 - x0 - 0.6))
-        y0 -= 0.5 + 0.5 * self.legend_rows + 0.75 * bool(self.loops)            # legend, loop arcs
-        y1 += 0.45 * any(label for _, label in self.frames)
-        header = 1.15
+        y0 -= 0.4 + 0.45 * self.legend_rows + 0.5 * bool(self.loops)            # legend, loop arcs
+        y1 += 0.35 * any(label for _, label in self.frames)
+        y1 = max([y1] + [y + 0.5 for y, _ in self.headers])
+        header = 0.85
         fig = plt.figure(figsize=((x1 - x0) * UNIT, (y1 - y0) * UNIT + header), facecolor=SURFACE)
         top = 1 - header / fig.get_figheight()
         ax = fig.add_axes((0, 0, 1, top))
@@ -90,9 +116,14 @@ class Chart:
         ax.set_aspect("equal")
         ax.axis("off")
         fig.text(0.01, 1 - 0.28 / fig.get_figheight(), self.title, ha="left", va="top",
-                 fontsize=13, fontweight="bold", color=TEXT)
-        fig.text(0.01, 1 - 0.68 / fig.get_figheight(), self.subtitle, ha="left", va="top",
-                 fontsize=9.5, color=TEXT_2)
+                 fontsize=11.5, fontweight="bold", color=TEXT)
+        fig.text(0.01, 1 - 0.55 / fig.get_figheight(), self.subtitle, ha="left", va="top",
+                 fontsize=8.5, color=TEXT_2)
+
+        for index, (y, label) in enumerate(self.headers):
+            if index:
+                ax.plot([x0 + 0.2, x1 - 0.2], [y + 0.32, y + 0.32], color=TEXT_2, linewidth=0.6, alpha=0.5)
+            ax.text(x0 + 0.3, y, label, ha="left", va="center", fontsize=9, fontweight="bold", color=TEXT)
 
         for keys, label in self.frames:
             fx0, fy0, fx1, fy1 = self.bounds(keys, pad=0.3 if label else 0.12)
@@ -100,7 +131,7 @@ class Chart:
                                         boxstyle="round,pad=0,rounding_size=0.15", fill=False,
                                         edgecolor=TEXT_2, linestyle=(0, (4, 3)), linewidth=1.0))
             if label:
-                ax.text(fx0 + 0.1, fy1 + 0.08, label, ha="left", va="bottom", fontsize=8.5,
+                ax.text(fx0 + 0.1, fy1 + 0.06, label, ha="left", va="bottom", fontsize=7.2,
                         color=TEXT_2, style="italic")
 
         for a, b, label, elbow in self.arrows:
@@ -109,12 +140,12 @@ class Chart:
         for keys, label in self.loops:
             fy0 = self.bounds(keys, pad=0.3)[1]
             (sx, sy), (ex, ey) = self.edge_point(keys[-1], "bottom"), self.edge_point(keys[0], "bottom")
-            low = fy0 - 0.4
+            low = fy0 - 0.3
             ax.plot([sx, sx, ex], [sy, low, low], color=MAGENTA, linewidth=1.6, solid_capstyle="round")
             ax.annotate("", xy=(ex, ey), xytext=(ex, low),
                         arrowprops=dict(arrowstyle="-|>", color=MAGENTA, linewidth=1.6,
                                         shrinkA=0, shrinkB=0, mutation_scale=12))
-            ax.text((sx + ex) / 2, low - 0.08, label, ha="center", va="top", fontsize=8.5,
+            ax.text((sx + ex) / 2, low - 0.06, label, ha="center", va="top", fontsize=7.2,
                     color=TEXT, fontweight="bold")
 
         for b in self.boxes.values():
@@ -124,25 +155,25 @@ class Chart:
                                         facecolor=tint(color), edgecolor=color, linewidth=1.4,
                                         zorder=3))
             top_y = b["y"] + b["h"] / 2
-            ax.text(b["x"], top_y - 0.14, b["title"], ha="center", va="top", fontsize=9,
+            ax.text(b["x"], top_y - 0.1, b["title"], ha="center", va="top", fontsize=7.6,
                     fontweight="bold", color=TEXT, zorder=4)
             if b["detail"]:
-                ax.text(b["x"], top_y - 0.47, b["detail"], ha="center", va="top", fontsize=7.6,
+                ax.text(b["x"], top_y - 0.38, b["detail"], ha="center", va="top", fontsize=6.4,
                         color=TEXT, linespacing=1.25, zorder=4)
 
         for x, y, text in self.notes:
-            ax.text(x, y, text, ha="center", va="center", fontsize=8.5, color=TEXT_2, style="italic")
+            ax.text(x, y, text, ha="center", va="center", fontsize=7.4, color=TEXT_2, style="italic")
 
         used = [k for k in KINDS if any(b["kind"] == k for b in self.boxes.values())]
         lx, ly = x0 + 0.3, y0 + 0.4 + self.legend_rows * 0.5 - 0.5
         for kind in used:
             color, label = KINDS[kind]
-            width = 0.9 + 0.12 * len(label)
+            width = 0.8 + 0.115 * len(label)
             if lx + width > x1:
                 lx, ly = x0 + 0.3, ly - 0.5
-            ax.add_patch(FancyBboxPatch((lx, ly - 0.15), 0.45, 0.3, boxstyle="round,pad=0,rounding_size=0.06",
+            ax.add_patch(FancyBboxPatch((lx, ly - 0.12), 0.38, 0.24, boxstyle="round,pad=0,rounding_size=0.06",
                                         facecolor=tint(color), edgecolor=color, linewidth=1.2))
-            ax.text(lx + 0.6, ly, label, ha="left", va="center", fontsize=8.5, color=TEXT)
+            ax.text(lx + 0.5, ly, label, ha="left", va="center", fontsize=7.4, color=TEXT)
             lx += width
         path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(path, dpi=130, facecolor=SURFACE)
@@ -172,11 +203,10 @@ class Chart:
                     bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.6))
 
 
-SUBTITLE = "Process flow of run.py. Box color = step type; a dashed frame with a return arrow repeats."
+SUBTITLE = "Process flow, one section per part. Box color = step type; a dashed frame with a return arrow repeats."
 
 
-def chart_01():
-    c = Chart("01  Graph structure and baseline fit: process", SUBTITLE + " No ground truth is used.")
+def part_01(c):
     c.box("inst", 0, 2.0, "12 public instances", "measured distances d,\nanchors, the box", "data")
     c.box("tri", 1, 4.0, "Triangle check", "flag an edge if >= 50% of\nits triangles violate\na + b >= c", "score")
     c.box("conn", 1, 2.0, "Connectivity", "components, hops to\nthe nearest anchor", "measure")
@@ -194,11 +224,9 @@ def chart_01():
     c.arrow("tri", "stated"); c.arrow("stated", "f1"); c.arrow("conn", "f2")
     c.arrow("chain", "cover"); c.arrow("cover", "f3"); c.arrow("base", "resid"); c.arrow("resid", "f4")
     c.frame(["tri", "conn", "chain", "stated", "cover"], "step 1 + 3: distances only, no solver")
-    return c
 
 
-def chart_02():
-    c = Chart("02  Outlier ensemble: process", SUBTITLE + " No solver runs.")
+def part_02(c):
     c.box("inst", 0, 2.0, "12 public instances", "measured distances d", "data")
     c.box("tv", 1, 3.8, "triangle_violation", "share of the edge's triangles\nthat violate the inequality", "score")
     c.box("tb", 1, 2.0, "triangle_blame", "iterative: a violated triangle\nblames its likeliest edge", "score")
@@ -212,11 +240,9 @@ def chart_02():
         c.arrow("inst", k); c.arrow(k, "ens")
     c.arrow("ens", "cat"); c.arrow("ens", "rec"); c.arrow("cat", "f1"); c.arrow("rec", "f2")
     c.frame(["tv", "tb", "br"], "graph detectors (any teammate can register more)")
-    return c
 
 
-def chart_03():
-    c = Chart("03  Weight sweep: process", SUBTITLE + " Run once per setting, in-process, 5 s.")
+def part_03(c):
     c.box("inst", 0, 2.0, "B_1, C_1, D_1", "measured distances d", "data")
     c.box("det", 1, 2.0, "Graph detectors", "ensemble score s\nper edge", "score")
     c.box("w", 2, 2.0, "Edge weights", "w = floor + (1 - floor)(1 - s)^p\n6 settings of floor, p, cycles", "score", width=3.3)
@@ -230,11 +256,9 @@ def chart_03():
                  ("rs", "pol"), ("pol", "best"), ("best", "f")):
         c.arrow(a, b)
     c.loop(["wlm", "rs"], "x cycles (1, 3, or 6), new weights each time")
-    return c
 
 
-def chart_04():
-    c = Chart("04  Recycling ablation: process", SUBTITLE + " In-process, 5 s, all B-D instances.")
+def part_04(c):
     c.box("inst", 0, 2.25, "9 instances", "B_1 ... D_3", "data")
     rows = {"a": 4.5, "b": 3.0, "c": 1.5, "d": 0.0}
     c.box("a0", 1, 4.5, "(a) baseline MDS", "shortest paths over d", "solve")
@@ -257,11 +281,9 @@ def chart_04():
         c.arrow(k, "best")
     c.arrow("best", "f")
     c.note(2, -1.0, "(a) vs (b): the start;  (b) vs (c): the cycles;  (c) vs (d): MDS vs x0")
-    return c
 
 
-def chart_05():
-    c = Chart("05  Milestone 2 benchmark: process", SUBTITLE + " Both steps run exactly as graded.")
+def part_05(c):
     c.box("i1", 0, 2.6, "12 public instances", "A-D, 3 each", "data")
     c.box("r1", 1, 2.6, "Course runner", "separate process, 1 thread,\n5 s and 20 s budgets", "solve")
     c.box("s1", 2, 2.6, "5 solvers", "2 baselines, mds_lm,\ntrusted_mds_lm, trust_recycle", "solve")
@@ -277,11 +299,9 @@ def chart_05():
             c.arrow(a + row, b + row)
     c.frame(["i1", "r1", "s1", "m1", "f1"], "step 1: benchmark (about 25 minutes)")
     c.frame(["i2", "r2", "s2", "m2", "f2"], "step 2: layouts (about 4 minutes)")
-    return c
 
 
-def chart_06():
-    c = Chart("06  Fold strain: process", SUBTITLE)
+def part_06(c):
     c.box("inst", 0, 1.6, "B_1, C_1, D_1", "", "data")
     c.box("sol", 1, 2.8, "trusted_mds_lm, 20 s", "course runner", "solve")
     c.box("det", 1, 0.4, "Graph detectors", "trusted edge:\nensemble score < 0.3", "score")
@@ -290,11 +310,9 @@ def chart_06():
     c.box("f", 4, 1.6, "strain-<inst>-20s.png", "strain.csv, positions .npy", "file", width=3.3)
     c.arrow("inst", "sol"); c.arrow("inst", "det"); c.arrow("sol", "res", "positions x")
     c.arrow("det", "res"); c.arrow("res", "str"); c.arrow("str", "f")
-    return c
 
 
-def chart_07():
-    c = Chart("07  Type A optimality: process", SUBTITLE + " Squared loss, as the handout specifies for A.")
+def part_07(c):
     c.box("inst", 0, 2.0, "A_1, A_2, A_3", "1% noise, no wrong distances", "data")
     c.box("ours", 1, 3.9, "Ours", "trusted_mds_lm, 5 s", "solve")
     c.box("rnd", 1, 2.0, "300 random starts", "uniform in the box", "data")
@@ -304,11 +322,9 @@ def chart_07():
     c.box("f", 4, 2.0, "random-restarts.png", "summary.csv,\nrandom-starts.csv", "file")
     c.arrow("inst", "ours"); c.arrow("inst", "rnd"); c.arrow("inst", "noise"); c.arrow("rnd", "lm")
     c.arrow("ours", "cmp"); c.arrow("lm", "cmp"); c.arrow("noise", "cmp"); c.arrow("cmp", "f")
-    return c
 
 
-def chart_08():
-    c = Chart("08  Edge pruning: process", SUBTITLE + " In-process, 5 s, all B-D instances, no trusted start.")
+def part_08(c):
     c.box("inst", 0, 2.4, "9 instances", "B_1 ... D_3", "data")
     c.box("start", 1, 2.4, "Start", "course x0, or baseline MDS\n(its time counts)", "data")
     c.box("plain", 2, 4.6, "Plain LM", "official objective", "solve")
@@ -332,20 +348,33 @@ def chart_08():
     c.frame(["p1", "k1", "o1"], "prune once")
     c.frame(["p2", "k2", "r2", "o2"], "prune + refine")
     c.loop(["k2", "r2"], "x 3 rounds")
-    return c
 
 
-CHARTS = {"01-graph-structure": chart_01, "02-outlier-ensemble": chart_02, "03-weight-sweep": chart_03,
-          "04-recycling-ablation": chart_04, "05-milestone2-benchmark": chart_05,
-          "06-fold-strain": chart_06, "07-a-optimality": chart_07, "08-edge-pruning": chart_08}
+CHARTS = {
+    "01-graph-and-outliers": ("01  Graph structure and outliers: process", [
+        ("graph_structure.py: triangle flags, connectivity, trilateration, baseline fit (no ground truth)", part_01),
+        ("outlier_ensemble.py: the detector ensemble (no solver runs)", part_02)]),
+    "02-refinement-ablations": ("02  Refinement ablations: process", [
+        ("weight_sweep.py: weight shape and cycle count, in-process, 5 s", part_03),
+        ("recycling.py: trusted start vs weighted cycles, in-process, 5 s", part_04),
+        ("edge_pruning.py: removing suspect edges, no trusted start, in-process, 5 s", part_08)]),
+    "03-benchmark-and-layouts": ("03  Benchmark and layouts: process", [
+        ("benchmark.py: exactly as graded (course runner)", part_05),
+        ("fold_strain.py: where trusted edges stay unfit", part_06)]),
+    "04-a-optimality": ("04  Type A optimality: process", [
+        ("run.py: squared loss, as the handout specifies for A", part_07)]),
+}
 
 
 def main(selected):
-    for name, build in CHARTS.items():
+    for name, (title, parts) in CHARTS.items():
         if selected and name[:2] not in selected:
             continue
+        chart = Chart(title, SUBTITLE)
+        for label, build in parts:
+            chart.part(label, build)
         path = ROOT / "results" / name / "figures" / "process.png"
-        build().draw(path)
+        chart.draw(path)
         print(path.relative_to(ROOT))
 
 

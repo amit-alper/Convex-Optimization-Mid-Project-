@@ -3,14 +3,15 @@
 Every experiment folder has the same layout:
 
     experiments/NN-name/
-        README.md    question, setup, which process made each file, result, conclusion
-        run.py       reproduces the outputs (run from the repository root)
+        README.md    question, then per part: process, outputs, result; then the conclusion
+        run.py       runs every part (--only PART for one, --plot-only to redraw)
+        <part>.py    one part each: measure() writes tables, plot() draws figures
     results/NN-name/
         tables/      numbers: CSV and Markdown
         figures/     pictures: PNG, each titled with the experiment, process, and budget
 
-Run a script with `python -B experiments/NN-name/run.py`. Scripts whose experiment takes long
-accept `--plot-only`, which redraws the figures from the saved tables.
+Run with `python -B experiments/NN-name/run.py` from the repository root; `--plot-only` redraws
+the figures from the saved tables.
 """
 
 import csv
@@ -88,6 +89,29 @@ def folder(script_file):
     return base, tables, figures
 
 
+def run_parts(run_file, parts):
+    """Entry point of an experiment's run.py: run each part's main(), or only those given by --only.
+
+    Other flags (such as --plot-only) are passed on to every part.
+    """
+    import argparse
+    import importlib.util
+
+    parser = argparse.ArgumentParser(description=sys.modules["__main__"].__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--only", nargs="+", choices=parts, help="run only these parts")
+    parser.add_argument("--plot-only", action="store_true", help="redraw figures from saved tables")
+    args, rest = parser.parse_known_args()
+    rest += ["--plot-only"] if args.plot_only else []
+    base = Path(run_file).resolve().parent
+    for part in args.only or parts:
+        print(f"== {base.name}: {part}", flush=True)
+        spec = importlib.util.spec_from_file_location(f"{base.name}.{part}", base / f"{part}.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.main(rest)
+
+
 def write_csv(path, rows, fields):
     with open(path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -100,7 +124,7 @@ def read_csv(path):
         return list(csv.DictReader(handle))
 
 
-BENCHMARK_TABLE = ROOT / "results" / "05-milestone2-benchmark" / "tables" / "benchmark.csv"
+BENCHMARK_TABLE = ROOT / "results" / "03-benchmark-and-layouts" / "tables" / "benchmark.csv"
 
 
 def benchmark_objectives(path=BENCHMARK_TABLE):
