@@ -1,0 +1,102 @@
+"""Anchored "rubber band" (harmonic) start, and the spread step that undoes its shrinking.
+
+Rubber band. Fix the anchors, connect every measured pair by a spring of equal strength, and let the
+sensors settle: each sensor ends at the average of its neighbors' positions. That is the convex
+quadratic problem
+    minimize  sum_{(i,j) in E} ||x_i - x_j||^2   subject to  x_a = anchor positions,
+solved by one sparse linear system L_ff x_f = -L_fa x_a (L the graph Laplacian). There are no local
+minima and the measured distances are not used, so wrong distances cannot distort it. Every anchor pulls
+on the whole network at once, so the overall shape follows the anchors (unlike MDS, which grows the
+layout from shortest paths). It shrinks distances, so it is only a starting point.
+
+Spread. The rubber band collapses whole regions into thin curves. Two kinds of information spread them
+back out, in one weighted least-squares problem solved by a few iterations of optimizers/weighted_lm.py:
+  - measured pairs: ||x_i - x_j|| should be about d_ij. A Huber weight with a small threshold makes each
+    pair pull with bounded force, so wrong distances cannot dominate;
+  - unmeasured pairs two hops apart: they were not measured, so they are probably farther apart than the
+    radio range R. Pairs closer than R are pushed apart (one-sided, also with a bounded force); pairs
+    farther apart are left alone (weight 0).
+R is estimated as a high quantile of the measured distances (the largest distance that gets measured).
+"""
+
+from types import SimpleNamespace
+
+import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as spla
+
+from problem import project
+from core.budget import QuietBudget
+from core.derivatives import Model
+from optimizers.weighted_lm import weighted_lm
+
+
+def harmonic_start(param, edge_mask=None, weights=None):
+    """Projected rubber-band layout. edge_mask: use only these edges. weights: spring strength per edge."""
+    keep = np.ones(len(param.dist), dtype=bool) if edge_mask is None else np.asarray(edge_mask, dtype=bool)
+    strength = np.ones(keep.sum()) if weights is None else np.asarray(weights, float)[keep]
+    first, second = param.edges[keep].T
+    n, free, anchor = param.n, param.free, param.anchor
+    springs = sp.coo_matrix((strength, (first, second)), shape=(n, n)).tocsr()
+    springs = springs + springs.T
+    laplacian = (sp.diags(np.asarray(springs.sum(axis=1)).ravel()) - springs).tocsr()
+    l_ff = laplacian[free][:, free]
+    rhs = -(laplacian[free][:, anchor] @ param.anchor_pos)
+    l_ff = l_ff + sp.identity(len(free)) * 1e-10 * max(l_ff.diagonal().max(), 1.0)   # no path to an anchor
+    lu = spla.splu(l_ff.tocsc())
+    x = np.empty((n, param.q))
+    x[anchor] = param.anchor_pos
+    x[free] = np.column_stack([lu.solve(rhs[:, k]) for k in range(param.q)])
+    x[~np.all(np.isfinite(x), axis=1)] = 0.5
+    return project(x, param)
+
+
+def two_hop_pairs(param, per_node, seed):
+    """Unmeasured pairs with a common neighbor, at most per_node (random) per node, each pair once."""
+    n = param.n
+    first, second = param.edges.T
+    adjacency = sp.coo_matrix((np.ones(len(first)), (first, second)), shape=(n, n)).tocsr()
+    adjacency = ((adjacency + adjacency.T) > 0).astype(np.int8)
+    two_hop = (adjacency @ adjacency).tocsr()
+    two_hop.setdiag(0)
+    two_hop = two_hop - two_hop.multiply(adjacency)              # drop pairs that are measured
+    two_hop.eliminate_zeros()
+    two_hop = sp.triu(two_hop, 1).tocsr()
+    rng = np.random.default_rng(seed)
+    rows, cols = [], []
+    for k in range(n):
+        neighbors = two_hop.indices[two_hop.indptr[k]:two_hop.indptr[k + 1]]
+        if len(neighbors) > per_node:
+            neighbors = rng.choice(neighbors, per_node, replace=False)
+        rows.append(np.full(len(neighbors), k))
+        cols.append(neighbors)
+    return np.concatenate(rows), np.concatenate(cols)
+
+
+def spread(param, x, budget=None, iters=30, per_node=8, r_quantile=0.9, strength=0.5, delta_mult=2.0, seed=0,
+           linear="cg"):
+    """Spread x (see the module docstring). budget: anything with expired() (default: no deadline);
+    nothing is offered to it, since the auxiliary problem is not the graded objective."""
+    pair_first, pair_second = two_hop_pairs(param, per_node, seed)
+    radio_range = float(np.quantile(param.dist, r_quantile))
+    auxiliary = SimpleNamespace(
+        n=param.n, q=param.q, anchor=param.anchor, anchor_pos=param.anchor_pos, free=param.free,
+        edges=np.concatenate([param.edges, np.column_stack([pair_first, pair_second])]),
+        dist=np.concatenate([param.dist, np.full(len(pair_first), radio_range)]),
+        loss="huber", delta=param.delta, x0=param.x0,
+    )
+    measured, threshold = len(param.dist), delta_mult * param.delta
+
+    def weights(r):
+        w = np.minimum(1.0, threshold / np.maximum(np.abs(r), 1e-300))
+        w[measured:] *= strength * (r[measured:] < 0)          # unmeasured pairs: push apart only if too close
+        return w
+
+    quiet = QuietBudget(budget)
+    return weighted_lm(Model(auxiliary), x, weights, quiet, max_iters=iters, offer=False, linear=linear,
+                       tag="spread")
+
+
+def spread_rubber_band_start(param, budget=None, **options):
+    """The rubber band, then spread. budget: optional deadline for the spread (anything with expired())."""
+    return spread(param, harmonic_start(param), budget, **options)

@@ -1,4 +1,4 @@
-"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline, optimizers."""
+"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline, optimizers, starts."""
 
 import sys
 import unittest
@@ -16,10 +16,13 @@ import problem
 from core import weights
 from core.budget import Budget, QuietBudget
 from core.derivatives import Model
+from core.features import anchor_detour, anchor_spread
 from core.pipeline import solve
 from optimizers.bb_pgd import bb_pgd, run_bb_pgd
 from optimizers.gnc import gnc, run_gnc
 from optimizers.weighted_lm import run_weighted_lm, weighted_lm
+from initialization.hop_mds import hop_mds_start
+from initialization.rubber_band import harmonic_start, spread_rubber_band_start, two_hop_pairs
 
 
 INSTANCES = sorted(path.name for path in (COURSE / "public").glob("*.npz"))
@@ -181,6 +184,56 @@ class OptimizerTests(unittest.TestCase):
             self.assertLess(problem.objective(x, param), problem.objective(start, param), run.__name__)
             self.assertGreaterEqual(record.call_count, 2)
             np.testing.assert_array_equal(param.x0, original_x0)
+
+
+class StartTests(unittest.TestCase):
+    def test_features_separate_collinear_anchors_and_holes(self):
+        self.assertLess(anchor_spread(load("B_1.npz")), 0.1)
+        self.assertGreater(anchor_spread(load("C_1.npz")), 0.1)
+        self.assertGreater(anchor_detour(load("C_1.npz")), 1.6)
+        self.assertLess(anchor_detour(load("D_1.npz")), 1.6)
+
+    def test_hop_mds_ignores_measured_values_and_beats_x0(self):
+        param = load("B_1.npz")
+        x = hop_mds_start(param)
+        self.assertLessEqual(param.violation(x), 0)
+        self.assertLess(problem.objective(x, param), problem.objective(problem.project(param.x0, param), param))
+        scaled = load("B_1.npz")
+        scaled.dist = scaled.dist * np.random.default_rng(0).uniform(0.5, 1.5, len(scaled.dist))
+        scaled.dist *= np.median(param.dist) / np.median(scaled.dist)     # same median, other values
+        np.testing.assert_allclose(hop_mds_start(scaled), x, atol=1e-12)
+
+    def test_full_and_landmark_hop_mds_agree_roughly_on_a_small_instance(self):
+        param = load("A_1.npz")
+        full, landmarks = hop_mds_start(param, landmarks=None), hop_mds_start(param, landmarks=30)
+        self.assertLess(np.median(np.linalg.norm(full - landmarks, axis=1)), 0.05)
+
+    def test_rubber_band_puts_each_sensor_at_its_neighbors_average(self):
+        param = load("D_1.npz")
+        x = harmonic_start(param)
+        first, second = param.edges.T
+        total = np.zeros_like(x)
+        np.add.at(total, first, x[second])
+        np.add.at(total, second, x[first])
+        degree = np.bincount(param.edges.ravel(), minlength=param.n)[:, None]
+        inside = param.free[np.all((x[param.free] > 0) & (x[param.free] < 1), axis=1)]
+        np.testing.assert_allclose(x[inside], (total / degree)[inside], atol=1e-8)
+
+    def test_two_hop_pairs_are_unmeasured_and_capped(self):
+        param = load("D_1.npz")
+        first, second = two_hop_pairs(param, per_node=8, seed=0)
+        measured = {tuple(sorted(edge)) for edge in param.edges.tolist()}
+        self.assertFalse(measured & set(zip(first.tolist(), second.tolist())))
+        self.assertTrue(np.all(first < second))
+        self.assertLessEqual(np.bincount(first).max(), 8)
+
+    def test_spread_improves_the_rubber_band_and_respects_a_deadline(self):
+        param = load("D_1.npz")
+        band = harmonic_start(param)
+        x = spread_rubber_band_start(param)
+        self.assertLess(problem.objective(x, param), problem.objective(band, param))
+        expired = Mock(expired=Mock(return_value=True))
+        np.testing.assert_array_equal(spread_rubber_band_start(param, expired), band)
 
 
 if __name__ == "__main__":
