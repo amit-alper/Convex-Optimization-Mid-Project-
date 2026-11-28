@@ -294,6 +294,8 @@ In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To bui
 .venv/bin/python -B -m unittest discover -s tests -p test_gnc_v5.py -v
 ```
 
+Results against the team baselines, with layout plots for each instance type, are in [docs/gnc_v5-results.md](docs/gnc_v5-results.md).
+
 `pipelines.values` runs 4 trials at once by default (`--jobs`). Keep it well below the number of cores so the timings stay honest. The `points` column applies the course rule (`common/points.py`) against the other solvers in the `--compare` file. `inspect_run` runs in-process, so its timing is not the official one.
 
 ## Compare saved traces with a collapsed reference
