@@ -1,9 +1,9 @@
-"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline, optimizers, starts."""
+"""Check the pieces of the gnc_v5 solver: model checks, weights, budget, pipeline, optimizers, starts, the solver."""
 
 import sys
 import unittest
 from time import perf_counter
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -13,6 +13,7 @@ from pipelines.paths import COURSE, SOLVERS
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
+import gnc_v5
 from core import weights
 from core.budget import Budget, QuietBudget
 from core.derivatives import Model
@@ -234,6 +235,41 @@ class StartTests(unittest.TestCase):
         self.assertLess(problem.objective(x, param), problem.objective(band, param))
         expired = Mock(expired=Mock(return_value=True))
         np.testing.assert_array_equal(spread_rubber_band_start(param, expired), band)
+
+
+class SolverTests(unittest.TestCase):
+    def test_start_depends_on_loss_and_anchor_collinearity(self):
+        chosen = {}
+        for name, expected in (("A_1.npz", "mds_start"), ("B_1.npz", "hop_mds_start"),
+                               ("C_1.npz", "spread_rubber_band_start"), ("D_1.npz", "spread_rubber_band_start")):
+            param = load(name)
+            with (patch.object(gnc_v5, "mds_start", return_value="mds_start"),
+                  patch.object(gnc_v5, "hop_mds_start", return_value="hop_mds_start"),
+                  patch.object(gnc_v5, "spread_rubber_band_start", return_value="spread_rubber_band_start")):
+                chosen[name] = gnc_v5.choose_start(Model(param), Budget(Model(param), 5))
+            self.assertEqual(chosen[name], expected, name)
+
+    def test_huber_recipe_runs_every_step_and_beats_its_start_within_budget(self):
+        param = load("D_1.npz")
+        started = perf_counter()
+        x, budget = gnc_v5.run(param, 3.0)
+        self.assertLess(perf_counter() - started, 3.0)
+        self.assertLessEqual(param.violation(x), 0)
+        steps = {tag.split(" mu=")[0] for _, tag, _ in budget.log}
+        self.assertTrue({"init", "warmup", "gnc", "polish lm", "polish pgd"} <= steps, steps)
+        self.assertLess(problem.objective(x, param), budget.log[0][2])
+        self.assertEqual(problem.objective(x, param), budget.best_f)
+
+    def test_squared_instance_solves_to_the_mds_pgd_minimum_and_records_a_trace(self):
+        param = load("A_1.npz")
+        record = Mock()
+        x = gnc_v5.solve(param, 1.0, record=record)
+        self.assertLess(problem.objective(x, param), 1e-6)
+        iterations = [call.kwargs["iteration"] for call in record.call_args_list]
+        self.assertGreaterEqual(len(iterations), 3)
+        self.assertTrue(np.all(np.diff(iterations) > 0))
+        np.testing.assert_array_equal(record.call_args_list[-1].args[0], x)
+        np.testing.assert_array_equal(gnc_v5.solver(param, 1.0), x)
 
 
 if __name__ == "__main__":

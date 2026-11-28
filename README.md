@@ -52,19 +52,31 @@ solvers/                       solver files: each defines solver(param, max_time
   pgd.py                       PGD from x0
   mds_pgd.py                   baseline 1: MDS-MAP start + PGD
   levenberg_marquardt.py       baseline 2: Levenberg–Marquardt from x0
+  gnc_v5.py                    robust start + LM warm-up + GNC + polish (Adi's solver, see "gnc_v5" below)
   example_initialized_pgd.py   template: an initializer and an optimizer under one budget
   optimizers/                  algorithms, one file per method: run_<method>(param, max_time, *, x0=None, record=None)
     pgd.py                     run_pgd: projected gradient descent with Armijo backtracking
     levenberg_marquardt.py     run_lm: damped Gauss-Newton with Huber IRLS weights
+    weighted_lm.py             LM with any IRLS weight rule, sparse LU or preconditioned CG steps
+    gnc.py                     graduated non-convexity (Geman–McClure) around weighted_lm
+    bb_pgd.py                  projected gradient with Barzilai–Borwein steps
   initialization/              starting points, one file per family; each takes param and returns a projected array
     baseline_initialization.py from_x0, random_start, collapsed_start, mds_start
     mds.py                     MDS-MAP steps behind mds_start
+    hop_mds.py                 MDS-MAP on hop counts, with landmarks
+    rubber_band.py             anchored harmonic embedding, then spread
   core/
     derivatives.py             Model: residuals, gradient, sparse Jacobian, Huber weights
+    weights.py                 IRLS weight rules (squared, Huber, Geman–McClure)
+    budget.py                  Budget: internal deadline, best projected point so far, sub-budgets
+    pipeline.py                run a start and a list of steps under one Budget
+    features.py                anchor_spread (collinear anchors), anchor_detour (holes)
 pipelines/                     command-line tools that run and analyze solver files
   benchmark.py                 compare solver files on the public instances (CSV)
   record_trace.py              record a solver's convergence trace (NPZ) and render its HTML viewer
   trace_diagnostics.py         report trace scores and edge losses against the collapsed reference
+  values.py                    run solvers in parallel; keep and score values in a JSON file
+  inspect_run.py               per-step objectives and residual histogram of a budget-based solver
   convergence_trace.py         the shared Trace format
   paths.py                     repository locations (ROOT, COURSE, RESULTS, SOLVERS)
 visualization/
@@ -258,6 +270,31 @@ The reserves are timing estimates based on public instance sizes. They may skip 
 ```
 
 In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To build on a baseline, import `run_lm` from `optimizers.levenberg_marquardt` or an initializer from `initialization.baseline_initialization` in your own file in `solvers/`.
+
+## gnc_v5
+
+`solvers/gnc_v5.py` was developed outside this repository and ported here. Its tunable values are in `CONFIG` at the top of the file.
+
+- **Start.** Squared-loss instances (no wrong distances) use MDS-MAP (`mds_start`). Huber instances use the rubber band plus spread (`initialization/rubber_band.py`). When `core.features.anchor_spread` is below 0.1, meaning the anchors are collinear as in type B, they use hop-count MDS (`initialization/hop_mds.py`) instead.
+- **Steps.**
+  - On Huber instances only:
+    - five LM iterations on the squared loss;
+    - GNC with Geman–McClure weights and cutoff 2δ (`optimizers/gnc.py`), using at most 60% of the remaining time.
+  - On all instances:
+    - LM on the graded loss until it stalls;
+    - Barzilai–Borwein projected gradient until the deadline.
+- **Solves and deadline.** LM steps use preconditioned CG (`optimizers/weighted_lm.py`). Every step offers its points to one `core.budget.Budget` with an internal deadline at 85% of `max_time`, and the solver returns the best projected point offered.
+
+`docs/values.json` holds values recorded with the course runner: the standalone versions of both baselines (`baseline_lm`, `baseline_pgd_mds`) and `gnc_v1`–`gnc_v5`. Reproduce and score `gnc_v5` against them, inspect one run, and run its tests:
+
+```sh
+.venv/bin/python -B -m pipelines.values solvers/gnc_v5.py --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m pipelines.inspect_run solvers/gnc_v5.py C_1 --time 5
+.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/gnc_v5.py --run short --output results/gnc_v5-C_1-short.npz
+.venv/bin/python -B -m unittest discover -s tests -p test_gnc_v5.py -v
+```
+
+`pipelines.values` runs 4 trials at once by default (`--jobs`). Keep it well below the number of cores so the timings stay honest. The `points` column applies the course rule (`common/points.py`) against the other solvers in the `--compare` file. `inspect_run` runs in-process, so its timing is not the official one.
 
 ## Compare saved traces with a collapsed reference
 
