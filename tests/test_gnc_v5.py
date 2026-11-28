@@ -23,7 +23,7 @@ from optimizers.bb_pgd import bb_pgd, run_bb_pgd
 from optimizers.gnc import gnc, run_gnc
 from optimizers.weighted_lm import run_weighted_lm, weighted_lm
 from initialization.hop_mds import hop_mds_start
-from initialization.rubber_band import harmonic_start, spread_rubber_band_start, two_hop_pairs
+from initialization.rubber_band import SpreadModel, harmonic_start, spread_rubber_band_start, two_hop_pairs
 
 
 INSTANCES = sorted(path.name for path in (COURSE / "public").glob("*.npz"))
@@ -227,6 +227,18 @@ class StartTests(unittest.TestCase):
         self.assertFalse(measured & set(zip(first.tolist(), second.tolist())))
         self.assertTrue(np.all(first < second))
         self.assertLessEqual(np.bincount(first).max(), 8)
+
+    def test_spread_model_damps_only_nearly_coincident_edges(self):
+        param = load("D_1.npz")
+        x = problem.project(param.x0, param)
+        first, second = param.edges[0]
+        free_end = first if first in set(param.free.tolist()) else second
+        other = second if free_end == first else first
+        x[free_end] = x[other] + 1e-15
+        exact, damped = Model(param).jacobian(x), SpreadModel(param).jacobian(x)
+        self.assertAlmostEqual(np.linalg.norm(exact[0].toarray()), 2 ** 0.5 if other in param.free else 1.0)
+        self.assertLess(np.linalg.norm(damped[0].toarray()), 1e-2)
+        np.testing.assert_array_equal(exact[1:].toarray(), damped[1:].toarray())
 
     def test_spread_improves_the_rubber_band_and_respects_a_deadline(self):
         param = load("D_1.npz")

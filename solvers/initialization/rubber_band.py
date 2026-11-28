@@ -17,6 +17,11 @@ back out, in one weighted least-squares problem solved by a few iterations of op
     radio range R. Pairs closer than R are pushed apart (one-sided, also with a bounded force); pairs
     farther apart are left alone (weight 0).
 R is estimated as a high quantile of the measured distances (the largest distance that gets measured).
+
+The rubber band puts some neighbors almost on top of each other. For a pair closer than MIN_LENGTH,
+SpreadModel lets the Jacobian row shrink to ~0 instead of using a unit direction that only rounding
+error defines. Using the true unit vector (core.derivatives.Model) made gnc_v5 0.3-0.4% worse on C and D
+at 20 s (public instances, 6 jittered starts each).
 """
 
 from types import SimpleNamespace
@@ -29,6 +34,18 @@ from problem import project
 from core.budget import QuietBudget
 from core.derivatives import Model
 from optimizers.weighted_lm import weighted_lm
+
+
+MIN_LENGTH = 1e-12
+
+
+class SpreadModel(Model):
+    """Model whose edge directions are (x_i - x_j) / max(||x_i - x_j||, MIN_LENGTH)."""
+
+    def edge_terms(self, x):
+        difference = self.incidence @ x
+        length = np.linalg.norm(difference, axis=1)
+        return length - self.param.dist, difference / np.maximum(length, MIN_LENGTH)[:, None]
 
 
 def harmonic_start(param, edge_mask=None, weights=None):
@@ -93,7 +110,7 @@ def spread(param, x, budget=None, iters=30, per_node=8, r_quantile=0.9, strength
         return w
 
     quiet = QuietBudget(budget)
-    return weighted_lm(Model(auxiliary), x, weights, quiet, max_iters=iters, offer=False, linear=linear,
+    return weighted_lm(SpreadModel(auxiliary), x, weights, quiet, max_iters=iters, offer=False, linear=linear,
                        tag="spread")
 
 
