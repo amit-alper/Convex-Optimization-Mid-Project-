@@ -15,35 +15,56 @@ class _DeadlineReached(Exception):
 def lbfgsb(model, x, budget, *, tag="polish lbfgsb"):
     """Return the best feasible graded point evaluated before the deadline."""
     start = project(x, model.param)
-    return_reserve = 0.005
-    if model.n_vars == 0 or budget.expired(margin=return_reserve):
+    # Finalization publishes the cached score. Allow extra time for diagnostic recorders.
+    finalize_reserve = 0.005
+    if model.n_vars == 0 or budget.expired(margin=finalize_reserve):
         return start
 
     best_x, best_f = start, np.inf
-    longest_evaluation = 0.0
+    best_at = published = None
+    longest_evaluation = longest_gradient = 0.0
     iteration = 0
 
+    def publish_best():
+        nonlocal published, finalize_reserve
+        if best_at is not None and best_x is not published:
+            started = perf_counter()
+            budget.offer_scored(best_x, best_f, tag, evaluated_at=best_at)
+            published = best_x
+            finalize_reserve = max(finalize_reserve, 2 * (perf_counter() - started))
+
     def evaluate(vector):
-        nonlocal best_x, best_f, longest_evaluation
-        if budget.expired(margin=return_reserve + longest_evaluation):
+        nonlocal best_x, best_f, best_at, longest_evaluation, longest_gradient
+        if budget.expired(margin=finalize_reserve + longest_evaluation):
             raise _DeadlineReached
         started = perf_counter()
         trial = model.to_positions(vector, start)
         value = model.objective(trial)
-        gradient = model.to_vector(model.gradient(trial))
-        longest_evaluation = max(longest_evaluation, perf_counter() - started)
-        if budget.expired():
+        scored_at = perf_counter()
+        if scored_at >= budget.deadline:
             raise _DeadlineReached
-        if np.isfinite(value) and value < best_f:
-            # SciPy bounds the vector, and the reconstructed point keeps the projected anchors.
-            best_x, best_f = trial, value
+        if value < best_f and np.isfinite(value) and np.all((vector >= 0) & (vector <= 1)):
+            best_x, best_f, best_at = trial, value, scored_at
+
+        # The graded score is already available even if the gradient no longer fits.
+        if budget.expired(margin=finalize_reserve + longest_gradient):
+            raise _DeadlineReached
+        gradient_started = perf_counter()
+        gradient = model.to_vector(model.gradient(trial))
+        finished = perf_counter()
+        longest_gradient = max(longest_gradient, finished - gradient_started)
+        longest_evaluation = max(longest_evaluation, finished - started)
+        if budget.expired(margin=finalize_reserve):
+            raise _DeadlineReached
         return value, gradient
 
     def record_progress(_vector):
         nonlocal iteration
+        if budget.expired(margin=finalize_reserve):
+            raise _DeadlineReached
         iteration += 1
-        if (iteration == 1 or iteration % 20 == 0) and not budget.expired(margin=return_reserve):
-            budget.offer(best_x, tag)
+        if iteration == 1 or iteration % 20 == 0:
+            publish_best()
 
     try:
         minimize(
@@ -54,6 +75,5 @@ def lbfgsb(model, x, budget, *, tag="polish lbfgsb"):
         )
     except _DeadlineReached:
         pass
-    if not budget.expired():
-        budget.offer(best_x, tag)
+    publish_best()
     return best_x

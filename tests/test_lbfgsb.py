@@ -13,6 +13,7 @@ sys.path.insert(0, str(SOLVERS))
 import gnc_v5_lbfgsb
 import problem
 from core import budget as budget_module
+from core import pipeline as pipeline_module
 from core.budget import Budget
 from core.derivatives import Model
 from initialization.baseline_initialization import mds_start
@@ -65,6 +66,77 @@ class LBFGSBTests(unittest.TestCase):
         self.assertEqual(self.param.violation(result), 0)
         np.testing.assert_array_equal(result, better)
         np.testing.assert_array_equal(result, budget.best_x)
+
+    def test_keeps_score_completed_before_cutoff_when_gradient_overruns(self):
+        start = problem.project(self.param.x0, self.param)
+        better = mds_start(self.param)
+        real_gradient = self.model.gradient
+        now = 0.0
+
+        def clock():
+            return now
+
+        def gradient(x):
+            nonlocal now
+            now += 0.030 if np.array_equal(x, better) else 0.001
+            return real_gradient(x)
+
+        def minimize(function, initial, **_):
+            nonlocal now
+            function(initial)
+            now = 0.030
+            function(self.model.to_vector(better))
+            self.fail("Expected the gradient overrun to stop the line search")
+
+        with (
+            patch.object(budget_module, "perf_counter", clock),
+            patch.object(optimizer, "perf_counter", clock),
+            patch.object(optimizer, "minimize", minimize),
+            patch.object(self.model, "gradient", gradient),
+        ):
+            budget = Budget(self.model, 0.050, frac=1)
+            result = optimizer.lbfgsb(self.model, start, budget)
+        np.testing.assert_array_equal(result, better)
+        np.testing.assert_array_equal(budget.best_x, better)
+        self.assertAlmostEqual(budget.log[-1][0], 0.030)
+
+    def test_pipeline_finalizes_near_cutoff_without_rescoring(self):
+        start = problem.project(self.param.x0, self.param)
+        better = mds_start(self.param)
+        real_objective = self.model.objective
+        now = 0.0
+
+        def clock():
+            return now
+
+        def objective(x):
+            nonlocal now
+            now += 0.009
+            return real_objective(x)
+
+        def initialize(_model, _budget):
+            return start
+
+        def minimize(function, initial, **_):
+            nonlocal now
+            function(initial)
+            function(self.model.to_vector(better))
+            now = 0.040  # rescoring would run past the pipeline's 0.0425 s deadline
+
+        with (
+            patch.object(budget_module, "perf_counter", clock),
+            patch.object(optimizer, "perf_counter", clock),
+            patch.object(pipeline_module, "perf_counter", clock),
+            patch.object(pipeline_module, "Model", return_value=self.model),
+            patch.object(optimizer, "minimize", minimize),
+            patch.object(gnc_v5_lbfgsb, "original_recipe", return_value=(initialize, [("polish pgd", None)])),
+            patch.object(self.model, "objective", side_effect=objective) as score,
+        ):
+            result, budget = gnc_v5_lbfgsb.run(self.param, 0.050)
+        self.assertLess(now, budget.deadline)
+        self.assertEqual(score.call_count, 3)
+        self.assertEqual([tag for _, tag, _ in budget.log], ["init", "polish lbfgsb"])
+        np.testing.assert_array_equal(result, better)
 
     def test_variant_reuses_original_steps_and_replaces_only_the_last(self):
         initialize, lm, pgd = object(), object(), object()

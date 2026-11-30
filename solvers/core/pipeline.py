@@ -1,8 +1,7 @@
 """Run a solver recipe: a starting point, then a list of steps, under one Budget (core/budget.py).
 
-A step is a function (model, x, budget) -> x. Every step's output is offered to the budget, and the
-result is the best projected point any step offered (not necessarily the last one). A step that raises
-is skipped, so a bug in an experimental step costs its time but never the whole run.
+A step is a function (model, x, budget) -> x. The result is the best projected point any step
+offered. By default the pipeline also offers each step's output. A step that raises is skipped.
 """
 
 import traceback
@@ -15,7 +14,7 @@ from core.budget import TIME_FRACTION, Budget
 from core.derivatives import Model
 
 
-def run_steps(model, initialize, steps, budget):
+def run_steps(model, initialize, steps, budget, *, score_final_step=True):
     """initialize: (model, budget) -> x.  steps: list of (name, step). Returns budget.best_x."""
     try:
         x = initialize(model, budget)
@@ -25,22 +24,24 @@ def run_steps(model, initialize, steps, budget):
             traceback.print_exc()
         x = project(model.param.x0, model.param)
         budget.offer(x, "init (fallback x0)")
-    for name, step in steps:
+    for index, (name, step) in enumerate(steps):
         if budget.expired():
             break
         try:
             x = step(model, x, budget)
-            budget.offer(x, name)
+            if score_final_step or index < len(steps) - 1:
+                budget.offer(x, name)
         except Exception:
             if budget.verbose:
                 traceback.print_exc()
     return budget.best_x
 
 
-def solve(param, max_time, recipe, *, frac=TIME_FRACTION, verbose=False, record=None):
+def solve(param, max_time, recipe, *, frac=TIME_FRACTION, verbose=False, record=None, score_final_step=True):
     """Build the model and budget, run recipe(model, max_time) -> (initialize, steps).
 
     Never raises; returns (x, budget) with x a finite n x q array (the projected x0 if all else fails).
+    A final step that publishes its own scored result can set score_final_step=False.
     """
     started = perf_counter()
     budget = x = None
@@ -48,7 +49,7 @@ def solve(param, max_time, recipe, *, frac=TIME_FRACTION, verbose=False, record=
         model = Model(param)
         budget = Budget(model, max_time, frac=frac, t0=started, verbose=verbose, record=record)
         initialize, steps = recipe(model, max_time)
-        x = run_steps(model, initialize, steps, budget)
+        x = run_steps(model, initialize, steps, budget, score_final_step=score_final_step)
     except Exception:
         if verbose:
             traceback.print_exc()

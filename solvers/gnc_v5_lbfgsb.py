@@ -13,7 +13,7 @@ def recipe(model, max_time):
 
 
 def run(param, max_time, *, record=None, verbose=False):
-    return run_recipe(param, max_time, recipe, record=record, verbose=verbose)
+    return run_recipe(param, max_time, recipe, record=record, verbose=verbose, score_final_step=False)
 
 
 def solve(param, max_time, *, record=None):

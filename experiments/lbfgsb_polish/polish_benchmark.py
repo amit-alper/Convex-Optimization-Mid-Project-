@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from math import isfinite
 from pathlib import Path
 from unittest.mock import patch
 
@@ -19,13 +20,31 @@ from pipelines.paths import COURSE
 
 
 class CountingModel(Model):
-    def __init__(self, param):
+    def __init__(self, param, limit):
         super().__init__(param)
         self.objective_calls = self.gradient_calls = self.residual_calls = self.jacobian_calls = 0
+        self.graded_evaluations = 0
+        self.improvements = []
+        self.limit = limit
+        self.budget = None
+        self._inside_objective = False
+
+    def _observe(self, x, score):
+        elapsed = self.budget.elapsed()
+        self.graded_evaluations += 1
+        best = self.improvements[-1][1] if self.improvements else np.inf
+        if elapsed < self.limit and score < best and isfinite(score) and self.param.violation(x) == 0:
+            self.improvements.append((elapsed, score))
 
     def objective(self, x):
         self.objective_calls += 1
-        return super().objective(x)
+        self._inside_objective = True
+        try:
+            score = super().objective(x)
+        finally:
+            self._inside_objective = False
+        self._observe(x, score)
+        return score
 
     def gradient(self, x):
         self.gradient_calls += 1
@@ -33,7 +52,12 @@ class CountingModel(Model):
 
     def residuals(self, x):
         self.residual_calls += 1
-        return super().residuals(x)
+        r = super().residuals(x)
+        if not self._inside_objective:
+            # Weighted LM evaluates a fixed-weight surrogate from these same residuals.
+            score = float(np.mean(problem.huber(r, self.delta))) if self.huber else float(0.5 * np.mean(r * r))
+            self._observe(x, score)
+        return r
 
     def jacobian(self, x):
         self.jacobian_calls += 1
@@ -41,7 +65,7 @@ class CountingModel(Model):
 
 
 def run_trial(name, limit, method, param, start, *, lbfgsb_options=None):
-    model = CountingModel(param)
+    model = CountingModel(param, limit)
     graded = w_for_loss(param.loss, param.delta)
     original_minimize = lbfgsb_module.minimize
     original_cg = LINEAR_SOLVERS["cg"]
@@ -62,6 +86,7 @@ def run_trial(name, limit, method, param, start, *, lbfgsb_options=None):
 
     with patch.dict(LINEAR_SOLVERS, cg=count_cg), patch.object(lbfgsb_module, "minimize", record_scipy_result):
         budget = Budget(model, limit, frac=1.0)
+        model.budget = budget
         start_score = budget.offer(start, "start")
         if method == "BB-PGD":
             x = bb_pgd(model, start, budget)
@@ -74,28 +99,27 @@ def run_trial(name, limit, method, param, start, *, lbfgsb_options=None):
 
     assert param.violation(x) == 0 and param.violation(budget.best_x) == 0
     assert np.isclose(problem.objective(budget.best_x, param), budget.best_f, rtol=1e-12, atol=0)
-    best = within_budget = start_score
-    best_at = 0.0
-    offers = []
-    for seconds, tag, score in budget.log:
-        best = min(best, score)
-        if seconds <= limit and score < within_budget:
-            within_budget, best_at = score, seconds
-        offers.append(dict(instance=name, budget_s=limit, method=method, elapsed_s=seconds,
-                           tag=tag, objective=score, best_offered=best, in_budget=seconds <= limit))
+    improvements = model.improvements
+    if not improvements:
+        raise RuntimeError("No feasible graded evaluation completed before the polishing cutoff")
+    best_at, within_budget = improvements[-1]
+    evaluations = [
+        dict(instance=name, budget_s=limit, method=method, elapsed_s=seconds, best_evaluated=score)
+        for seconds, score in improvements
+    ]
 
     summary = dict(
         instance=name, budget_s=limit, method=method, runtime_s=runtime,
         start_objective=start_score, best_in_budget=within_budget, best_in_budget_at_s=best_at,
         final_objective=budget.best_f, returned_iterate_objective=problem.objective(x, param),
         improvement_pct=100 * (start_score - within_budget) / start_score,
-        objective_calls=model.objective_calls, budget_offers=len(offers),
+        objective_calls=model.objective_calls, graded_evaluations=model.graded_evaluations, budget_offers=len(budget.log),
         gradient_calls=model.gradient_calls, residual_calls=model.residual_calls,
         jacobian_calls=model.jacobian_calls, cg_calls=cg_calls,
         scipy_iterations=stop.get("iterations", ""), scipy_evaluations=stop.get("calls", ""),
         stop=stop.get("message", ("deadline" if method == "L-BFGS-B" or runtime >= limit else "early stop")),
     )
-    return summary, offers
+    return summary, evaluations
 
 
 def main():
@@ -116,7 +140,7 @@ def main():
         lbfgsb_options = {"gtol": 1e-13, "ftol": 0.0}
     with (
         (args.output / "polish-trials.csv").open("x", newline="") as summary_file,
-        (args.output / "polish-offers.csv").open("x", newline="") as trace_file,
+        (args.output / "polish-evaluations.csv").open("x", newline="") as trace_file,
     ):
         for name, limit in cases:
             param = problem.load(COURSE / "public" / f"{name}.npz")
@@ -125,14 +149,14 @@ def main():
                 np.testing.assert_allclose(problem.objective(start, param), saved["objective"], rtol=0, atol=0)
             for method in methods:
                 np.random.seed(0)
-                row, offers = run_trial(name, limit, method, param, start, lbfgsb_options=lbfgsb_options)
+                row, evaluations = run_trial(name, limit, method, param, start, lbfgsb_options=lbfgsb_options)
                 if summary_file.tell() == 0:
                     summary = csv.DictWriter(summary_file, fieldnames=row)
-                    trace = csv.DictWriter(trace_file, fieldnames=offers[0])
+                    trace = csv.DictWriter(trace_file, fieldnames=evaluations[0])
                     summary.writeheader()
                     trace.writeheader()
                 summary.writerow(row)
-                trace.writerows(offers)
+                trace.writerows(evaluations)
                 summary_file.flush()
                 trace_file.flush()
                 print(f"{name} {limit:2d}s {method:11s} {row['runtime_s']:6.3f}s "

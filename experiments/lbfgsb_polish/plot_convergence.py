@@ -1,4 +1,4 @@
-"""Plot the best feasible objective offered by each polishing method."""
+"""Plot the best feasible objective evaluated by each polishing method."""
 
 import argparse
 import csv
@@ -11,13 +11,12 @@ import matplotlib.pyplot as plt
 COLORS = {"BB-PGD": "#356181", "weighted LM": "#826033", "L-BFGS-B": "#127872"}
 
 
-def load_offers(path):
+def load_evaluations(path):
     grouped = defaultdict(list)
     with path.open() as source:
         for row in csv.DictReader(source):
-            if row["in_budget"] == "True":
-                case = (row["instance"], int(row["budget_s"]), row["method"])
-                grouped[case].append((float(row["elapsed_s"]), float(row["best_offered"])))
+            case = (row["instance"], int(row["budget_s"]), row["method"])
+            grouped[case].append((float(row["elapsed_s"]), float(row["best_evaluated"])))
     return grouped
 
 
@@ -38,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     args = parser.parse_args()
-    grouped = load_offers(args.results / "polish-offers.csv")
+    grouped = load_evaluations(args.results / "polish-evaluations.csv")
 
     fig, axes = plt.subplots(2, 3, figsize=(11, 6), layout="constrained")
     for row, limit in enumerate((1, 15)):
