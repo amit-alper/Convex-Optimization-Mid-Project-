@@ -191,7 +191,7 @@ class LiftedObjective:
         return value, self.vector(gradient)
 
 
-def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT):
+def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT, minimizer=None):
     """Optimize from a feasible seed already scored before the cutoff."""
     if perf_counter() + RETURN_RESERVE_S >= deadline:
         return seed, seed_value, 0, "lifting deadline"
@@ -218,16 +218,17 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
             best, best_value = positions, value
         return value, gradient
 
+    minimize_run = minimize if minimizer is None else minimizer
     try:
-        result = minimize(evaluate, lifted.vector(seed), method="L-BFGS-B", jac=True, bounds=lifted.bounds,
-                          options={"ftol": np.finfo(float).eps, "gtol": 1e-10, "maxiter": 10**9, "maxfun": 10**9})
+        result = minimize_run(evaluate, lifted.vector(seed), method="L-BFGS-B", jac=True, bounds=lifted.bounds,
+                              options={"ftol": np.finfo(float).eps, "gtol": 1e-10, "maxiter": 10**9, "maxfun": 10**9})
         status = str(result.message)
     except DeadlineReached:
         status = "lifting deadline"
     return best, best_value, evaluations, status
 
 
-def prepare_lift(model, x, start_score, deadline, summary):
+def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None):
     """Probe curvature and optimize the lifted problem with the reviewed allocation."""
     param = model.param
     started = perf_counter()
@@ -256,7 +257,8 @@ def prepare_lift(model, x, start_score, deadline, summary):
     if seed is None:
         summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
         return modes, None
-    lifted, value, evaluations, stop = optimize_lifted(model, seed, seed_score, lift_deadline)
+    optimize = optimize_lifted if optimize is None else optimize
+    lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline)
     summary.update(lift_s=perf_counter() - started, lift_objective=value, lift_stop=stop,
                    lift_evaluations=evaluations, seed_peak_height=float(np.max(np.abs(seed[:, 2]))),
                    peak_height=float(np.max(np.abs(lifted[:, 2]))),

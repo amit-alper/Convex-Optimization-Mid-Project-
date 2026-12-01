@@ -4,11 +4,19 @@ This experiment starts from `c7ea165`. It enables `lbfgsb(..., fused=True)` for 
 
 The fused callback computes incidence displacements, lengths, and residuals once. It scores the residuals using the same loss arithmetic as the corresponding separate path, including the course Huber reduction in recovery. It then checks the score's completion time and retains eligible feasible points before computing unit directions and the analytical gradient. A late gradient can leave a valid score eligible, and a late score is discarded. Both paths use the same coordinate scaling, bounds, L-BFGS-B tolerances, and deadline reserves.
 
+## Invocation-scoped selection
+
+The fused entry point passes its polisher to the integrated solver for that call. The recipe and height recovery use that callable for their respective planar stages. A call that omits it uses the separate evaluator. The fixed-work and stage diagnostics also pass their instrumentation through local callables.
+
+The overlap and nesting regressions check evaluator selection in both planar stages. Both reproduce baseline contamination on `c0abb4d`. The failure regression verifies that a fused recovery exception retains the upstream incumbent and that the next baseline call follows its original path. All 92 tests passed with the fix.
+
+The fixed-work rerun again matched all 18 paired evaluation sequences, coordinates, and work counts exactly. Median evaluation CPU time fell 25.5–27.6% in the initial polish and 43.8–45.4% in recovery. Whole fixed-work solve CPU time fell 18.1–21.6% and 30.5–33.5%, respectively. All 12 official reruns returned valid solutions within budget. At 20 s, fused wall time fell 4.3–7.5%. Short B_1 took 11 ms longer and short C_1 took essentially the same time. The instrumented D_1 long pair matched both 2D starting and ending coordinates, with 401 initial and 349 recovery evaluations in each arm. These rerun measurements are local under `results/fused-edge-invocation-scope-c0abb4d/`.
+
 ## Numerical equivalence and fixed-work speedup
 
 The regression tests cover squared and Huber losses, fixed anchors, repeated edges, zero-length edges, a single geometry pass per evaluation, and both cutoff cases. The fixed-work benchmark uses the same saved endpoints for both arms. The upstream start is the output of weighted LM. The recovery start drops the heights from the saved `h/8` output. The isolated evaluator ran six alternating blocks of 80 paired objective-gradient calls per case. The optimization benchmark ran three paired solves per case, also alternating order, with an 80-iteration cap and no deadline. It uses the same solver tolerances as the official runs.
 
-All six sampled starting values and analytical gradients matched exactly. All 18 paired solves had identical objective evaluation sequences, final coordinates, and counts. All 89 repository tests passed. The table reports medians. Each iteration and evaluation count applies to both arms.
+All six sampled starting values and analytical gradients matched exactly. All 18 paired solves had identical objective evaluation sequences, final coordinates, and counts. The table reports medians. Each iteration and evaluation count applies to both arms.
 
 | Instance | Stage | CPU per objective-gradient pair (µs), original → fused | Fixed-work optimizer wall time (s), original → fused | Iterations / evaluations |
 |---|---|---:|---:|---:|

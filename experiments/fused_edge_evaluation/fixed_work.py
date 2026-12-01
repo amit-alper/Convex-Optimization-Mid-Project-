@@ -4,7 +4,6 @@ import argparse
 from functools import partial
 from pathlib import Path
 from time import perf_counter_ns, thread_time_ns
-from unittest.mock import patch
 
 import numpy as np
 
@@ -58,12 +57,12 @@ def evaluation_timing(model, x, *, calls=80):
 def optimize(model, x, variant):
     budget = Budget(model, np.inf)
     probe = EvaluationProbe(maxiter=MAXITER, save_scores=True)
-    with patch.object(optimizer, "minimize", probe.wrap(optimizer.minimize)):
-        cpu = thread_time_ns()
-        started = perf_counter_ns()
-        out = optimizer.lbfgsb(model, x, budget, fused=variant == "fused")
-        wall = (perf_counter_ns() - started) * 1e-9
-        cpu = (thread_time_ns() - cpu) * 1e-9
+    minimize = probe.wrap(optimizer.minimize)
+    cpu = thread_time_ns()
+    started = perf_counter_ns()
+    out = optimizer.lbfgsb(model, x, budget, fused=variant == "fused", minimizer=minimize)
+    wall = (perf_counter_ns() - started) * 1e-9
+    cpu = (thread_time_ns() - cpu) * 1e-9
     param = model.param
     assert param.violation(out) == 0
     return out, probe, dict(wall_s=wall, cpu_s=cpu, entry_objective=problem.objective(x, param),

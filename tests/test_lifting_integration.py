@@ -48,7 +48,8 @@ class LiftingIntegrationTests(unittest.TestCase):
                     x, report_budget = integrated.run(self.param, limit, lifting=enabled)
                 self.assertIs(x, self.start)
                 self.assertEqual(report_budget.lifting_report["status"], status)
-                upstream.assert_called_once_with(self.param, limit, record=None, verbose=False, finish=None)
+                upstream.assert_called_once_with(self.param, limit, record=None, verbose=False, finish=None,
+                                                 polish=None, wrap_recipe=None)
 
     def test_leftover_time_gate_and_both_deadline_caps(self):
         for entry, cap in ((4., 10.), (9., 8.), (15.5, None)):
@@ -82,7 +83,7 @@ class LiftingIntegrationTests(unittest.TestCase):
         lifted = lift.at_height(self.start, self.param.free, [.01])
         violation = self.param.violation
 
-        def recover(planar, _lifted, local, _deadline, *, gradual):
+        def recover(planar, _lifted, local, _deadline, *, gradual, polish=None):
             local.offer_scored(self.improved, planar.objective(self.improved), "recovered", evaluated_at=16.)
             return []
 
@@ -129,7 +130,7 @@ class LiftingIntegrationTests(unittest.TestCase):
         def recipe(_model, _time):
             return lambda _m, _b: self.start, [("polish lbfgsb", lambda _m, _x, _b: worse)]
 
-        def recover(planar, _lifted, local, _deadline, *, gradual):
+        def recover(planar, _lifted, local, _deadline, *, gradual, polish=None):
             local.offer_scored(self.improved, planar.objective(self.improved), "recovered")
             return []
 

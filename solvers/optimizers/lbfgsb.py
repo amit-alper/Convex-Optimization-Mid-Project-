@@ -12,7 +12,7 @@ class _DeadlineReached(Exception):
     """Unwind SciPy even if it is still evaluating a line search."""
 
 
-def lbfgsb(model, x, budget, *, tag="polish lbfgsb", fused=False):
+def lbfgsb(model, x, budget, *, tag="polish lbfgsb", fused=False, minimizer=None):
     """Return the best feasible graded point evaluated before the deadline."""
     start = project(x, model.param)
     # Finalization publishes the cached score. Allow extra time for diagnostic recorders.
@@ -75,8 +75,9 @@ def lbfgsb(model, x, budget, *, tag="polish lbfgsb", fused=False):
         if iteration == 1 or iteration % 20 == 0:
             publish_best()
 
+    minimize_run = minimize if minimizer is None else minimizer
     try:
-        minimize(
+        minimize_run(
             evaluate, model.to_vector(start), method="L-BFGS-B", jac=True,
             bounds=Bounds(0.0, 1.0), callback=record_progress,
             # Objectives and gradients use the scale of the mean course loss.

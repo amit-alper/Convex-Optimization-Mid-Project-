@@ -1,6 +1,8 @@
 """Numerical and deadline regressions for the opt-in planar evaluation."""
 
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 import unittest
 from unittest.mock import patch
 
@@ -11,11 +13,15 @@ from pipelines.paths import COURSE, SOLVERS
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
+import gnc_v5_lbfgsb as upstream
+import gnc_v5_lbfgsb_lifting as integrated
 from core import budget as budget_module
 from core.budget import Budget
 from core.derivatives import Model
+from experiments.fused_edge_evaluation import fused_solver
 from initialization.baseline_initialization import mds_start
 from optimizers import lbfgsb as optimizer
+from optimizers.dimension_lifting import at_height
 from optimizers.height_recovery import PlanarModel
 
 
@@ -124,6 +130,118 @@ class FusedEdgeTests(unittest.TestCase):
         gradient.assert_called_once()
         np.testing.assert_array_equal(result, x)
         self.assertEqual(budget.best_f, problem.objective(x, param))
+
+
+class EvaluatorScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.separate = []
+        self.evaluated = []
+        self.on_initialize = {}
+        self.failing_recovery = None
+        gradient = Model.gradient
+        edge_gradient = Model.gradient_from_edge_terms
+
+        def recipe(_model, _limit):
+            def initialize(model, _budget):
+                hook = self.on_initialize.get(model.param.kind)
+                if hook is not None:
+                    hook()
+                return model.param.x0
+
+            return initialize, [("polish pgd", None)]
+
+        def prepare(model, incumbent, *_):
+            return [], at_height(incumbent, model.param.free, 0.)
+
+        def minimize(evaluate, initial, **_):
+            evaluate(initial)
+            evaluate(initial - [.2, 0.])
+
+        def separate(model, x):
+            self.separate.append(self.stage(model))
+            return gradient(model, x)
+
+        def from_edges(model, r, u):
+            name, stage = self.stage(model)
+            self.evaluated.append((name, stage))
+            if name == self.failing_recovery and stage == "recovery":
+                raise RuntimeError("recovery evaluation failed")
+            return edge_gradient(model, r, u)
+
+        self.enterContext(patch.object(upstream, "original_recipe", recipe))
+        self.enterContext(patch.object(integrated, "prepare_lift", prepare))
+        self.enterContext(patch.object(optimizer, "minimize", minimize))
+        self.enterContext(patch.object(Model, "gradient", separate))
+        self.enterContext(patch.object(Model, "gradient_from_edge_terms", from_edges))
+
+    @staticmethod
+    def instance(name):
+        x = np.array([[0., 0.], [.6, 0.]])
+        return problem.Instance(
+            dict(x0=x, edges=np.array([(0, 1)]), dist=np.array([.2]), anchor=np.array([0]), anchor_pos=x[:1]),
+            dict(kind=name, n=len(x), q=2, loss="huber", delta=.1),
+        )
+
+    @staticmethod
+    def stage(model):
+        return model.param.kind, "recovery" if isinstance(model, PlanarModel) else "initial"
+
+    def assert_evaluator(self, name, *, fused):
+        actual = [stage for run, stage in self.evaluated if run == name]
+        separate = [stage for run, stage in self.separate if run == name]
+        self.assertEqual(actual, ["initial", "initial", "recovery", "recovery"])
+        self.assertEqual(separate, [] if fused else actual)
+
+    def test_overlapping_baseline_and_fused_calls_keep_their_own_evaluators(self):
+        entered, release = Event(), Event()
+        control = integrated.solver(self.instance("control"), 20.)
+
+        def pause():
+            entered.set()
+            if not release.wait(5.):
+                raise TimeoutError("overlapping baseline did not finish")
+
+        self.on_initialize["fused"] = pause
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            future = worker.submit(fused_solver.solver, self.instance("fused"), 20.)
+            try:
+                self.assertTrue(entered.wait(5.))
+                baseline = integrated.solver(self.instance("overlap"), 20.)
+            finally:
+                release.set()
+            fused = future.result(timeout=5.)
+        self.assert_evaluator("overlap", fused=False)
+        self.assert_evaluator("fused", fused=True)
+        np.testing.assert_array_equal(baseline, control)
+        np.testing.assert_array_equal(fused, control)
+
+    def test_nested_calls_keep_each_selection_through_planar_recovery(self):
+        nested = {}
+        self.on_initialize["outer"] = lambda: nested.update(
+            baseline=integrated.solver(self.instance("middle"), 20.))
+        self.on_initialize["middle"] = lambda: nested.update(
+            fused=fused_solver.solver(self.instance("inner"), 20.))
+
+        outer = fused_solver.solver(self.instance("outer"), 20.)
+        self.assert_evaluator("outer", fused=True)
+        self.assert_evaluator("middle", fused=False)
+        self.assert_evaluator("inner", fused=True)
+        np.testing.assert_array_equal(nested["baseline"], outer)
+        np.testing.assert_array_equal(nested["fused"], outer)
+
+    def test_fused_recovery_exception_retains_incumbent_and_leaves_baseline_unchanged(self):
+        control = integrated.solver(self.instance("control"), 20.)
+        self.failing_recovery = "failure"
+        fused = fused_solver.solver(self.instance("failure"), 20.)
+        baseline = integrated.solver(self.instance("after"), 20.)
+
+        self.assertEqual([stage for name, stage in self.evaluated if name == "failure"],
+                         ["initial", "initial", "recovery"])
+        self.assertFalse(any(name == "failure" for name, _ in self.separate))
+        self.assert_evaluator("after", fused=False)
+        np.testing.assert_allclose(fused, [[0., 0.], [.4, 0.]], atol=1e-15, rtol=0.)
+        np.testing.assert_allclose(control, [[0., 0.], [.2, 0.]], atol=1e-15, rtol=0.)
+        np.testing.assert_array_equal(baseline, control)
 
 
 if __name__ == "__main__":

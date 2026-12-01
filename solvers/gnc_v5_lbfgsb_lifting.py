@@ -14,7 +14,7 @@ LIFT_CAP_S = 10.0
 MIN_REMAINING_S = 2.0
 
 
-def finish_lifting(model, budget, report):
+def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=None):
     started = perf_counter()
     remaining = budget.deadline - started
     report.update(entry_s=started - budget.t0, remaining_s=remaining)
@@ -39,11 +39,13 @@ def finish_lifting(model, budget, report):
         local = Budget(planar, cap - started, frac=1., t0=started)
         local.offer_scored(incumbent, incumbent_score, "incumbent", evaluated_at=evaluated_at)
 
-        _, lifted = prepare_lift(planar, incumbent, incumbent_score, deadline, report)
+        prepare = prepare_lift if prepare is None else prepare
+        _, lifted = prepare(planar, incumbent, incumbent_score, deadline, report)
         if lifted is None:
             report["status"] = report["lift_stop"]
             return
-        report["recovery"] = recover_planar(planar, lifted, local, deadline, gradual=True)
+        recover = recover_planar if recover is None else recover
+        report["recovery"] = recover(planar, lifted, local, deadline, gradual=True, polish=polish)
 
         validating = perf_counter()
         try:
@@ -70,7 +72,8 @@ def finish_lifting(model, budget, report):
         report["elapsed_s"] = perf_counter() - started
 
 
-def run(param, max_time, *, record=None, verbose=False, lifting=True):
+def run(param, max_time, *, record=None, verbose=False, lifting=True, polish=None, wrap_recipe=None, lift_finish=None):
+    """Run with an optional invocation-local polisher for both planar stages."""
     report = {}
     if not lifting:
         report["status"] = "disabled"
@@ -81,15 +84,16 @@ def run(param, max_time, *, record=None, verbose=False, lifting=True):
     finish = None
     if not report:
         report["status"] = "no-incumbent"
-        finish = partial(finish_lifting, report=report)
-    x, budget = run_lbfgsb(param, max_time, record=record, verbose=verbose, finish=finish)
+        finish = partial(finish_lifting if lift_finish is None else lift_finish, report=report, polish=polish)
+    x, budget = run_lbfgsb(param, max_time, record=record, verbose=verbose, finish=finish,
+                          polish=polish, wrap_recipe=wrap_recipe)
     if budget is not None:
         budget.lifting_report = report
     return x, budget
 
 
-def solve(param, max_time, *, record=None, lifting=True):
-    return run(param, max_time, record=record, lifting=lifting)[0]
+def solve(param, max_time, *, record=None, lifting=True, polish=None):
+    return run(param, max_time, record=record, lifting=lifting, polish=polish)[0]
 
 
 def solver(param, max_time):
