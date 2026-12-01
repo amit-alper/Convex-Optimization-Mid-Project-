@@ -29,7 +29,7 @@ class PlanarModel(Model):
         return problem.objective(x, self.param)
 
 
-def lift_and_polish(model, x, budget, deadline, summary):
+def prepare_lift(model, x, budget, deadline, summary):
     param = model.param
     started = perf_counter()
     curvature_deadline = min(started + CURVATURE_CAP_S, deadline)
@@ -56,7 +56,13 @@ def lift_and_polish(model, x, budget, deadline, summary):
                    lift_evaluations=evaluations, seed_peak_height=float(np.max(np.abs(seed[:, 2]))),
                    peak_height=float(np.max(np.abs(lifted[:, 2]))),
                    rms_height=float(np.sqrt(np.mean(lifted[param.free, 2] ** 2))))
+    return modes, lifted
 
+
+def lift_and_polish(model, x, budget, deadline, summary):
+    modes, lifted = prepare_lift(model, x, budget, deadline, summary)
+    if lifted is None:
+        return modes, lifted
     drop_started = perf_counter()
     dropped = lifted[:, :2].copy()
     drop_score = model.objective(dropped)

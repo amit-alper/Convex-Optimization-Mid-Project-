@@ -137,13 +137,13 @@ def seed_height(param, x, mode, start_score, deadline):
 
 
 class LiftedObjective:
-    def __init__(self, model):
+    def __init__(self, model, *, height_limit=HEIGHT_LIMIT):
         self.model = model
         self.param = model.param
         self.template = np.zeros((self.param.n, 3))
         self.template[self.param.anchor, :2] = self.param.anchor_pos
         count = len(self.param.free)
-        self.bounds = Bounds(np.tile([0., 0., -HEIGHT_LIMIT], count), np.tile([1., 1., HEIGHT_LIMIT], count))
+        self.bounds = Bounds(np.tile([0., 0., -height_limit], count), np.tile([1., 1., height_limit], count))
 
     def vector(self, positions):
         return positions[self.param.free].ravel()
@@ -166,8 +166,8 @@ class LiftedObjective:
         return value, self.vector(gradient)
 
 
-def optimize_lifted(model, seed, seed_value, deadline):
-    lifted = LiftedObjective(model)
+def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT):
+    lifted = LiftedObjective(model, height_limit=height_limit)
     best, best_value = seed, seed_value
     longest = 0.0
     evaluations = 0
