@@ -27,14 +27,7 @@ class PlanarModel(Model):
 
 
 class PlanarStageBudget(Budget):
-    """Admit only scores completed within this experimental planar stage."""
-
-    def offer_scored(self, x, f, tag="", *, evaluated_at=None):
-        if evaluated_at is None:
-            evaluated_at = self.t0 + self.elapsed()
-        if evaluated_at < self.deadline:
-            return super().offer_scored(x, f, tag, evaluated_at=evaluated_at)
-        return f
+    """Independent budget for the feasible planar offers of one recovery stage."""
 
 
 def peak_height(positions):

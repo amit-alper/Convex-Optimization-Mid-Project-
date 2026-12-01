@@ -33,6 +33,7 @@ import scipy.sparse.linalg as spla
 from problem import project
 from core.budget import QuietBudget
 from core.derivatives import Model
+from initialization.baseline_initialization import from_x0
 from optimizers.weighted_lm import weighted_lm
 
 
@@ -48,8 +49,11 @@ class SpreadModel(Model):
         return length - self.param.dist, difference / np.maximum(length, MIN_LENGTH)[:, None]
 
 
-def harmonic_start(param, edge_mask=None, weights=None):
-    """Projected rubber-band layout. edge_mask: use only these edges. weights: spring strength per edge."""
+def harmonic_start(param, edge_mask=None, weights=None, *, budget=None):
+    """Projected rubber-band layout with optional spring weights, edge mask, and deadline."""
+    quiet = QuietBudget(budget)
+    if quiet.expired():
+        return from_x0(param)
     keep = np.ones(len(param.dist), dtype=bool) if edge_mask is None else np.asarray(edge_mask, dtype=bool)
     strength = np.ones(keep.sum()) if weights is None else np.asarray(weights, float)[keep]
     first, second = param.edges[keep].T
@@ -60,25 +64,41 @@ def harmonic_start(param, edge_mask=None, weights=None):
     l_ff = laplacian[free][:, free]
     rhs = -(laplacian[free][:, anchor] @ param.anchor_pos)
     l_ff = l_ff + sp.identity(len(free)) * 1e-10 * max(l_ff.diagonal().max(), 1.0)   # no path to an anchor
-    lu = spla.splu(l_ff.tocsc())
+    system = l_ff.tocsc()
+    if quiet.expired():
+        return from_x0(param)
+    lu = spla.splu(system)
+    columns = []
+    for k in range(param.q):
+        if quiet.expired():
+            return from_x0(param)
+        columns.append(lu.solve(rhs[:, k]))
+    if quiet.expired():
+        return from_x0(param)
     x = np.empty((n, param.q))
     x[anchor] = param.anchor_pos
-    x[free] = np.column_stack([lu.solve(rhs[:, k]) for k in range(param.q)])
+    x[free] = np.column_stack(columns)
     x[~np.all(np.isfinite(x), axis=1)] = 0.5
     return project(x, param)
 
 
-def two_hop_pairs(param, per_node, seed):
-    """Unmeasured pairs with a common neighbor, at most per_node (random) per node, each pair once."""
+def two_hop_pairs(param, per_node, seed, *, budget=None):
+    """Unmeasured two-hop pairs (at most per_node per node), or None at the setup cutoff."""
     n = param.n
     first, second = param.edges.T
     adjacency = sp.coo_matrix((np.ones(len(first)), (first, second)), shape=(n, n)).tocsr()
     adjacency = ((adjacency + adjacency.T) > 0).astype(np.int8)
+    if budget is not None and budget.expired():
+        return None
     two_hop = (adjacency @ adjacency).tocsr()
+    if budget is not None and budget.expired():
+        return None
     two_hop.setdiag(0)
     two_hop = two_hop - two_hop.multiply(adjacency)              # drop pairs that are measured
     two_hop.eliminate_zeros()
     two_hop = sp.triu(two_hop, 1).tocsr()
+    if budget is not None and budget.expired():
+        return None
     rng = np.random.default_rng(seed)
     rows, cols = [], []
     for k in range(n):
@@ -94,7 +114,13 @@ def spread(param, x, budget=None, iters=30, per_node=8, r_quantile=0.9, strength
            linear="cg"):
     """Spread x (see the module docstring). budget: anything with expired() (default: no deadline);
     nothing is offered to it, since the auxiliary problem is not the graded objective."""
-    pair_first, pair_second = two_hop_pairs(param, per_node, seed)
+    quiet = QuietBudget(budget)
+    if quiet.expired():
+        return x
+    pairs = two_hop_pairs(param, per_node, seed, budget=budget)
+    if pairs is None or quiet.expired():
+        return x
+    pair_first, pair_second = pairs
     radio_range = float(np.quantile(param.dist, r_quantile))
     auxiliary = SimpleNamespace(
         n=param.n, q=param.q, anchor=param.anchor, anchor_pos=param.anchor_pos, free=param.free,
@@ -109,11 +135,14 @@ def spread(param, x, budget=None, iters=30, per_node=8, r_quantile=0.9, strength
         w[measured:] *= strength * (r[measured:] < 0)          # unmeasured pairs: push apart only if too close
         return w
 
-    quiet = QuietBudget(budget)
-    return weighted_lm(SpreadModel(auxiliary), x, weights, quiet, max_iters=iters, offer=False, linear=linear,
-                       tag="spread")
+    if quiet.expired():
+        return x
+    model = SpreadModel(auxiliary)
+    if quiet.expired():
+        return x
+    return weighted_lm(model, x, weights, quiet, max_iters=iters, offer=False, linear=linear, tag="spread")
 
 
 def spread_rubber_band_start(param, budget=None, **options):
-    """The rubber band, then spread. budget: optional deadline for the spread (anything with expired())."""
-    return spread(param, harmonic_start(param), budget, **options)
+    """The rubber band, then spread, with an optional budget for both stages."""
+    return spread(param, harmonic_start(param, budget=budget), budget, **options)

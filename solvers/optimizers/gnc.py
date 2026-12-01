@@ -30,10 +30,17 @@ C_MULT = 2.0      # default cutoff of run_gnc: c = C_MULT * delta
 
 
 def gnc(model, x, budget, c, mu_factor=1.4, inner_iters=3, final_iters=20, mu_max=1e4, time_share=0.6,
-        local=weighted_lm, tag="gnc", mu_factor_min=None):
-    """mu_factor_min: if given, the schedule may also slow down (factor between mu_factor_min and
-    mu_factor) when rounds are cheap, so that GNC uses its whole time share instead of ending early."""
-    r = model.residuals(project(x, model.param))
+        local=weighted_lm, tag="gnc", mu_factor_min=None, *, return_weights=True):
+    """Run the time-aware schedule; omit final diagnostic weights with return_weights=False.
+
+    mu_factor_min allows the schedule to slow down when rounds are cheap.
+    """
+    x = project(x, model.param)
+    if budget.expired() and not return_weights:
+        return x, None
+    r = model.residuals(x)
+    if budget.expired():
+        return x, w_geman_mcclure(1.0, c)(r) if return_weights else None
     mu = float(np.clip(2.0 * np.max(r * r) / (c * c), 1.0, mu_max))
     sub = budget.share(time_share)                   # GNC, final stage included, ends by sub.deadline
     t_end = sub.deadline - 0.15 * sub.remaining()    # leave ~15% of the share for the final stage
@@ -50,8 +57,9 @@ def gnc(model, x, budget, c, mu_factor=1.4, inner_iters=3, final_iters=20, mu_ma
         else:
             factor = max(mu_factor if mu_factor_min is None else mu_factor_min, mu ** (1.0 / rounds_left))
         mu = max(1.0, mu / factor)
-    x = local(model, x, w_geman_mcclure(1.0, c), sub, max_iters=final_iters, tag=f"{tag} mu=1")
-    final_weights = w_geman_mcclure(1.0, c)(model.residuals(x))
+    if not sub.expired():
+        x = local(model, x, w_geman_mcclure(1.0, c), sub, max_iters=final_iters, tag=f"{tag} mu=1")
+    final_weights = w_geman_mcclure(1.0, c)(model.residuals(x)) if return_weights else None
     return x, final_weights
 
 
@@ -63,6 +71,8 @@ def run_gnc(param, max_time, *, x0=None, record=None, linear="cg"):
     x = project(param.x0 if x0 is None else x0, param)
     budget.offer(x, "start")
     scale = param.delta if param.loss == "huber" else float(np.median(param.dist))
-    gnc(model, x, budget, C_MULT * scale, time_share=1.0, local=partial(weighted_lm, linear=linear))
-    budget.record_final(budget.best_x)
-    return budget.best_x
+    gnc(model, x, budget, C_MULT * scale, time_share=1.0, local=partial(weighted_lm, linear=linear),
+        return_weights=False)
+    result = x if budget.best_x is None else budget.best_x
+    budget.record_final(result)
+    return result

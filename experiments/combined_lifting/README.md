@@ -30,3 +30,15 @@ The combined tests above exercise the real recipe with a renamed BB-PGD label an
 ```bash
 run_python -m unittest discover -s tests -p test_lbfgsb.py -k pipeline_finalizes -v
 ```
+
+## Upstream deadline regression
+
+The parent budget retains only offers evaluated before their originating cutoff. Cached scores carry their completion time, so a later gradient or recorder cannot disqualify an on-time score. Weighted LM returns its last on-time iterate and GNC skips the final pass after expiry. GNC still provides diagnostic weights to direct callers that request them.
+
+Hop-count MDS and harmonic/spread initialization check deadlines between expensive calls. If short-budget initialization misses the upstream cutoff before an incumbent is scored, any escape starts from the projected course start and uses only the time left on the original clock. Native numerical-library calls can still overrun a deadline before returning control.
+
+Run the controlled-clock tests without running the official benchmarks:
+
+```bash
+run_python -m unittest discover -s tests -p test_pipeline_deadlines.py -v
+```

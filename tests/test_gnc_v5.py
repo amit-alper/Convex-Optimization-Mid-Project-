@@ -246,7 +246,7 @@ class StartTests(unittest.TestCase):
         x = spread_rubber_band_start(param)
         self.assertLess(problem.objective(x, param), problem.objective(band, param))
         expired = Mock(expired=Mock(return_value=True))
-        np.testing.assert_array_equal(spread_rubber_band_start(param, expired), band)
+        np.testing.assert_array_equal(spread_rubber_band_start(param, expired), problem.project(param.x0, param))
 
 
 class SolverTests(unittest.TestCase):

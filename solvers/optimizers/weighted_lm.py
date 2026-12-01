@@ -73,26 +73,39 @@ def weighted_lm(model, x, weight_rule, budget, max_iters=100, lam=1e-3, rtol=1e-
     param = model.param
     x = project(x, param)
     z = model.to_vector(x)
-    r, J = model.residuals(x), model.jacobian(x)
-    w = weight_rule(r)
-    cost = 0.5 * float(w @ (r * r))
     small, dz = 0, None
     for _ in range(max_iters):
         if budget.expired():
             break
+        r = model.residuals(x)
+        if budget.expired():
+            break
+        J = model.jacobian(x)
+        if budget.expired():
+            break
+        w = weight_rule(r)
+        cost = 0.5 * float(w @ (r * r))
         JW = sp.diags(w) @ J
         A = (J.T @ JW).tocsr()
+        if budget.expired():
+            break
         g = JW.T @ r
         diag = np.maximum(A.diagonal(), 1e-12)
         while not budget.expired():
             dz = solve(A, diag, lam, g, x0=dz)
+            if budget.expired():
+                return x
             if not np.all(np.isfinite(dz)):
                 dz = None
                 lam *= 4.0
                 continue
             x_new = project(model.to_positions(z + dz, x), param)
+            if budget.expired():
+                return x
             r_new = model.residuals(x_new)
             cost_new = 0.5 * float(w @ (r_new * r_new))
+            if budget.expired():
+                return x
             if np.isfinite(cost_new) and cost_new < cost:
                 lam = max(lam / 3.0, 1e-12)
                 break
@@ -101,13 +114,11 @@ def weighted_lm(model, x, weight_rule, budget, max_iters=100, lam=1e-3, rtol=1e-
                 return x
         else:
             break
+        # Commit the iterate only if its required graded score made the cutoff.
+        if offer and budget.offer(x_new, tag) == np.inf:
+            return x
         decrease = (cost - cost_new) / max(cost, 1e-300)
         x, z = x_new, model.to_vector(x_new)
-        r, J = model.residuals(x), model.jacobian(x)
-        w = weight_rule(r)
-        cost = 0.5 * float(w @ (r * r))
-        if offer:
-            budget.offer(x, tag)
         small = small + 1 if decrease < rtol else 0
         if small >= 3:
             break
@@ -122,5 +133,6 @@ def run_weighted_lm(param, max_time, *, x0=None, record=None, linear="cg"):
     x = project(param.x0 if x0 is None else x0, param)
     budget.offer(x, "start")
     weighted_lm(model, x, w_for_loss(param.loss, param.delta), budget, max_iters=10**9, linear=linear)
-    budget.record_final(budget.best_x)
-    return budget.best_x
+    result = x if budget.best_x is None else budget.best_x
+    budget.record_final(result)
+    return result

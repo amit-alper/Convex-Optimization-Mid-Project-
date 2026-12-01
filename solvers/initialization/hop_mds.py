@@ -11,11 +11,14 @@ node is placed by triangulation from its distances to the landmarks. The anchor 
 initialization/mds.py (align_to_anchors), as is the landmark MDS (classical_mds).
 """
 
+from time import perf_counter
+
 import numpy as np
 import scipy.sparse as sp
 from scipy.sparse.csgraph import shortest_path
 
 from problem import project
+from initialization.baseline_initialization import from_x0
 from initialization.mds import align_to_anchors, classical_mds
 
 
@@ -37,25 +40,53 @@ def fill_unreachable(distances):
     return distances
 
 
-def landmark_mds(distances, landmarks, q, seed=0):
+def landmark_mds(distances, landmarks, q, seed=0, *, expired=None):
     """Landmark MDS. distances: (k, n) distances from the k landmarks to every node -> n x q layout."""
     landmark_layout = classical_mds(distances[:, landmarks].copy(), q, seed)   # (k, q)
+    if expired is not None and expired():
+        return None
     squared = distances * distances
     mean = squared[:, landmarks].mean(axis=0)                                  # (k,)
-    return (-0.5 * np.linalg.pinv(landmark_layout) @ (squared - mean[:, None])).T
+    if expired is not None and expired():
+        return None
+    inverse = np.linalg.pinv(landmark_layout)
+    if expired is not None and expired():
+        return None
+    return (-0.5 * inverse @ (squared - mean[:, None])).T
 
 
-def hop_mds_start(param, landmarks=LANDMARKS, seed=0, edge_mask=None):
-    """Projected hop-count MDS layout. landmarks: number of landmark nodes (all anchors always are);
-    None or >= n means full MDS. edge_mask: use only these edges."""
+def hop_mds_start(param, landmarks=LANDMARKS, seed=0, edge_mask=None, *, deadline=None):
+    """Projected hop-count MDS layout, falling back to the course start if time expires.
+
+    Use all anchors and sampled landmarks, or full MDS when landmarks is None or at least n.
+    Optionally restrict the graph to the edges selected by edge_mask.
+    """
+    def expired():
+        return deadline is not None and perf_counter() >= deadline
+
+    if expired():
+        return from_x0(param)
     graph = hop_graph(param, edge_mask)
-    if landmarks is None or landmarks >= param.n:
-        distances = fill_unreachable(shortest_path(graph, method="D", directed=False))
-        layout = classical_mds(distances, param.q, seed)
-    else:
+    if expired():
+        return from_x0(param)
+    chosen = None
+    if landmarks is not None and landmarks < param.n:
         rng = np.random.default_rng(seed)
         sensors = np.setdiff1d(np.arange(param.n), param.anchor)
         chosen = np.concatenate([param.anchor, rng.choice(sensors, landmarks - len(param.anchor), replace=False)])
-        distances = fill_unreachable(shortest_path(graph, method="D", directed=False, indices=chosen))
-        layout = landmark_mds(distances, chosen, param.q, seed)
-    return project(align_to_anchors(layout, param), param)
+    if expired():
+        return from_x0(param)
+    distances = shortest_path(graph, method="D", directed=False, indices=chosen)
+    if expired():
+        return from_x0(param)
+    distances = fill_unreachable(distances)
+    if expired():
+        return from_x0(param)
+    if chosen is None:
+        layout = classical_mds(distances, param.q, seed)
+    else:
+        layout = landmark_mds(distances, chosen, param.q, seed, expired=expired)
+    if layout is None or expired():
+        return from_x0(param)
+    positions = align_to_anchors(layout, param)
+    return from_x0(param) if expired() else project(positions, param)

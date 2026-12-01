@@ -129,7 +129,7 @@ class LiftingContinuationTests(unittest.TestCase):
         model = recovery.PlanarModel(self.param)
         original = model.objective
         budget = Budget(model, 2., frac=1, t0=0.)
-        budget.offer_scored(self.x, original(self.x), "incumbent")
+        budget.offer_scored(self.x, original(self.x), "incumbent", evaluated_at=0.)
 
         def score(x):
             nonlocal now
@@ -156,7 +156,7 @@ class LiftingContinuationTests(unittest.TestCase):
         lifted = self.lifted.copy()
         lifted[1, 0] = .4
         budget = Budget(model, 2., frac=1, t0=0.)
-        budget.offer_scored(incumbent, model.objective(incumbent), "incumbent")
+        budget.offer_scored(incumbent, model.objective(incumbent), "incumbent", evaluated_at=0.)
 
         def polish(_model, _x, local):
             nonlocal now

@@ -16,6 +16,8 @@ from core.derivatives import Model
 
 def run_steps(model, initialize, steps, budget, *, score_final_step=True):
     """initialize: (model, budget) -> x.  steps: list of (name, step). Returns budget.best_x."""
+    if budget.expired():
+        return budget.best_x
     try:
         x = initialize(model, budget)
         budget.offer(x, "init")
@@ -62,6 +64,11 @@ def solve(param, max_time, recipe, *, frac=TIME_FRACTION, verbose=False, record=
             x = run_steps(model, initialize, steps, budget, score_final_step=score_final_step)
         finally:
             budget.deadline = deadline
+        if finish is not None and reserve_s > 0 and x is None:
+            # If no upstream score made its cutoff, prepare the feasible fallback
+            # on the remaining clock. The expired upstream output is discarded.
+            budget.offer(param.x0, "init (fallback x0)")
+            x = budget.best_x
         if finish is not None and x is not None:
             try:
                 finish(model, budget)

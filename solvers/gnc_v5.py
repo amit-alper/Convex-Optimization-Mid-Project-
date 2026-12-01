@@ -54,7 +54,7 @@ def choose_start(model, budget, cfg=CONFIG):
         return mds_start(param, deadline=budget.deadline)
     if anchor_spread(param) > cfg["spread_min"]:
         return spread_rubber_band_start(param, budget)
-    return hop_mds_start(param)
+    return hop_mds_start(param, deadline=budget.deadline)
 
 
 def recipe(model, max_time, cfg=CONFIG, *, final_polish=None):
@@ -70,7 +70,8 @@ def recipe(model, max_time, cfg=CONFIG, *, final_polish=None):
                                                  mu_factor_min=cfg["mu_factor_min"],
                                                  inner_iters=cfg["inner_iters"],
                                                  final_iters=cfg["final_iters"],
-                                                 time_share=cfg["gnc_time_share"], local=local)[0]))
+                                                 time_share=cfg["gnc_time_share"], local=local,
+                                                 return_weights=False)[0]))
     steps.append(("polish lm", lambda m, x, b: local(m, x, graded, b.share(cfg["polish_lm_share"]),
                                                     max_iters=10**9, rtol=cfg["polish_lm_rtol"],
                                                     tag="polish lm")))

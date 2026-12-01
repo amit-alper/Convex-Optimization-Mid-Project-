@@ -44,22 +44,37 @@ class Budget:
 
     def share(self, fraction):
         """A budget for a sub-step: it expires after `fraction` of the time left now (or at this
-        budget's deadline), and forwards everything it is offered to this budget."""
+        budget's deadline), and forwards on-time offers to this budget."""
         return SubBudget(self, perf_counter() + fraction * max(self.remaining(), 0.0))
 
     def offer(self, x, tag=""):
-        """Project x, evaluate the graded objective, keep it if it is the best so far. Returns the value."""
+        """Project and score x before this budget's cutoff, returning inf on a missed cutoff."""
+        return self._offer_before(x, tag, self.deadline)
+
+    def _offer_before(self, x, tag, deadline):
+        cutoff = min(self.deadline, deadline)
+        if perf_counter() >= cutoff:
+            return np.inf
         if not np.all(np.isfinite(x)):
             self.log.append((self.elapsed(), tag, np.inf))
             return np.inf
         xp = project(x, self.model.param)
-        return self.offer_scored(xp, self.model.objective(xp), tag)
+        if perf_counter() >= cutoff:
+            return np.inf
+        value = self.model.objective(xp)
+        evaluated_at = perf_counter()
+        if evaluated_at >= cutoff:
+            return np.inf
+        return self.offer_scored(xp, value, tag, evaluated_at=evaluated_at)
 
     def offer_scored(self, x, f, tag="", *, evaluated_at=None, force_record=False):
-        """Publish a feasible point and its score. evaluated_at uses the perf_counter clock."""
+        """Publish a feasible point scored before the cutoff, using the perf_counter timestamp."""
+        evaluated_at = perf_counter() if evaluated_at is None else evaluated_at
+        if not evaluated_at < self.deadline:
+            return np.inf
         if np.isfinite(f) and f < self.best_f:
             self.best_x, self.best_f, self.best_tag = x.copy(), f, tag
-        elapsed = self.elapsed() if evaluated_at is None else evaluated_at - self.t0
+        elapsed = evaluated_at - self.t0
         self.log.append((elapsed, tag, f))
         if self.verbose:
             print(f"  [{elapsed:6.2f}s] {tag:28s} f = {f:.6e}   best = {self.best_f:.6e}")
@@ -97,9 +112,15 @@ class SubBudget:
         return SubBudget(self, perf_counter() + fraction * max(self.remaining(), 0.0))
 
     def offer(self, x, tag=""):
-        return self.parent.offer(x, tag)
+        return self._offer_before(x, tag, self.deadline)
+
+    def _offer_before(self, x, tag, deadline):
+        return self.parent._offer_before(x, tag, min(self.deadline, deadline))
 
     def offer_scored(self, x, f, tag="", *, evaluated_at=None):
+        evaluated_at = perf_counter() if evaluated_at is None else evaluated_at
+        if not evaluated_at < self.deadline:
+            return np.inf
         return self.parent.offer_scored(x, f, tag, evaluated_at=evaluated_at)
 
     @property
