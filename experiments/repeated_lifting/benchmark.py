@@ -77,13 +77,16 @@ def attempt_row(attempt, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory for paired results and incumbents")
+    available = {path.stem: path for path in (COURSE / "public").glob("*.npz")}
+    parser.add_argument("--only", nargs="+", choices=sorted(available), default=INSTANCES,
+                        help="public instance names without the .npz suffix")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     trials, attempts = [], []
-    for name in INSTANCES:
+    for name in dict.fromkeys(args.only):
         for repeat in range(1, REPEATS + 1):
             np.random.seed(0)
-            param = problem.load(COURSE / "public" / f"{name}.npz")
+            param = problem.load(available[name])
             positions, rows, reports = run_pair(param)
             archive = f"{name}-{repeat}.npz"
             np.savez_compressed(args.output / archive, single=positions[0], repeated=positions[1])
