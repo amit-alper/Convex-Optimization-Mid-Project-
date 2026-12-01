@@ -1,0 +1,13 @@
+instance,viewer_file,trace_count,trace_sources,bytes,sha256
+B_1,viewers/B_1-5s-comparison.html,3,traces/B_1-gnc_v5-short.npz | traces/B_1-gnc_v5_lbfgsb-short.npz | traces/B_1-gnc_v5_lbfgsb_combined_lifting-short.npz,5198726,47a7c24b8d6c0d0779f5475b6b84f8fc48a389b60778c82690a7a3c507660351
+B_1,viewers/B_1-20s-comparison.html,3,traces/B_1-gnc_v5-long.npz | traces/B_1-gnc_v5_lbfgsb-long.npz | traces/B_1-gnc_v5_lbfgsb_combined_lifting-long.npz,9852130,d7e9837c2d92b136358707c5740eb36026a219bdfa42c25ab36637398e82a61a
+B_1,viewers/B_1-combined-5s-vs-20s.html,2,traces/B_1-gnc_v5_lbfgsb_combined_lifting-short.npz | traces/B_1-gnc_v5_lbfgsb_combined_lifting-long.npz,11998058,d0c9ea3c5a51f1dfefd3ea15807bb0596c4ede03ee7a4b7fa676269213eadd61
+C_1,viewers/C_1-5s-comparison.html,3,traces/C_1-gnc_v5-short.npz | traces/C_1-gnc_v5_lbfgsb-short.npz | traces/C_1-gnc_v5_lbfgsb_combined_lifting-short.npz,7818887,7a262e8d2c752f450c2c8815399905ec21ced97e9e90ec0ba1ae012d711edc85
+C_1,viewers/C_1-20s-comparison.html,3,traces/C_1-gnc_v5-long.npz | traces/C_1-gnc_v5_lbfgsb-long.npz | traces/C_1-gnc_v5_lbfgsb_combined_lifting-long.npz,15423832,459e77113fb3fb6fb12ccfdf506b96e22a6ee8f4fa74bb9e4f3066902d9f353e
+C_1,viewers/C_1-combined-5s-vs-20s.html,2,traces/C_1-gnc_v5_lbfgsb_combined_lifting-short.npz | traces/C_1-gnc_v5_lbfgsb_combined_lifting-long.npz,18545445,a5ebf537ed6a0bf1d2266cc1b752d52ca8984a848d41c6762b41e59592c1a305
+D_1,viewers/D_1-5s-comparison.html,3,traces/D_1-gnc_v5-short.npz | traces/D_1-gnc_v5_lbfgsb-short.npz | traces/D_1-gnc_v5_lbfgsb_combined_lifting-short.npz,5121772,69f222771ff3116fa82f1ec586c0ff141779f638ce37c2c353a8bea3922d6df5
+D_1,viewers/D_1-20s-comparison.html,3,traces/D_1-gnc_v5-long.npz | traces/D_1-gnc_v5_lbfgsb-long.npz | traces/D_1-gnc_v5_lbfgsb_combined_lifting-long.npz,10036312,95b83a6a2fb442a02b43a65723e6d015af485a293a513ef17bc6869ddd8c7f6c
+D_1,viewers/D_1-combined-5s-vs-20s.html,2,traces/D_1-gnc_v5_lbfgsb_combined_lifting-short.npz | traces/D_1-gnc_v5_lbfgsb_combined_lifting-long.npz,12158567,6d549d0ba6e6aa592e355c242db7f4f2fb8f3c126e31b407dae23ebbebdadf53
+D_1,viewers/D_1-second-lift.html,1,traces/D_1-gnc_v5_lbfgsb_combined_lifting-long.npz,8473912,44958425caa063f0271120dc83d080522e4439ea28e710fd6df369f46971ac7e
+B_3,viewers/B_3-combined-5s-vs-20s.html,2,traces/B_3-gnc_v5_lbfgsb_combined_lifting-short.npz | traces/B_3-gnc_v5_lbfgsb_combined_lifting-long.npz,12973082,446b40db5494ee7167a74d097f41e3a060bf76dbe758c8b3c4a9bc0fe1132f98
+B_3,viewers/B_3-second-lift.html,1,traces/B_3-gnc_v5_lbfgsb_combined_lifting-long.npz,9123149,6ed19c49e3b26e90694f348bf08529cd46fe9a46894659f1c21b86fc36b27d8e
