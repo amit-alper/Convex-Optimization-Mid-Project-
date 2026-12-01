@@ -48,3 +48,5 @@ The matched run covers the public planar Huber instances by default. Pass `--onl
 ## Measured results
 
 At `8465856`, short lifting won all 18 four-arm matched comparisons against the reviewed solver, ordinary L-BFGS-B and planar convexification. All matched and live returns met the internal deadline and were exactly feasible. The checkpoint includes per-trial results, stage timings, official-runner results and adapter provenance. [Results at `8465856`](measurements/separate/README.md)
+
+With fused planar evaluation across all four arms at `f343a4b`, short lifting again won all 18 matched comparisons against each comparator. Its median objective reductions were 0.890% against the reviewed solver, 0.873% against ordinary L-BFGS-B and 0.708% against planar convexification. It also won all nine live comparisons against each comparator. Squared-loss coordinates matched the checkpoint exactly at both budgets and the integrated 20-second solver passed its live checks with identical source. [All-fused results and compatibility checks](measurements/fused/README.md)
