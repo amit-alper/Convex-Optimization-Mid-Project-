@@ -3,10 +3,9 @@
 from functools import partial
 from time import perf_counter
 
-from core.budget import Budget
 from gnc_v5_lbfgsb import run as run_lbfgsb
 from optimizers.dimension_lifting import prepare_lift, score_before
-from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, recover_planar
+from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, PlanarStageBudget, recover_planar
 
 
 LONG_BUDGET_S = 20.0
@@ -14,17 +13,18 @@ LIFT_CAP_S = 10.0
 MIN_REMAINING_S = 2.0
 
 
-def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=None):
+def finish_planar_escape(model, budget, report, escape, *, cap_s, min_remaining_s, tag):
+    """Time an escape from the upstream incumbent and validate its best planar offer."""
     started = perf_counter()
     remaining = budget.deadline - started
     report.update(entry_s=started - budget.t0, remaining_s=remaining)
-    if remaining < MIN_REMAINING_S:
+    if remaining < min_remaining_s:
         report["status"] = "insufficient-time"
         return
 
-    cap = min(budget.deadline, started + LIFT_CAP_S)
+    cap = min(budget.deadline, started + cap_s)
     deadline = cap - FINAL_RESERVE_S
-    report.update(status="lifting-error", cap_s=cap - started)
+    report["cap_s"] = cap - started
     incumbent = budget.best_x
     try:
         planar = PlanarModel(model.param)
@@ -33,19 +33,17 @@ def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=
             report["status"] = "setup-cutoff"
             return
         incumbent_score, evaluated_at = scored
-        report.update(incumbent_objective=incumbent_score, setup_s=perf_counter() - started)
+        report.update(incumbent_objective=incumbent_score, retained_objective=incumbent_score,
+                      setup_s=perf_counter() - started)
         if budget.record is not None:
-            budget.offer_scored(incumbent, budget.best_f, "lift incumbent", force_record=True)
-        local = Budget(planar, cap - started, frac=1., t0=started)
+            budget.offer_scored(incumbent, budget.best_f, f"{tag} incumbent", force_record=True)
+        local = PlanarStageBudget(planar, deadline - started, frac=1., t0=started)
         local.offer_scored(incumbent, incumbent_score, "incumbent", evaluated_at=evaluated_at)
-
-        prepare = prepare_lift if prepare is None else prepare
-        _, lifted = prepare(planar, incumbent, incumbent_score, deadline, report)
-        if lifted is None:
-            report["status"] = report["lift_stop"]
+        if local.best_x is None:
+            report["status"] = "invalid-incumbent-score"
             return
-        recover = recover_planar if recover is None else recover
-        report["recovery"] = recover(planar, lifted, local, deadline, gradual=True, polish=polish)
+        if not escape(planar, local, deadline, report):
+            return
 
         validating = perf_counter()
         try:
@@ -60,9 +58,8 @@ def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=
                 report["status"] = "validation-cutoff"
                 return
             value, evaluated_at = scored
-            report["retained_objective"] = incumbent_score
             if value < incumbent_score and value < budget.best_f:
-                budget.offer_scored(local.best_x, value, "lift recovery", evaluated_at=evaluated_at)
+                budget.offer_scored(local.best_x, value, f"{tag} recovery", evaluated_at=evaluated_at)
                 report.update(status="improved", retained_objective=value)
             else:
                 report["status"] = "kept-incumbent"
@@ -70,6 +67,24 @@ def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=
             report["validation_s"] = perf_counter() - validating
     finally:
         report["elapsed_s"] = perf_counter() - started
+
+
+def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=None,
+                   cap_s=LIFT_CAP_S, min_remaining_s=MIN_REMAINING_S):
+    prepare = prepare_lift if prepare is None else prepare
+    recover = recover_planar if recover is None else recover
+    report["status"] = "lifting-error"
+
+    def escape(planar, local, deadline, details):
+        _, lifted = prepare(planar, local.best_x, local.best_f, deadline, details)
+        if lifted is None:
+            details["status"] = details["lift_stop"]
+            return False
+        details["recovery"] = recover(planar, lifted, local, deadline, gradual=True, polish=polish)
+        return True
+
+    finish_planar_escape(model, budget, report, escape, cap_s=cap_s,
+                         min_remaining_s=min_remaining_s, tag="lift")
 
 
 def run(param, max_time, *, record=None, verbose=False, lifting=True, polish=None, wrap_recipe=None, lift_finish=None):

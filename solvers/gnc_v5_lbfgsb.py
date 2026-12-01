@@ -14,11 +14,13 @@ def recipe(model, max_time, *, polish=None):
     return initialize, [*steps[:-1], ("polish lbfgsb", lbfgsb if polish is None else polish)]
 
 
-def run(param, max_time, *, record=None, verbose=False, finish=None, polish=None, wrap_recipe=None):
+def run(param, max_time, *, record=None, verbose=False, finish=None, polish=None, wrap_recipe=None,
+        reserve_s=0.0):
     build = recipe if polish is None else partial(recipe, polish=polish)
     if wrap_recipe is not None:
         build = wrap_recipe(build)
-    return run_recipe(param, max_time, build, record=record, verbose=verbose, score_final_step=False, finish=finish)
+    return run_recipe(param, max_time, build, record=record, verbose=verbose, score_final_step=False,
+                      finish=finish, reserve_s=reserve_s)
 
 
 def solve(param, max_time, *, record=None):

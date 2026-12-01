@@ -228,11 +228,12 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
     return best, best_value, evaluations, status
 
 
-def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None):
-    """Probe curvature and optimize the lifted problem with the reviewed allocation."""
+def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
+                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE):
+    """Probe curvature, then use a share of the remaining window to seed and optimize the lift."""
     param = model.param
     started = perf_counter()
-    curvature_deadline = min(started + CURVATURE_CAP_S, deadline)
+    curvature_deadline = min(started + curvature_cap_s, deadline)
     if started >= curvature_deadline:
         summary.update(curvature_stop="curvature deadline", lift_stop="work deadline")
         return [], None
@@ -251,7 +252,7 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None):
     if started >= deadline:
         summary["lift_stop"] = "work deadline"
         return modes, None
-    lift_deadline = started + LIFT_SHARE * (deadline - started)
+    lift_deadline = started + lift_share * (deadline - started)
     seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline)
     summary["lift_seed_objective"] = seed_score
     if seed is None:
