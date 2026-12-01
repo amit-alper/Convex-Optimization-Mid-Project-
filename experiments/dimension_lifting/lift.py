@@ -1,0 +1,197 @@
+"""Height curvature at a planar point and bounded optimization in 3D."""
+
+from dataclasses import dataclass
+from time import perf_counter
+
+import numpy as np
+from scipy.optimize import Bounds, minimize
+from scipy.sparse.linalg import ArpackNoConvergence, LinearOperator, eigsh
+
+import problem
+
+
+HEIGHT_LIMIT = 0.25
+RETURN_RESERVE_S = 0.005
+
+
+class DeadlineReached(Exception):
+    """Stop between sparse matrix products or optimizer evaluations."""
+
+
+@dataclass
+class HeightHessian:
+    matrix: object
+    coincident: int
+    cusp_edges: np.ndarray
+
+
+def grounded_height_hessian(model, x):
+    """Return the height Hessian on free nodes for the mean course objective."""
+    param = model.param
+    length = np.linalg.norm(model.incidence @ x, axis=1)
+    slope = model.loss_slope(length - param.dist)
+    coincident = length == 0
+    coefficients = np.divide(slope, length, out=np.zeros_like(length), where=~coincident)
+    # A zero target at zero distance has quadratic loss near the origin.
+    coefficients[coincident & (param.dist == 0)] = 1.0
+    cusp_edges = param.edges[coincident & (slope != 0)]
+    grounded = model.incidence[:, param.free].tocsr()
+    weighted = grounded.multiply((coefficients / len(param.dist))[:, None]).tocsr()
+    return HeightHessian((grounded.T @ weighted).tocsr(), int(coincident.sum()), cusp_edges)
+
+
+def at_height(x, free, heights):
+    lifted = np.column_stack((x, np.zeros(len(x))))
+    lifted[free, 2] = heights
+    return lifted
+
+
+@dataclass
+class Mode:
+    eigenvalue: float
+    rayleigh: float
+    eigen_residual: float
+    vector: np.ndarray
+    probe_scale: float | None = None
+    finite_difference: float | None = None
+    verified: bool = False
+
+
+def smallest_modes(hessian, deadline, count=3):
+    matrix = hessian.matrix
+    n = matrix.shape[0]
+    if n == 0:
+        return [], "no free heights"
+
+    def multiply(vector):
+        if perf_counter() >= deadline:
+            raise DeadlineReached
+        return matrix @ vector
+
+    status = "converged"
+    try:
+        if n <= count:
+            if perf_counter() >= deadline:
+                raise DeadlineReached
+            values, vectors = np.linalg.eigh(matrix.toarray())
+        else:
+            operator = LinearOperator(matrix.shape, matvec=multiply, dtype=float)
+            values, vectors = eigsh(operator, k=count, which="SA", tol=1e-8, maxiter=500,
+                                    v0=np.random.default_rng(0).standard_normal(n))
+    except DeadlineReached:
+        return [], "curvature deadline"
+    except ArpackNoConvergence as error:
+        values, vectors = error.eigenvalues, error.eigenvectors
+        status = "partial convergence"
+
+    modes = []
+    for index in np.argsort(values):
+        eigenvalue, vector = float(values[index]), vectors[:, index]
+        product = matrix @ vector
+        rayleigh = float((vector @ product) / (vector @ vector))
+        residual = float(np.linalg.norm(product - eigenvalue * vector))
+        modes.append(Mode(eigenvalue, rayleigh, residual, vector))
+    return modes, status
+
+
+def verify_modes(param, x, start_score, hessian, modes, deadline):
+    for mode in modes:
+        if perf_counter() >= deadline:
+            break
+        full = np.zeros(param.n)
+        full[param.free] = mode.vector
+        # The smooth Hessian omits cusps. A probe along such an edge cannot verify it.
+        if np.any(np.abs(full[hessian.cusp_edges[:, 0]] - full[hessian.cusp_edges[:, 1]]) > 1e-12):
+            continue
+        scale = np.max(np.abs(full))
+        best_error = np.inf
+        for peak in (1e-3, 3e-4, 1e-4, 3e-5, 1e-5):
+            if perf_counter() >= deadline:
+                break
+            step = peak / scale
+            plus = problem.objective(at_height(x, param.free, step * mode.vector), param)
+            minus = problem.objective(at_height(x, param.free, -step * mode.vector), param)
+            finite_difference = ((plus - start_score) + (minus - start_score)) / (step**2 * (mode.vector @ mode.vector))
+            error = abs(finite_difference - mode.rayleigh)
+            if error < best_error:
+                best_error = error
+                mode.probe_scale = step
+                mode.finite_difference = finite_difference
+        mode.verified = (mode.rayleigh < -1e-12 and mode.finite_difference is not None
+                         and mode.finite_difference < 0 and best_error <= 0.10 * abs(mode.rayleigh))
+
+
+def seed_height(param, x, mode, start_score, deadline):
+    vector = mode.vector
+    direction = vector / vector[np.argmax(np.abs(vector))]
+    peak = min(0.01, 0.2 * float(np.median(param.dist)))
+    for _ in range(16):
+        if perf_counter() >= deadline:
+            break
+        positions = at_height(x, param.free, peak * direction)
+        score = problem.objective(positions, param)
+        if perf_counter() < deadline and score < start_score:
+            return positions, score
+        peak *= 0.5
+    return None, None
+
+
+class LiftedObjective:
+    def __init__(self, model):
+        self.model = model
+        self.param = model.param
+        self.template = np.zeros((self.param.n, 3))
+        self.template[self.param.anchor, :2] = self.param.anchor_pos
+        count = len(self.param.free)
+        self.bounds = Bounds(np.tile([0., 0., -HEIGHT_LIMIT], count), np.tile([1., 1., HEIGHT_LIMIT], count))
+
+    def vector(self, positions):
+        return positions[self.param.free].ravel()
+
+    def positions(self, vector):
+        positions = self.template.copy()
+        positions[self.param.free] = vector.reshape(-1, 3)
+        return positions
+
+    def value_gradient(self, positions):
+        model = self.model
+        differences = model.incidence @ positions
+        lengths = np.linalg.norm(differences, axis=1)
+        r = lengths - self.param.dist
+        loss = problem.huber(r, self.param.delta) if model.huber else 0.5 * r * r
+        value = float(np.mean(loss))
+        slope = model.loss_slope(r)
+        coefficients = np.divide(slope, lengths, out=np.zeros_like(lengths), where=lengths > 0)
+        gradient = model.incidence.T @ (coefficients[:, None] * differences / len(r))
+        return value, self.vector(gradient)
+
+
+def optimize_lifted(model, seed, seed_value, deadline):
+    lifted = LiftedObjective(model)
+    best, best_value = seed, seed_value
+    longest = 0.0
+    evaluations = 0
+
+    def evaluate(vector):
+        nonlocal best, best_value, longest, evaluations
+        started = perf_counter()
+        if started + longest + RETURN_RESERVE_S >= deadline:
+            raise DeadlineReached
+        positions = lifted.positions(vector)
+        value, gradient = lifted.value_gradient(positions)
+        evaluated_at = perf_counter()
+        evaluations += 1
+        if evaluated_at >= deadline:
+            raise DeadlineReached
+        longest = max(longest, evaluated_at - started)
+        if value < best_value and np.isfinite(value) and np.all((vector >= lifted.bounds.lb) & (vector <= lifted.bounds.ub)):
+            best, best_value = positions, value
+        return value, gradient
+
+    try:
+        result = minimize(evaluate, lifted.vector(seed), method="L-BFGS-B", jac=True, bounds=lifted.bounds,
+                          options={"ftol": np.finfo(float).eps, "gtol": 1e-10, "maxiter": 10**9, "maxfun": 10**9})
+        status = str(result.message)
+    except DeadlineReached:
+        status = "lifting deadline"
+    return best, best_value, evaluations, status
