@@ -1,6 +1,6 @@
 # Fresh optimization trajectories at `d2540fb`
 
-The captures use the solver and viewer code at `d2540fb` from `feature/optimization-visualizations`. All selected solver runs executed sequentially on logical CPU 2 with one numerical-library thread and seed 0. The 57 focused tests passed before recording. The six B_1 traces were recorded again after an archive check shared the pinned CPU during the initial B_1 batch. The viewers use the later B_1 traces.
+The solver captures use `d2540fb` from `feature/optimization-visualizations`. All selected solver runs executed sequentially on logical CPU 2 with one numerical-library thread and seed 0. The 57 focused tests passed before recording. The six B_1 traces were recorded again after an archive check shared the pinned CPU during the initial B_1 batch. The viewers use the later B_1 traces.
 
 ## Open the viewers
 
@@ -30,6 +30,14 @@ Start-Process -FilePath (Join-Path $viewers 'B_1-20s-comparison.html')
 ```
 
 Use the shared playhead to compare the layouts and objective curves. Use the stage selector in the 3D panel to jump to **Attempt 2 · Curvature analysis** or **Attempt 2 · Bounded 3D lift**. In a budget comparison, select the **20 s diagnostic** trajectory in the 3D panel to inspect the long path. Drag the scene to orbit the sensor positions and fixed, zero-height anchors.
+
+The playback review regenerated all 12 HTML files from the saved NPZs with byte-identical embedded trajectory data. The lifted chart keeps the historical curve visible during planar stages and highlights the current sample only for a displayed 3D frame. The selector returns to **Choose a stage** after a jump so the same stage remains selectable after manual seeking. The viewer manifest records the regenerated files' hashes.
+
+Run the JavaScript playback regressions and exercise the 12 local files with Node.js 22.
+
+```bash
+TRAJECTORY_VIEWERS_DIR=results/fresh-d2540fb/viewers node tests/test_trajectory_viewer.js
+```
 
 ## Captured outcomes
 
@@ -63,7 +71,7 @@ The combined solver's 5-second route reserves a single fused short lift. Its 20-
 
 ## Reproduce
 
-Use a checkout of `d2540fb` and run from its root. These commands use the available virtual environment from the original repository checkout. Use your project virtual environment instead if installed in this worktree.
+Run from the repository root. The trace collection below was run at `d2540fb`. To regenerate playback from the existing traces, set `out=results/fresh-d2540fb` and `viewer_out` to a fresh directory, then run only the `visualization.render_trace` loops. These commands use the available virtual environment from the original repository checkout. Use your project virtual environment instead if installed in this worktree.
 
 ```bash
 source experiments/lbfgsb_polish/environment.sh
@@ -77,7 +85,8 @@ run_trace_python -m unittest -q test_optimization_trajectories test_convergence_
   test_gnc_v5.BudgetTests
 
 out=results/fresh-repeat
-mkdir -p "$out/traces" "$out/viewers"
+viewer_out="$out/viewers"
+mkdir -p "$out/traces" "$viewer_out"
 combined=gnc_v5_lbfgsb_combined_lifting
 record() {
   run_trace_python -m pipelines.record_trace "$1.npz" "solvers/$2.py" --run "$3" --record-only \
@@ -108,16 +117,16 @@ for instance in B_1 C_1 D_1; do
       "$out/traces/$instance-gnc_v5-$budget.npz" \
       "$out/traces/$instance-gnc_v5_lbfgsb-$budget.npz" \
       "$out/traces/$instance-$combined-$budget.npz" \
-      --output "$out/viewers/$instance-${seconds}s-comparison.html"
+      --output "$viewer_out/$instance-${seconds}s-comparison.html"
   done
 done
 for instance in B_1 C_1 D_1 B_3; do
   run_trace_python -m visualization.render_trace \
     "$out/traces/$instance-$combined-short.npz" "$out/traces/$instance-$combined-long.npz" \
-    --output "$out/viewers/$instance-combined-5s-vs-20s.html"
+    --output "$viewer_out/$instance-combined-5s-vs-20s.html"
 done
 for instance in D_1 B_3; do
   run_trace_python -m visualization.render_trace "$out/traces/$instance-$combined-long.npz" \
-    --interactive --output "$out/viewers/$instance-second-lift.html"
+    --interactive --output "$viewer_out/$instance-second-lift.html"
 done
 ```

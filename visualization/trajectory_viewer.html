@@ -314,7 +314,7 @@
         ctx.fillText(label, right - 3, y - 4, right - left - 6);
       });
       ctx.setLineDash([]);
-      groups.forEach(({frames, color, broken}) => {
+      groups.forEach(({frames, color, broken, activeFrame = lastAt(frames, current)}) => {
         ctx.strokeStyle = ctx.fillStyle = style(color);
         ctx.lineWidth = 1.7;
         ctx.beginPath();
@@ -327,8 +327,7 @@
         if (broken || frames.length === 1) {
           frames.forEach(frame => marker(ctx, toX(frame.time), toY(frame.score), 2.1));
         }
-        const active = lastAt(frames, current);
-        if (active) marker(ctx, toX(active.time), toY(active.score), 4);
+        if (activeFrame) marker(ctx, toX(activeFrame.time), toY(activeFrame.score), 4);
       });
       ctx.strokeStyle = style("--muted");
       ctx.lineWidth = 1;
@@ -380,7 +379,10 @@
         ? "Lifted objective " + scoreText(active.score) + " · peak |height| "
           + Math.max(0, ...active.sensors.map(point => Math.abs(point[2]))).toFixed(5)
         : "Official planar objective " + scoreText(active.score);
-      drawChart(byId("lift-chart"), [{frames: run.lifting.filter(f => f.dimension === 3), color: "--three", broken: true}]);
+      drawChart(byId("lift-chart"), [{
+        frames: run.lifting.filter(f => f.dimension === 3), color: "--three", broken: true,
+        activeFrame: active?.dimension === 3 ? active : null
+      }]);
     }
 
     function draw() {
@@ -461,7 +463,12 @@
       byId("lift-panel").hidden = false;
       stageOptions();
       liftRun.addEventListener("change", () => { stageOptions(); drawLift(); });
-      liftStage.addEventListener("change", () => { if (liftStage.value !== "") seek(Number(liftStage.value)); });
+      liftStage.addEventListener("change", () => {
+        const time = liftStage.value;
+        if (time === "") return;
+        liftStage.value = "";
+        seek(Number(time));
+      });
     }
     byId("reset-camera").addEventListener("click", () => { yaw = -.48; pitch = .66; drawLift(); });
     function orbit(dx, dy) {
