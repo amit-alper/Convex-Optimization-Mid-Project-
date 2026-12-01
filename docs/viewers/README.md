@@ -1,6 +1,6 @@
 # Interactive optimization viewers
 
-The versioned offline bundle is **`optimization-viewers-v1.zip`** (42.5 MiB). Once the asset is published, open the repository’s **Releases** page and select **`optimization-viewers-v1`**. For pre-release review, request the prepared archive from a maintainer. Extract it and open any of the standalone HTML files in a browser. Each file embeds its snapshots and playback code and works offline.
+**[Download the 12 offline viewers (ZIP, 42.5 MiB)](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/releases/download/optimization-viewers-v1/optimization-viewers-v1.zip).** Extract the bundle and open any of the standalone HTML files in a browser. Each file embeds its snapshots and playback code and works offline.
 
 | Start with | What to look for |
 | --- | --- |
@@ -49,8 +49,8 @@ The archive contains the HTML viewers verified at playback revision `1029ce5`. I
 
 To regenerate the overview’s two illustrations, run `python -B docs/figures/plot_lifting_figures.py` from the repository root with the project environment active. The script uses the geometry in the overview and the [five saved C_1 frames](../figures/c1-lifting-frames.npz).
 
-## Release asset preparation
+## Release provenance
 
-After publication is approved and the reviewed documentation commit is available on GitHub, draft a release with the tag `optimization-viewers-v1` targeting that commit. Attach `optimization-viewers-v1.zip` and `SHA256SUMS`. Verify the downloaded asset against the tracked checksum. Use the download link shown by GitHub once the asset is uploaded. The documentation keeps the guide, manifests, and checksum in Git. [GitHub release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+The `optimization-viewers-v1` tag points to the independently reviewed documentation at `9176d68`. The release includes both the ZIP and the same checksum tracked in this guide. [GitHub release](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/releases/tag/optimization-viewers-v1) · [Download SHA256SUMS](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/releases/download/optimization-viewers-v1/SHA256SUMS)
 
 [Algorithm overview](../ALGORITHM_OVERVIEW.md) · [Developer guide](../../README.md#quick-start)

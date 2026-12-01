@@ -4,7 +4,7 @@
 
 This document describes the combined solver reviewed at commit [`4944b15`](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/commit/4944b15) and the experiments that led to it. It explains the ideas behind the algorithm. The [developer guide](../README.md#quick-start) covers the shared tools, and the [final benchmark report](benchmarks/final-4944b15/REPORT.md) provides the complete results. The final team submission remains subject to coordination among the team members.
 
-**Start with the [interactive visualization guide](viewers/README.md).** The guide lists 12 offline viewers, explains playback, and shows where each stage begins in the recordings. The versioned viewer bundle is prepared for a future release.
+**Start with the [interactive visualization guide](viewers/README.md).** The guide lists 12 offline viewers, explains playback, and shows where each stage begins in the recordings. The guide links to the published viewer bundle.
 
 **Recommended reading path.** Read the [one-minute overview](#1-the-idea-in-one-minute), then look at the [rotation illustration](#5-dimension-lifting--what-happens-when-we-add-another-dimension) and the [recorded C_1 recovery](#6-the-critical-step-how-do-we-return-to-the-plane). Finish with the [benchmark results](#9-how-much-did-we-actually-improve). Sections 2–4 explain the loss and the local solvers if you want more background.
 
