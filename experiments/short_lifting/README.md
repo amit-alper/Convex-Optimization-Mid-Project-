@@ -41,4 +41,8 @@ run_python -m pipelines.benchmark \
   --run short --output results/short-lifting-official.csv
 ```
 
-The matched run covers the public planar Huber instances by default. Pass `--only B_1.npz C_1.npz D_1.npz` to restrict it to those three. The end-to-end run also covers the squared-loss instances and measures the complete solver against the unreserved ordinary baseline. No timing or objective comparisons have been measured for this milestone yet.
+The matched run covers the public planar Huber instances by default. Pass `--only B_1.npz C_1.npz D_1.npz` to restrict it to those three. The end-to-end run also covers the squared-loss instances and measures the complete solver against the unreserved ordinary baseline.
+
+## Measured results
+
+At `8465856`, short lifting won all 18 four-arm matched comparisons against the reviewed solver, ordinary L-BFGS-B and planar convexification. All matched and live returns met the internal deadline and were exactly feasible. The checkpoint includes per-trial results, stage timings, official-runner results and adapter provenance. [Results at `8465856`](measurements/separate/README.md)

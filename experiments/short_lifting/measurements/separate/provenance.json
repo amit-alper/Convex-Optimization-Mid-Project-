@@ -1,0 +1,41 @@
+{
+  "adapter": {
+    "path": "/home/liam0/Convex-Optimization-Mid-Project-/experiments/planar_convexification/adapter.py",
+    "commit": "8041449",
+    "sha256": "f5998d19f392b11054b98badbf7d0ca29df43ac7c08c5ddb7e2d41c019487cc1"
+  },
+  "convexification": {
+    "path": "/home/liam0/Convex-Optimization-Mid-Project-/experiments/planar_convexification/escape.py",
+    "commit": "8041449",
+    "sha256": "34d40044f7305406318f2575330943fb5f8136354d80b970fa680ac8bfd36c94"
+  },
+  "convexification_optimizer": {
+    "path": "/home/liam0/Convex-Optimization-Mid-Project-/solvers/optimizers/lbfgsb.py",
+    "commit": "8041449",
+    "sha256": "81160691f427c5e3a9403f54bb8cd528872f18addbff3503ff90b371b1758fff"
+  },
+  "ordinary_optimizer": {
+    "path": "/home/liam0/opt-short-lifting/solvers/optimizers/lbfgsb.py",
+    "commit": "8465856",
+    "sha256": "5d16b5c7ba83486fdf0fccc99eb7770d86095c77fd15e3162cd18d81705e9227"
+  },
+  "execution": {
+    "cpu": 2,
+    "seed": 0,
+    "course_budget_s": 5.0,
+    "internal_budget_s": 4.25,
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "baseline": "/tmp/opt-short-lifting-reviewed-33d13e4.OaEzEw/experiments/fused_edge_evaluation/fused_solver.py",
+    "baseline_commit": "33d13e4",
+    "baseline_evaluator": "fused",
+    "short_evaluator": "separate",
+    "libraries": {
+      "NUMEXPR_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}
