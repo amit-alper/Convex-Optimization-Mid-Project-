@@ -11,6 +11,7 @@ from pipelines.paths import COURSE, SOLVERS
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
+from core import budget as budget_module
 from core.derivatives import Model
 from experiments.dimension_lifting import benchmark, lift
 
@@ -95,6 +96,86 @@ class DimensionLiftingTests(unittest.TestCase):
         self.assertGreater(report["drop_objective"], report["start_objective"])
         np.testing.assert_array_equal(x, self.x)
         self.assertEqual(report["winner"], "incumbent")
+
+    def test_curvature_probe_does_not_use_a_late_objective(self):
+        param = instance(self.x, self.edges, self.dist, "squared")
+        hessian = lift.grounded_height_hessian(Model(param), self.x)
+        for duration, expected_calls in ((.03, 1), (.011, 2)):
+            with self.subTest(late_evaluation=expected_calls):
+                now = .98
+                mode = lift.Mode(-.1, -.1, 0., np.array([1., 0., 0., 0.]))
+
+                def evaluate(x):
+                    nonlocal now
+                    now += duration
+                    return 1. - .05 * x[1, 2] ** 2
+
+                with (
+                    patch.object(lift, "perf_counter", lambda: now),
+                    patch.object(param, "objective", side_effect=evaluate) as score,
+                ):
+                    lift.verify_modes(param, self.x, 1., hessian, [mode], 1.)
+                self.assertEqual(score.call_count, expected_calls)
+                self.assertIsNone(mode.finite_difference)
+                self.assertFalse(mode.verified)
+
+    def test_lifted_optimizer_does_not_score_a_trial_built_after_cutoff(self):
+        param = instance(self.x, self.edges, self.dist, "squared")
+        model = Model(param)
+        seed = lift.at_height(self.x, param.free, np.zeros(len(param.free)))
+        seed_score = problem.objective(seed, param)
+        now = 0.
+        original_positions = lift.LiftedObjective.positions
+
+        def positions(lifted, vector):
+            nonlocal now
+            now = 1.01
+            return original_positions(lifted, vector)
+
+        def minimize(function, initial, **_):
+            function(initial)
+            self.fail("Expected the deadline to stop the evaluation")
+
+        with (
+            patch.object(lift, "perf_counter", lambda: now),
+            patch.object(lift, "minimize", minimize),
+            patch.object(lift.LiftedObjective, "positions", positions),
+            patch.object(lift.LiftedObjective, "value_gradient", return_value=(seed_score, np.zeros(12))) as score,
+        ):
+            result, value, evaluations, _ = lift.optimize_lifted(model, seed, seed_score, 1.)
+        score.assert_not_called()
+        self.assertEqual(evaluations, 0)
+        self.assertEqual(value, seed_score)
+        np.testing.assert_array_equal(result, seed)
+
+    def test_trial_records_time_spent_validating_the_retained_point(self):
+        param = instance(self.x, self.edges, self.dist, "squared")
+        now = 0.
+        validating = False
+        violation, objective = param.violation, param.objective
+
+        def check_feasibility(x):
+            nonlocal now, validating
+            validating = True
+            now += .10
+            return violation(x)
+
+        def score(x):
+            nonlocal now
+            if validating:
+                now += .20
+            return objective(x)
+
+        with (
+            patch.object(benchmark, "perf_counter", lambda: now),
+            patch.object(budget_module, "perf_counter", lambda: now),
+            patch.object(param, "violation", check_feasibility),
+            patch.object(param, "objective", score),
+            patch.object(benchmark, "lbfgsb"),
+        ):
+            _, summary, _, _ = benchmark.run_trial(param, self.x, "continued", limit=.25)
+        self.assertAlmostEqual(summary["runtime_s"], .30)
+        self.assertFalse(summary["on_time"])
 
 
 if __name__ == "__main__":

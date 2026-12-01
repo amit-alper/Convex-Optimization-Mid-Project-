@@ -18,6 +18,15 @@ class DeadlineReached(Exception):
     """Stop between sparse matrix products or optimizer evaluations."""
 
 
+def score_before(objective, positions, deadline):
+    """Return a score and its completion time if it finished before the cutoff."""
+    if perf_counter() >= deadline:
+        return None
+    score = objective(positions)
+    evaluated_at = perf_counter()
+    return (score, evaluated_at) if evaluated_at < deadline else None
+
+
 @dataclass
 class HeightHessian:
     matrix: object
@@ -66,13 +75,16 @@ def smallest_modes(hessian, deadline, count=3):
     def multiply(vector):
         if perf_counter() >= deadline:
             raise DeadlineReached
-        return matrix @ vector
+        product = matrix @ vector
+        if perf_counter() >= deadline:
+            raise DeadlineReached
+        return product
 
     status = "converged"
     try:
+        if perf_counter() >= deadline:
+            raise DeadlineReached
         if n <= count:
-            if perf_counter() >= deadline:
-                raise DeadlineReached
             values, vectors = np.linalg.eigh(matrix.toarray())
         else:
             operator = LinearOperator(matrix.shape, matvec=multiply, dtype=float)
@@ -86,10 +98,14 @@ def smallest_modes(hessian, deadline, count=3):
 
     modes = []
     for index in np.argsort(values):
+        if perf_counter() >= deadline:
+            return modes, "curvature deadline"
         eigenvalue, vector = float(values[index]), vectors[:, index]
         product = matrix @ vector
         rayleigh = float((vector @ product) / (vector @ vector))
         residual = float(np.linalg.norm(product - eigenvalue * vector))
+        if perf_counter() >= deadline:
+            return modes, "curvature deadline"
         modes.append(Mode(eigenvalue, rayleigh, residual, vector))
     return modes, status
 
@@ -109,9 +125,14 @@ def verify_modes(param, x, start_score, hessian, modes, deadline):
             if perf_counter() >= deadline:
                 break
             step = peak / scale
-            plus = problem.objective(at_height(x, param.free, step * mode.vector), param)
-            minus = problem.objective(at_height(x, param.free, -step * mode.vector), param)
-            finite_difference = ((plus - start_score) + (minus - start_score)) / (step**2 * (mode.vector @ mode.vector))
+            plus = score_before(param.objective, at_height(x, param.free, step * mode.vector), deadline)
+            if plus is None:
+                break
+            minus = score_before(param.objective, at_height(x, param.free, -step * mode.vector), deadline)
+            if minus is None:
+                break
+            difference = (plus[0] - start_score) + (minus[0] - start_score)
+            finite_difference = difference / (step**2 * (mode.vector @ mode.vector))
             error = abs(finite_difference - mode.rayleigh)
             if error < best_error:
                 best_error = error
@@ -129,9 +150,11 @@ def seed_height(param, x, mode, start_score, deadline):
         if perf_counter() >= deadline:
             break
         positions = at_height(x, param.free, peak * direction)
-        score = problem.objective(positions, param)
-        if perf_counter() < deadline and score < start_score:
-            return positions, score
+        scored = score_before(param.objective, positions, deadline)
+        if scored is None:
+            break
+        if scored[0] < start_score:
+            return positions, scored[0]
         peak *= 0.5
     return None, None
 
@@ -167,6 +190,9 @@ class LiftedObjective:
 
 
 def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT):
+    """Optimize from a feasible seed already scored before the cutoff."""
+    if perf_counter() + RETURN_RESERVE_S >= deadline:
+        return seed, seed_value, 0, "lifting deadline"
     lifted = LiftedObjective(model, height_limit=height_limit)
     best, best_value = seed, seed_value
     longest = 0.0
@@ -178,6 +204,8 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
         if started + longest + RETURN_RESERVE_S >= deadline:
             raise DeadlineReached
         positions = lifted.positions(vector)
+        if perf_counter() >= deadline:
+            raise DeadlineReached
         value, gradient = lifted.value_gradient(positions)
         evaluated_at = perf_counter()
         evaluations += 1

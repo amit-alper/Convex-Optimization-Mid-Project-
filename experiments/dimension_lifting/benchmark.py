@@ -14,7 +14,7 @@ from core.derivatives import Model
 from optimizers.lbfgsb import lbfgsb
 from pipelines.paths import COURSE
 
-from .lift import grounded_height_hessian, optimize_lifted, seed_height, smallest_modes, verify_modes
+from .lift import grounded_height_hessian, optimize_lifted, score_before, seed_height, smallest_modes, verify_modes
 
 
 INSTANCES = ("B_1", "C_1", "D_1")
@@ -29,10 +29,24 @@ class PlanarModel(Model):
         return problem.objective(x, self.param)
 
 
+class PlanarStageBudget(Budget):
+    """Admit only scores completed within this experimental planar stage."""
+
+    def offer_scored(self, x, f, tag="", *, evaluated_at=None):
+        if evaluated_at is None:
+            evaluated_at = self.t0 + self.elapsed()
+        if evaluated_at < self.deadline:
+            return super().offer_scored(x, f, tag, evaluated_at=evaluated_at)
+        return f
+
+
 def prepare_lift(model, x, budget, deadline, summary):
     param = model.param
     started = perf_counter()
     curvature_deadline = min(started + CURVATURE_CAP_S, deadline)
+    if started >= curvature_deadline:
+        summary.update(curvature_stop="curvature deadline", lift_stop="work deadline")
+        return [], None
     hessian = grounded_height_hessian(model, x)
     modes, status = smallest_modes(hessian, curvature_deadline)
     verify_modes(param, x, budget.best_f, hessian, modes, curvature_deadline)
@@ -45,7 +59,10 @@ def prepare_lift(model, x, budget, deadline, summary):
         return modes, None
 
     started = perf_counter()
-    lift_deadline = started + LIFT_SHARE * max(0.0, deadline - started)
+    if started >= deadline:
+        summary["lift_stop"] = "work deadline"
+        return modes, None
+    lift_deadline = started + LIFT_SHARE * (deadline - started)
     seed, seed_score = seed_height(param, x, mode, budget.best_f, lift_deadline)
     summary["lift_seed_objective"] = seed_score
     if seed is None:
@@ -64,17 +81,20 @@ def lift_and_polish(model, x, budget, deadline, summary):
     if lifted is None:
         return modes, lifted
     drop_started = perf_counter()
-    dropped = lifted[:, :2].copy()
-    drop_score = model.objective(dropped)
-    drop_at = perf_counter()
-    summary.update(drop_objective=drop_score, drop_s=drop_at - drop_started)
-    if drop_at >= deadline:
+    if drop_started >= deadline:
         return modes, lifted
+    dropped = lifted[:, :2].copy()
+    scored = score_before(model.objective, dropped, deadline)
+    summary["drop_s"] = perf_counter() - drop_started
+    if scored is None:
+        return modes, lifted
+    drop_score, drop_at = scored
+    summary["drop_objective"] = drop_score
     if drop_score < budget.best_f:
         budget.offer_scored(dropped, drop_score, "drop", evaluated_at=drop_at)
 
     polish_started = perf_counter()
-    local = Budget(model, deadline - drop_started, frac=1.0, t0=drop_started)
+    local = PlanarStageBudget(model, deadline - drop_started, frac=1.0, t0=drop_started)
     local.offer_scored(dropped, drop_score, "drop", evaluated_at=drop_at)
     lbfgsb(model, dropped, local)
     summary.update(polished_objective=local.best_f, polish_s=perf_counter() - polish_started)
@@ -103,11 +123,11 @@ def run_trial(param, x, method, limit=BUDGET_S):
         summary.update(polish_s=perf_counter() - polish_started, polished_objective=budget.best_f)
     else:
         modes, lifted = lift_and_polish(model, x, budget, deadline, summary)
+    if param.violation(budget.best_x) != 0 or problem.objective(budget.best_x, param) != budget.best_f:
+        raise RuntimeError("The retained point failed the course feasibility or score check")
     runtime = budget.elapsed()
     summary.update(runtime_s=runtime, on_time=runtime <= limit, final_objective=budget.best_f,
                    gain_pct=100 * (start_score - budget.best_f) / start_score, winner=budget.best_tag)
-    if param.violation(budget.best_x) != 0 or problem.objective(budget.best_x, param) != budget.best_f:
-        raise RuntimeError("The retained point failed the course feasibility or score check")
     return budget.best_x, summary, modes, lifted
 
 

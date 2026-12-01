@@ -8,8 +8,8 @@ import problem
 from core.budget import Budget
 from optimizers.lbfgsb import lbfgsb
 
-from experiments.dimension_lifting.benchmark import FINAL_RESERVE_S, PlanarModel
-from experiments.dimension_lifting.lift import optimize_lifted
+from experiments.dimension_lifting.benchmark import FINAL_RESERVE_S, PlanarModel, PlanarStageBudget
+from experiments.dimension_lifting.lift import optimize_lifted, score_before
 
 
 def peak_height(positions):
@@ -29,30 +29,39 @@ def rescale_heights(positions, bound):
 
 def positive_stage(model, positions, bound, label, deadline):
     started = perf_counter()
-    seed = rescale_heights(positions, bound)
-    seed_score = problem.objective(seed, model.param)
-    result, score, evaluations, stop = optimize_lifted(model, seed, seed_score, deadline, height_limit=bound)
+    result, seed_score, score, evaluations = positions, None, None, 0
+    seed_height = None
+    stop = "rescaled seed reached deadline"
+    if started < deadline:
+        seed = rescale_heights(positions, bound)
+        scored = score_before(model.objective, seed, deadline)
+        if scored is not None:
+            seed_score, _ = scored
+            seed_height = peak_height(seed)
+            result, score, evaluations, stop = optimize_lifted(model, seed, seed_score, deadline, height_limit=bound)
     return result, dict(stage=label, height_bound=bound, incoming_peak_height=peak_height(positions),
-                        seed_peak_height=peak_height(seed), final_peak_height=peak_height(result),
+                        seed_peak_height=seed_height,
+                        final_peak_height=peak_height(result) if score is not None else None,
                         seed_objective=seed_score, objective=score, runtime_s=perf_counter() - started,
                         evaluations=evaluations, stop=stop)
 
 
 def zero_stage(model, positions, budget, deadline):
     started = perf_counter()
-    planar = positions[:, :2].copy()
-    seed_score = model.objective(planar)
-    evaluated_at = perf_counter()
-    score = seed_score
+    seed_score = score = None
     stop = "zero-height initialization reached deadline"
-    if evaluated_at < deadline:
-        local = Budget(model, deadline - started, frac=1.0, t0=started)
-        local.offer_scored(planar, seed_score, "zero seed", evaluated_at=evaluated_at)
-        lbfgsb(model, planar, local)
-        elapsed, tag, score = min(local.log, key=lambda entry: entry[2])
-        if score < budget.best_f:
-            budget.offer_scored(local.best_x, score, tag, evaluated_at=started + elapsed)
-        stop = "planar L-BFGS-B returned"
+    if started < deadline:
+        planar = positions[:, :2].copy()
+        scored = score_before(model.objective, planar, deadline)
+        if scored is not None:
+            seed_score, evaluated_at = scored
+            local = PlanarStageBudget(model, deadline - started, frac=1.0, t0=started)
+            local.offer_scored(planar, seed_score, "zero seed", evaluated_at=evaluated_at)
+            lbfgsb(model, planar, local)
+            elapsed, tag, score = min(local.log, key=lambda entry: entry[2])
+            if score < budget.best_f:
+                budget.offer_scored(local.best_x, score, tag, evaluated_at=started + elapsed)
+            stop = "planar L-BFGS-B returned"
     return dict(stage="zero", height_bound=0., incoming_peak_height=peak_height(positions),
                 seed_peak_height=0., final_peak_height=0., seed_objective=seed_score, objective=score,
                 runtime_s=perf_counter() - started, evaluations=None, stop=stop)
@@ -65,11 +74,12 @@ def run_trial(param, incumbent, lifted, method, limit, *, preparation_s=0., mode
     deadline = budget.deadline - FINAL_RESERVE_S
     start_score = model.objective(incumbent)
     budget.offer_scored(incumbent, start_score, "incumbent")
-    lifted_score = problem.objective(lifted, param)
+    scored_lift = score_before(model.objective, lifted, deadline)
+    lifted_score = scored_lift[0] if scored_lift is not None else None
     height = peak_height(lifted)
     stages = []
     current = lifted
-    if method == "gradual" and height > 0:
+    if method == "gradual" and height > 0 and scored_lift is not None:
         # Use absolute cutoffs so that the final 60% is reserved for the zero-height solve.
         schedule_start = perf_counter()
         window = max(0., deadline - schedule_start)
@@ -81,6 +91,8 @@ def run_trial(param, incumbent, lifted, method, limit, *, preparation_s=0., mode
             stages.append(report)
     final = zero_stage(model, current, budget, deadline)
     stages.append(final)
+    if param.violation(budget.best_x) != 0 or problem.objective(budget.best_x, param) != budget.best_f:
+        raise RuntimeError("The retained result failed the course feasibility or score check")
     runtime = budget.elapsed()
     summary = dict(method=method, budget_s=limit, incumbent_objective=start_score, lifted_objective=lifted_score,
                    lifted_peak_height=height, preparation_s=preparation_s, zero_seed_objective=final["seed_objective"],
@@ -88,6 +100,4 @@ def run_trial(param, incumbent, lifted, method, limit, *, preparation_s=0., mode
                    gain_pct=100 * (start_score - budget.best_f) / start_score if start_score else 0.,
                    winner=budget.best_tag,
                    recovery_s=runtime - preparation_s, runtime_s=runtime, on_time=runtime <= limit)
-    if param.violation(budget.best_x) != 0 or problem.objective(budget.best_x, param) != budget.best_f:
-        raise RuntimeError("The retained result failed the course feasibility or score check")
     return budget.best_x, summary, stages

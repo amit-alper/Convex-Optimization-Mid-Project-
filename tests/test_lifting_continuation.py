@@ -13,6 +13,8 @@ sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
+from core.budget import Budget
+from experiments.dimension_lifting import lift
 from experiments.dimension_lifting.lift import at_height, optimize_lifted
 from experiments.lifting_continuation import recovery
 
@@ -78,6 +80,7 @@ class LiftingContinuationTests(unittest.TestCase):
         with (
             patch.object(recovery, "perf_counter", clock),
             patch.object(budget_module, "perf_counter", clock),
+            patch.object(lift, "perf_counter", clock),
             patch.object(recovery, "optimize_lifted", optimize),
             patch.object(recovery, "lbfgsb", finish),
         ):
@@ -97,6 +100,106 @@ class LiftingContinuationTests(unittest.TestCase):
         self.assertEqual([row["stage"] for row in stages], ["zero"])
         self.assertEqual(summary["gain_pct"], 0.)
         np.testing.assert_array_equal(x, self.x)
+
+    def test_late_rescaled_seed_does_not_start_optimization_or_propagate(self):
+        now = .9
+        original = self.param.objective
+        model = recovery.PlanarModel(self.param)
+
+        def score(x):
+            nonlocal now
+            now = 1.01
+            return original(x)
+
+        with (
+            patch.object(recovery, "perf_counter", lambda: now),
+            patch.object(lift, "perf_counter", lambda: now),
+            patch.object(self.param, "objective", score),
+            patch.object(recovery, "optimize_lifted", side_effect=lambda _, x, f, *a, **k: (x, f, 0, "test")) as optimize,
+        ):
+            result, stage = recovery.positive_stage(model, self.lifted, .06, "h/2", 1.0)
+        np.testing.assert_array_equal(result, self.lifted)
+        self.assertIsNone(stage["seed_objective"])
+        self.assertIsNone(stage["objective"])
+        optimize.assert_not_called()
+
+    def test_late_zero_seed_is_not_scored_as_a_planar_result(self):
+        now = .9
+        model = recovery.PlanarModel(self.param)
+        original = model.objective
+        budget = Budget(model, 2., frac=1, t0=0.)
+        budget.offer_scored(self.x, original(self.x), "incumbent")
+
+        def score(x):
+            nonlocal now
+            now = 1.01
+            return original(x)
+
+        with (
+            patch.object(recovery, "perf_counter", lambda: now),
+            patch.object(lift, "perf_counter", lambda: now),
+            patch.object(model, "objective", score),
+            patch.object(recovery, "lbfgsb") as optimize,
+        ):
+            stage = recovery.zero_stage(model, self.lifted, budget, 1.)
+        self.assertIsNone(stage["seed_objective"])
+        self.assertIsNone(stage["objective"])
+        self.assertEqual(budget.best_tag, "incumbent")
+        optimize.assert_not_called()
+
+    def test_planar_recovery_does_not_promote_a_late_offer(self):
+        now = .5
+        model = recovery.PlanarModel(self.param)
+        incumbent = self.x.copy()
+        incumbent[1, 0] = .31
+        lifted = self.lifted.copy()
+        lifted[1, 0] = .4
+        budget = Budget(model, 2., frac=1, t0=0.)
+        budget.offer_scored(incumbent, model.objective(incumbent), "incumbent")
+
+        def polish(_model, _x, local):
+            nonlocal now
+            now = 1.01
+            local.offer_scored(self.x, model.objective(self.x), "late", evaluated_at=now)
+
+        with (
+            patch.object(recovery, "perf_counter", lambda: now),
+            patch.object(lift, "perf_counter", lambda: now),
+            patch.object(recovery, "lbfgsb", polish),
+        ):
+            stage = recovery.zero_stage(model, lifted, budget, 1.)
+        self.assertEqual(stage["objective"], stage["seed_objective"])
+        np.testing.assert_array_equal(budget.best_x, incumbent)
+
+    def test_final_validation_is_charged_to_the_trial_budget(self):
+        now = 0.
+        validating = False
+        violation, objective = self.param.violation, self.param.objective
+
+        def check_feasibility(x):
+            nonlocal now, validating
+            now += .10
+            validating = True
+            return violation(x)
+
+        def score(x):
+            nonlocal now
+            if validating:
+                now += .30
+            return objective(x)
+
+        with (
+            patch.object(recovery, "perf_counter", lambda: now),
+            patch.object(lift, "perf_counter", lambda: now),
+            patch.object(budget_module, "perf_counter", lambda: now),
+            patch.object(self.param, "violation", check_feasibility),
+            patch.object(self.param, "objective", score),
+            patch.object(recovery, "lbfgsb"),
+        ):
+            _, summary, _ = recovery.run_trial(self.param, self.x, self.lifted, "abrupt", 1., preparation_s=.7)
+        self.assertAlmostEqual(summary["recovery_s"], .40)
+        self.assertAlmostEqual(summary["runtime_s"], 1.10)
+        self.assertFalse(summary["on_time"])
 
 
 if __name__ == "__main__":
