@@ -12,8 +12,8 @@ def recipe(model, max_time):
     return initialize, [*steps[:-1], ("polish lbfgsb", lbfgsb)]
 
 
-def run(param, max_time, *, record=None, verbose=False):
-    return run_recipe(param, max_time, recipe, record=record, verbose=verbose, score_final_step=False)
+def run(param, max_time, *, record=None, verbose=False, finish=None):
+    return run_recipe(param, max_time, recipe, record=record, verbose=verbose, score_final_step=False, finish=finish)
 
 
 def solve(param, max_time, *, record=None):

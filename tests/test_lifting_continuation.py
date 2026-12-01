@@ -14,9 +14,9 @@ sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
 from core.budget import Budget
-from experiments.dimension_lifting import lift
-from experiments.dimension_lifting.lift import at_height, optimize_lifted
-from experiments.lifting_continuation import recovery
+from experiments.lifting_continuation import recovery as trial
+from optimizers import dimension_lifting as lift, height_recovery as recovery
+from optimizers.dimension_lifting import at_height, optimize_lifted
 
 
 class LiftingContinuationTests(unittest.TestCase):
@@ -79,12 +79,13 @@ class LiftingContinuationTests(unittest.TestCase):
 
         with (
             patch.object(recovery, "perf_counter", clock),
+            patch.object(trial, "perf_counter", clock),
             patch.object(budget_module, "perf_counter", clock),
             patch.object(lift, "perf_counter", clock),
             patch.object(recovery, "optimize_lifted", optimize),
             patch.object(recovery, "lbfgsb", finish),
         ):
-            result, summary, stages = recovery.run_trial(param, self.x, self.lifted, "gradual", 2., model=model)
+            result, summary, stages = trial.run_trial(param, self.x, self.lifted, "gradual", 2., model=model)
         np.testing.assert_allclose(limits, [[.06, .397], [.015, .794]])
         self.assertGreaterEqual(planar_windows[0], .60 * (2. - recovery.FINAL_RESERVE_S))
         self.assertEqual([row["stage"] for row in stages], ["h/2", "h/8", "zero"])
@@ -95,7 +96,7 @@ class LiftingContinuationTests(unittest.TestCase):
     def test_zero_height_input_uses_only_the_planar_stage(self):
         lifted = at_height(self.x, self.param.free, [0., 0.])
         with patch.object(recovery, "optimize_lifted") as optimize:
-            x, summary, stages = recovery.run_trial(self.param, self.x, lifted, "gradual", 2.)
+            x, summary, stages = trial.run_trial(self.param, self.x, lifted, "gradual", 2.)
         optimize.assert_not_called()
         self.assertEqual([row["stage"] for row in stages], ["zero"])
         self.assertEqual(summary["gain_pct"], 0.)
@@ -190,13 +191,14 @@ class LiftingContinuationTests(unittest.TestCase):
 
         with (
             patch.object(recovery, "perf_counter", lambda: now),
+            patch.object(trial, "perf_counter", lambda: now),
             patch.object(lift, "perf_counter", lambda: now),
             patch.object(budget_module, "perf_counter", lambda: now),
             patch.object(self.param, "violation", check_feasibility),
             patch.object(self.param, "objective", score),
             patch.object(recovery, "lbfgsb"),
         ):
-            _, summary, _ = recovery.run_trial(self.param, self.x, self.lifted, "abrupt", 1., preparation_s=.7)
+            _, summary, _ = trial.run_trial(self.param, self.x, self.lifted, "abrupt", 1., preparation_s=.7)
         self.assertAlmostEqual(summary["recovery_s"], .40)
         self.assertAlmostEqual(summary["runtime_s"], 1.10)
         self.assertFalse(summary["on_time"])

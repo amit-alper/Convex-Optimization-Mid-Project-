@@ -54,7 +54,7 @@ class Budget:
         xp = project(x, self.model.param)
         return self.offer_scored(xp, self.model.objective(xp), tag)
 
-    def offer_scored(self, x, f, tag="", *, evaluated_at=None):
+    def offer_scored(self, x, f, tag="", *, evaluated_at=None, force_record=False):
         """Publish a feasible point and its score. evaluated_at uses the perf_counter clock."""
         if np.isfinite(f) and f < self.best_f:
             self.best_x, self.best_f, self.best_tag = x.copy(), f, tag
@@ -62,7 +62,7 @@ class Budget:
         self.log.append((elapsed, tag, f))
         if self.verbose:
             print(f"  [{elapsed:6.2f}s] {tag:28s} f = {f:.6e}   best = {self.best_f:.6e}")
-        if self.record is not None and self._offers == self._next_snapshot:
+        if self.record is not None and (force_record or self._offers == self._next_snapshot):
             self.record(x, iteration=self._offers, elapsed_s=elapsed)
             self._last_recorded, self._next_snapshot = self._offers, ceil(1.25 * self._offers) or 1
         self._offers += 1

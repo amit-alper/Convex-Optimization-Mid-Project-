@@ -13,7 +13,8 @@ sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
 from core.derivatives import Model
-from experiments.dimension_lifting import benchmark, lift
+from experiments.dimension_lifting import benchmark
+from optimizers import dimension_lifting as lift
 
 
 def instance(x, edges, dist, loss):
@@ -88,7 +89,7 @@ class DimensionLiftingTests(unittest.TestCase):
         param = instance(self.x, self.edges, self.dist, "squared")
         bad = lift.at_height(np.tile(self.x[0], (len(self.x), 1)), param.free, [.1, .1, .1, .1])
         with (
-            patch.object(benchmark, "optimize_lifted", return_value=(bad, 0., 1, "simulated")),
+            patch.object(lift, "optimize_lifted", return_value=(bad, 0., 1, "simulated")),
             patch.object(benchmark, "lbfgsb"),
         ):
             x, report, _, _ = benchmark.run_trial(param, self.x, "lifting")

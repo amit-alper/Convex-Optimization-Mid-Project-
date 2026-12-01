@@ -12,6 +12,8 @@ import problem
 
 HEIGHT_LIMIT = 0.25
 RETURN_RESERVE_S = 0.005
+CURVATURE_CAP_S = 2.0
+LIFT_SHARE = 0.65
 
 
 class DeadlineReached(Exception):
@@ -223,3 +225,40 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
     except DeadlineReached:
         status = "lifting deadline"
     return best, best_value, evaluations, status
+
+
+def prepare_lift(model, x, start_score, deadline, summary):
+    """Probe curvature and optimize the lifted problem with the reviewed allocation."""
+    param = model.param
+    started = perf_counter()
+    curvature_deadline = min(started + CURVATURE_CAP_S, deadline)
+    if started >= curvature_deadline:
+        summary.update(curvature_stop="curvature deadline", lift_stop="work deadline")
+        return [], None
+    hessian = grounded_height_hessian(model, x)
+    modes, status = smallest_modes(hessian, curvature_deadline)
+    verify_modes(param, x, start_score, hessian, modes, curvature_deadline)
+    summary.update(curvature_s=perf_counter() - started, curvature_stop=status,
+                   coincident=hessian.coincident, cusp_edges=len(hessian.cusp_edges),
+                   verified_modes=sum(mode.verified for mode in modes))
+    mode = next((mode for mode in modes if mode.verified), None)
+    if mode is None:
+        summary["lift_stop"] = "no verified negative mode"
+        return modes, None
+
+    started = perf_counter()
+    if started >= deadline:
+        summary["lift_stop"] = "work deadline"
+        return modes, None
+    lift_deadline = started + LIFT_SHARE * (deadline - started)
+    seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline)
+    summary["lift_seed_objective"] = seed_score
+    if seed is None:
+        summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
+        return modes, None
+    lifted, value, evaluations, stop = optimize_lifted(model, seed, seed_score, lift_deadline)
+    summary.update(lift_s=perf_counter() - started, lift_objective=value, lift_stop=stop,
+                   lift_evaluations=evaluations, seed_peak_height=float(np.max(np.abs(seed[:, 2]))),
+                   peak_height=float(np.max(np.abs(lifted[:, 2]))),
+                   rms_height=float(np.sqrt(np.mean(lifted[param.free, 2] ** 2))))
+    return modes, lifted

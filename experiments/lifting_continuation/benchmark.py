@@ -12,15 +12,13 @@ from pipelines.paths import COURSE
 
 from experiments.dimension_lifting.benchmark import (
     BUDGET_S,
-    FINAL_RESERVE_S,
     INSTANCES,
-    PlanarModel,
-    prepare_lift,
     write_csv,
 )
-from experiments.dimension_lifting.lift import HEIGHT_LIMIT, at_height
+from optimizers.dimension_lifting import HEIGHT_LIMIT, at_height, prepare_lift
+from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, peak_height
 
-from .recovery import peak_height, run_trial
+from .recovery import run_trial
 
 
 def validate_lift(param, lifted):
@@ -38,7 +36,7 @@ def lift_once(param, incumbent):
     report = dict(curvature_s=None, curvature_stop=None, coincident=None, cusp_edges=None, verified_modes=None,
                   lift_s=None, lift_seed_objective=None, lift_objective=None, lift_stop=None,
                   lift_evaluations=None, seed_peak_height=None, peak_height=None, rms_height=None)
-    _, lifted = prepare_lift(model, incumbent, budget, budget.deadline - FINAL_RESERVE_S, report)
+    _, lifted = prepare_lift(model, incumbent, budget.best_f, budget.deadline - FINAL_RESERVE_S, report)
     if lifted is None:
         lifted = at_height(incumbent, param.free, np.zeros(len(param.free)))
     validate_lift(param, lifted)

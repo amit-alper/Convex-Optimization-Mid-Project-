@@ -10,74 +10,17 @@ import numpy as np
 
 import problem
 from core.budget import Budget, SubBudget
-from core.derivatives import Model
+from optimizers.dimension_lifting import prepare_lift, score_before
+from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, PlanarStageBudget
 from optimizers.lbfgsb import lbfgsb
 from pipelines.paths import COURSE
 
-from .lift import grounded_height_hessian, optimize_lifted, score_before, seed_height, smallest_modes, verify_modes
-
-
 INSTANCES = ("B_1", "C_1", "D_1")
 BUDGET_S = 10.0
-CURVATURE_CAP_S = 2.0
-LIFT_SHARE = 0.65
-FINAL_RESERVE_S = 0.015
-
-
-class PlanarModel(Model):
-    def objective(self, x):
-        return problem.objective(x, self.param)
-
-
-class PlanarStageBudget(Budget):
-    """Admit only scores completed within this experimental planar stage."""
-
-    def offer_scored(self, x, f, tag="", *, evaluated_at=None):
-        if evaluated_at is None:
-            evaluated_at = self.t0 + self.elapsed()
-        if evaluated_at < self.deadline:
-            return super().offer_scored(x, f, tag, evaluated_at=evaluated_at)
-        return f
-
-
-def prepare_lift(model, x, budget, deadline, summary):
-    param = model.param
-    started = perf_counter()
-    curvature_deadline = min(started + CURVATURE_CAP_S, deadline)
-    if started >= curvature_deadline:
-        summary.update(curvature_stop="curvature deadline", lift_stop="work deadline")
-        return [], None
-    hessian = grounded_height_hessian(model, x)
-    modes, status = smallest_modes(hessian, curvature_deadline)
-    verify_modes(param, x, budget.best_f, hessian, modes, curvature_deadline)
-    summary.update(curvature_s=perf_counter() - started, curvature_stop=status,
-                   coincident=hessian.coincident, cusp_edges=len(hessian.cusp_edges),
-                   verified_modes=sum(mode.verified for mode in modes))
-    mode = next((mode for mode in modes if mode.verified), None)
-    if mode is None:
-        summary["lift_stop"] = "no verified negative mode"
-        return modes, None
-
-    started = perf_counter()
-    if started >= deadline:
-        summary["lift_stop"] = "work deadline"
-        return modes, None
-    lift_deadline = started + LIFT_SHARE * (deadline - started)
-    seed, seed_score = seed_height(param, x, mode, budget.best_f, lift_deadline)
-    summary["lift_seed_objective"] = seed_score
-    if seed is None:
-        summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
-        return modes, None
-    lifted, value, evaluations, stop = optimize_lifted(model, seed, seed_score, lift_deadline)
-    summary.update(lift_s=perf_counter() - started, lift_objective=value, lift_stop=stop,
-                   lift_evaluations=evaluations, seed_peak_height=float(np.max(np.abs(seed[:, 2]))),
-                   peak_height=float(np.max(np.abs(lifted[:, 2]))),
-                   rms_height=float(np.sqrt(np.mean(lifted[param.free, 2] ** 2))))
-    return modes, lifted
 
 
 def lift_and_polish(model, x, budget, deadline, summary):
-    modes, lifted = prepare_lift(model, x, budget, deadline, summary)
+    modes, lifted = prepare_lift(model, x, budget.best_f, deadline, summary)
     if lifted is None:
         return modes, lifted
     drop_started = perf_counter()
