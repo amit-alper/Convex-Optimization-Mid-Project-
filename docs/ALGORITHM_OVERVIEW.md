@@ -57,6 +57,8 @@ Initialization depends on the loss type and anchor geometry, not on the instance
 
 The team’s MDS-MAP start follows Shang, Ruml, Zhang, and Fromherz. The robust continuation adapts the Geman–McClure version of GNC described by Yang, Antonante, Tzoumas, and Carlone. [MDS-MAP reference, 2003](../papers/Localization%20from%20Mere%20Connectivity.pdf) · [GNC reference, 2020](https://arxiv.org/abs/1909.08605) · [Team implementation](../solvers/gnc_v5.py)
 
+On larger graphs, the hop-count initializer uses Landmark MDS from Vin de Silva and Joshua B. Tenenbaum. It embeds the landmarks with classical MDS and places the remaining sensors using their hop-count distances to those landmarks. [*Global Versus Local Methods in Nonlinear Dimensionality Reduction*, NIPS 2002, §3.1](https://proceedings.neurips.cc/paper_files/paper/2002/file/5d6646aad9bcc0be55b2c82f69750387-Paper.pdf#page=6)
+
 ## 4. What we discovered: faster convergence is not enough
 
 Profiling GNC-v5 revealed that, under the longer time budget, BB-PGD continued working long after most of the improvement had already been achieved. We therefore replaced only this final polishing stage with **L-BFGS-B**.
@@ -84,7 +86,7 @@ Place the anchors at $A=(a,0,0)$ and $B=(b,0,0)$ in a local coordinate system. A
 \|P(\theta)-B\|^2=(s-b)^2+r^2.
 ```
 
-The first and last positions lie at height zero on opposite sides of the axis. The middle position lies directly above it.
+The first and last positions lie at height zero on opposite sides of the axis. The middle position lies directly above it. The figure places the axis at $y=0.50$ in solver coordinates and uses radius $r=0.20$. Its endpoints $(0.45,0.70,0)$ and $(0.45,0.30,0)$ lie inside the horizontal box, and its peak height of $0.20$ is below the solver’s $0.25$ bound.
 
 We add a height coordinate $z_i$ to each free sensor, keeping the anchors at zero height and the horizontal coordinates inside their original box. The same distance loss now uses three-dimensional lengths.
 
@@ -177,10 +179,10 @@ graph TD
 | Route | Time and optimization policy |
 | --- | --- |
 | Squared loss | MDS-MAP, weighted LM, L-BFGS-B, no lifting. |
-| Huber, 5 s | Internal deadline of 4.25 seconds. The upstream deadline is 2.75 seconds, and the escape can use up to 1.50 seconds of actual remaining time. Curvature analysis is capped at 0.10 seconds; lifting receives 45% of the remaining work window after curvature analysis. Planar polishing uses fused evaluation. |
+| Huber, 5 s | Internal deadline of 4.25 seconds. The upstream deadline is 2.75 seconds, and the escape can use up to 1.50 seconds of actual remaining time. The entry gate requires at least 15 ms remaining. Curvature analysis is capped at 0.10 seconds; lifting receives 45% of the remaining work window after curvature analysis. Planar polishing uses fused evaluation. |
 | Huber, 20 s | Internal deadline of 17 seconds. After the upstream pipeline, lifting starts if at least 2 seconds remain, with a 10-second cap per attempt and a 2-second curvature cap. Lifting receives 65% of the work window after curvature analysis. If the first lift improves the incumbent and at least 2 seconds remain, one further attempt recomputes curvature at the new incumbent. Planar polishing uses separate evaluation. |
 
-Using 85% of the official budget and checking deadlines between operations provides a safety margin. Blocking numerical-library calls cannot be interrupted immediately, so this does not guarantee timely completion on every possible instance. Each attempt reserves 15 ms at the end for validation. Only a feasible planar candidate validated before the cutoff with a lower official objective can replace the incumbent. A failed second attempt leaves the first result available. Independent timed runs can still differ slightly because of timing variability.
+Using 85% of the official budget and checking deadlines between operations provides a safety margin. Blocking numerical-library calls cannot be interrupted immediately, so this does not guarantee timely completion on every possible instance. After the entry gate, each attempt sets its optimization cutoff 15 ms before its cap to reserve time for final feasibility and objective validation. At exactly 15 ms remaining, the short-route entry gate passes with zero optimization time. Only a feasible planar candidate with a lower official objective can replace the incumbent, and validation must finish before the attempt’s cap. A failed second attempt leaves the first result available. Independent timed runs can still differ slightly because of timing variability.
 
 [Combined solver entry point](../solvers/gnc_v5_lbfgsb_combined_lifting.py)
 
