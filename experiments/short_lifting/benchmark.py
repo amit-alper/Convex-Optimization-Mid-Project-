@@ -14,7 +14,6 @@ import problem
 from core.budget import Budget
 from gnc_v5_lbfgsb_lifting import finish_planar_escape
 from optimizers.height_recovery import FINAL_RESERVE_S
-from optimizers.lbfgsb import lbfgsb
 from pipelines.benchmark import SEED, git_metadata
 from pipelines.paths import COURSE
 
@@ -40,7 +39,7 @@ def load_step(spec):
 
 
 def ordinary(model, x, budget):
-    lbfgsb(model, x, budget)
+    short.polish_planar(model, x, budget)
 
 
 def run_arm(upstream, window_s, method, *, convexification):

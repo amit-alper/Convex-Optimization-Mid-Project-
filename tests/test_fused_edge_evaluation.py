@@ -15,10 +15,12 @@ sys.path.insert(0, str(SOLVERS))
 import problem
 import gnc_v5_lbfgsb as upstream
 import gnc_v5_lbfgsb_lifting as integrated
+import gnc_v5_lbfgsb_short_lifting as short
 from core import budget as budget_module
 from core.budget import Budget
 from core.derivatives import Model
 from experiments.fused_edge_evaluation import fused_solver
+from experiments.short_lifting import benchmark as matched
 from initialization.baseline_initialization import mds_start
 from optimizers import lbfgsb as optimizer
 from optimizers.dimension_lifting import at_height
@@ -150,7 +152,7 @@ class EvaluatorScopeTests(unittest.TestCase):
 
             return initialize, [("polish pgd", None)]
 
-        def prepare(model, incumbent, *_):
+        def prepare(model, incumbent, *_, **_kwargs):
             return [], at_height(incumbent, model.param.free, 0.)
 
         def minimize(evaluate, initial, **_):
@@ -170,6 +172,7 @@ class EvaluatorScopeTests(unittest.TestCase):
 
         self.enterContext(patch.object(upstream, "original_recipe", recipe))
         self.enterContext(patch.object(integrated, "prepare_lift", prepare))
+        self.enterContext(patch.object(short, "prepare_lift", prepare))
         self.enterContext(patch.object(optimizer, "minimize", minimize))
         self.enterContext(patch.object(Model, "gradient", separate))
         self.enterContext(patch.object(Model, "gradient_from_edge_terms", from_edges))
@@ -242,6 +245,30 @@ class EvaluatorScopeTests(unittest.TestCase):
         np.testing.assert_allclose(fused, [[0., 0.], [.4, 0.]], atol=1e-15, rtol=0.)
         np.testing.assert_allclose(control, [[0., 0.], [.2, 0.]], atol=1e-15, rtol=0.)
         np.testing.assert_array_equal(baseline, control)
+
+    def test_short_uses_fused_evaluation_in_both_phases_and_keeps_its_override_local(self):
+        nested = {}
+        self.on_initialize["short"] = lambda: nested.update(
+            separate=short.run(self.instance("separate"), 5., polish=optimizer.lbfgsb)[0],
+            long=integrated.solver(self.instance("long"), 20.))
+
+        result = short.solver(self.instance("short"), 5.)
+
+        self.assert_evaluator("short", fused=True)
+        self.assert_evaluator("separate", fused=False)
+        self.assert_evaluator("long", fused=False)
+        np.testing.assert_array_equal(result, nested["separate"])
+        np.testing.assert_array_equal(result, nested["long"])
+
+    def test_matched_ordinary_uses_fused_evaluation(self):
+        param = self.instance("ordinary")
+        _, budget = short.run_upstream(param)
+
+        result, report, _ = matched.run_arm(budget, short.ESCAPE_BUDGET_S, "lbfgsb", convexification=None)
+
+        self.assert_evaluator("ordinary", fused=True)
+        self.assertEqual(report["status"], "improved")
+        self.assertEqual(param.violation(result), 0.)
 
 
 if __name__ == "__main__":

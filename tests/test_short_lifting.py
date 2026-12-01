@@ -82,7 +82,7 @@ class ShortLiftingTests(unittest.TestCase):
             patch.object(lift, "smallest_modes", curvature),
             patch.object(lift, "optimize_lifted", optimize),
             patch.object(recovery, "optimize_lifted", optimize),
-            patch.object(recovery, "lbfgsb", polish),
+            patch.object(short, "polish_planar", polish),
         ):
             x, budget = short.run(self.param, 5.)
 

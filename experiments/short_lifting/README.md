@@ -2,6 +2,8 @@
 
 `solvers/gnc_v5_lbfgsb_short_lifting.py` enables the escape for planar Huber instances at the official 5-second limit. It runs the reviewed initialization, squared warmup, GNC, weighted LM and L-BFGS-B recipe from `33d13e4` against a 2.75-second upstream deadline. The escape takes the best feasible point from all upstream stages. Other instances and time limits use the ordinary recipe.
 
+The short upstream and zero-height recovery use the reviewed fused planar evaluator, as does ordinary L-BFGS-B in the matched benchmark. The short solver passes the polisher into each call. Existing solver entry points retain their own evaluator selection.
+
 ## Allocation
 
 The internal deadline stays at `0.85 × 5 = 4.25 s`. The escape can use up to 1.50 s from the handoff and ends by that internal deadline. An early handoff keeps the same cap. A late handoff shortens the escape window. The course deadline leaves a further 0.75 s for return overhead and operations that cannot be interrupted mid-call.

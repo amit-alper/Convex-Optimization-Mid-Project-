@@ -6,6 +6,7 @@ from gnc_v5_lbfgsb import run as run_lbfgsb
 from gnc_v5_lbfgsb_lifting import finish_lifting
 from optimizers.dimension_lifting import prepare_lift
 from optimizers.height_recovery import FINAL_RESERVE_S
+from optimizers.lbfgsb import lbfgsb
 
 
 OFFICIAL_BUDGET_S = 5.0
@@ -14,16 +15,21 @@ CURVATURE_CAP_S = 0.10
 LIFT_SHARE = 0.45
 
 
+def polish_planar(model, x, budget):
+    """Use the reviewed fused evaluator for this planar solve."""
+    return lbfgsb(model, x, budget, fused=True)
+
+
 def finish_short_lifting(model, budget, report, *, polish=None):
     prepare = partial(prepare_lift, curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE)
-    finish_lifting(model, budget, report, polish=polish, prepare=prepare,
+    finish_lifting(model, budget, report, polish=polish_planar if polish is None else polish, prepare=prepare,
                    cap_s=ESCAPE_BUDGET_S, min_remaining_s=FINAL_RESERVE_S)
 
 
 def run_upstream(param, *, finish=None, record=None, verbose=False, polish=None):
     """Run the reviewed upstream recipe with the short escape reservation."""
     return run_lbfgsb(param, OFFICIAL_BUDGET_S, record=record, verbose=verbose, finish=finish,
-                      polish=polish, reserve_s=ESCAPE_BUDGET_S)
+                      polish=polish_planar if polish is None else polish, reserve_s=ESCAPE_BUDGET_S)
 
 
 def run(param, max_time, *, record=None, verbose=False, polish=None):
