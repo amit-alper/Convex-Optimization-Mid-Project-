@@ -84,12 +84,27 @@ def weighted_lm(model, x, weight_rule, budget, max_iters=100, lam=1e-3, rtol=1e-
         if budget.expired():
             break
         w = weight_rule(r)
+        if budget.expired():
+            break
         cost = 0.5 * float(w @ (r * r))
-        JW = sp.diags(w) @ J
-        A = (J.T @ JW).tocsr()
+        if budget.expired():
+            break
+        weight_matrix = sp.diags(w)
+        if budget.expired():
+            break
+        JW = weight_matrix @ J
+        del weight_matrix
+        if budget.expired():
+            break
+        A = J.T @ JW
+        if budget.expired():
+            break
+        A = A.tocsr()
         if budget.expired():
             break
         g = JW.T @ r
+        if budget.expired():
+            break
         diag = np.maximum(A.diagonal(), 1e-12)
         while not budget.expired():
             dz = solve(A, diag, lam, g, x0=dz)

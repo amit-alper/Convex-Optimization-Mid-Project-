@@ -37,8 +37,12 @@ The parent budget retains only offers evaluated before their originating cutoff.
 
 Hop-count MDS and harmonic/spread initialization check deadlines between expensive calls. If short-budget initialization misses the upstream cutoff before an incumbent is scored, any escape starts from the projected course start and uses only the time left on the original clock. Native numerical-library calls can still overrun a deadline before returning control.
 
+Two-hop sampling and weighted-LM assembly also check the clock between operations. At an exhausted handoff, the short-lifting benchmark and standalone continuation trials inherit the validated planar incumbent. New candidate scores still need to complete strictly before their cutoff.
+
 Run the controlled-clock tests without running the official benchmarks:
 
 ```bash
 run_python -m unittest discover -s tests -p test_pipeline_deadlines.py -v
+run_python -m unittest discover -s tests -p test_short_lifting.py -k zero_escape_window -v
+run_python -m unittest discover -s tests -p test_lifting_continuation.py -k exhausted_recovery -v
 ```

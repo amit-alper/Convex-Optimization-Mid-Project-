@@ -172,6 +172,40 @@ class LiftingContinuationTests(unittest.TestCase):
         self.assertEqual(stage["objective"], stage["seed_objective"])
         np.testing.assert_array_equal(budget.best_x, incumbent)
 
+    def test_exhausted_recovery_returns_the_validated_planar_incumbent(self):
+        incumbent = self.x.copy()
+        incumbent[1, 0] = .31
+        objective = problem.objective(incumbent, self.param)
+        self.assertGreater(objective, 0.)
+        # The lifted position drops to a better point, which requires a new score.
+        model = recovery.PlanarModel(self.param)
+        cases = ((0., 0., None), (0., 0., objective), (2., 2., objective), (2., 2.25, objective))
+        for limit, preparation_s, cached in cases:
+            with (
+                self.subTest(limit=limit, preparation_s=preparation_s, cached=cached),
+                patch.object(model, "objective", wraps=model.objective) as score,
+                patch.object(recovery, "perf_counter", return_value=8.),
+                patch.object(trial, "perf_counter", return_value=8.),
+                patch.object(budget_module, "perf_counter", return_value=8.),
+                patch.object(lift, "perf_counter", return_value=8.),
+                patch.object(recovery, "optimize_lifted") as positive,
+                patch.object(recovery, "lbfgsb") as planar,
+            ):
+                x, summary, stages = trial.run_trial(self.param, incumbent, self.lifted, "gradual", limit,
+                                                     preparation_s=preparation_s, model=model, incumbent_score=cached)
+                self.assertEqual(score.call_count, int(cached is None))
+                np.testing.assert_array_equal(x, incumbent)
+                self.assertFalse(np.shares_memory(x, incumbent))
+                self.assertEqual(summary["winner"], "incumbent")
+                self.assertEqual(summary["final_objective"], objective)
+                self.assertEqual(summary["gain_pct"], 0.)
+                self.assertEqual(summary["runtime_s"], preparation_s)
+                self.assertEqual(summary["on_time"], preparation_s <= limit)
+                self.assertIsNone(summary["lifted_objective"])
+                self.assertEqual(stages[-1]["stop"], "zero-height initialization reached deadline")
+                positive.assert_not_called()
+                planar.assert_not_called()
+
     def test_final_validation_is_charged_to_the_trial_budget(self):
         now = 0.
         validating = False

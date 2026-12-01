@@ -58,7 +58,8 @@ def main():
         param = problem.load(COURSE / "public" / f"{name}.npz")
         with np.load(args.incumbents / f"{name}.npz", allow_pickle=False) as saved:
             incumbent = saved["x"]
-            assert param.violation(incumbent) == 0 and problem.objective(incumbent, param) == saved["objective"]
+            incumbent_score = float(saved["objective"])
+            assert param.violation(incumbent) == 0 and problem.objective(incumbent, param) == incumbent_score
         if args.complete:
             model, lifted, report = lift_once(param, incumbent)
             preparation.append(dict(instance=name, **report))
@@ -75,7 +76,8 @@ def main():
         for limit in limits:
             for method in ("abrupt", "gradual"):
                 x, summary, trace = run_trial(param, incumbent, lifted, method, limit,
-                                              preparation_s=charged_s, model=model)
+                                              preparation_s=charged_s, model=model,
+                                              incumbent_score=incumbent_score)
                 trials.append(dict(instance=name, **summary))
                 stages.extend(dict(instance=name, method=method, budget_s=limit, **row) for row in trace)
                 with (args.output / f"{name}-{limit:g}s-{method}.npz").open("xb") as target:

@@ -84,6 +84,8 @@ def harmonic_start(param, edge_mask=None, weights=None, *, budget=None):
 
 def two_hop_pairs(param, per_node, seed, *, budget=None):
     """Unmeasured two-hop pairs (at most per_node per node), or None at the setup cutoff."""
+    if budget is not None and budget.expired():
+        return None
     n = param.n
     first, second = param.edges.T
     adjacency = sp.coo_matrix((np.ones(len(first)), (first, second)), shape=(n, n)).tocsr()
@@ -102,12 +104,24 @@ def two_hop_pairs(param, per_node, seed, *, budget=None):
     rng = np.random.default_rng(seed)
     rows, cols = [], []
     for k in range(n):
+        if budget is not None and budget.expired():
+            return None
         neighbors = two_hop.indices[two_hop.indptr[k]:two_hop.indptr[k + 1]]
         if len(neighbors) > per_node:
             neighbors = rng.choice(neighbors, per_node, replace=False)
+            if budget is not None and budget.expired():
+                return None
         rows.append(np.full(len(neighbors), k))
         cols.append(neighbors)
-    return np.concatenate(rows), np.concatenate(cols)
+    if budget is not None and budget.expired():
+        return None
+    pair_first = np.concatenate(rows)
+    if budget is not None and budget.expired():
+        return None
+    pair_second = np.concatenate(cols)
+    if budget is not None and budget.expired():
+        return None
+    return pair_first, pair_second
 
 
 def spread(param, x, budget=None, iters=30, per_node=8, r_quantile=0.9, strength=0.5, delta_mult=2.0, seed=0,

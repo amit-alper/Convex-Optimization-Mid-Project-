@@ -45,8 +45,8 @@ def ordinary(model, x, budget):
 def run_arm(upstream, window_s, method, *, convexification):
     """Start an independent timer and budget, with the same fixed incumbent for each arm."""
     started = perf_counter()
-    budget = Budget(upstream.model, window_s, frac=1.0, t0=started)
-    budget.offer_scored(upstream.best_x, upstream.best_f, "incumbent", evaluated_at=started)
+    budget = Budget(upstream.model, window_s, frac=1.0, t0=started,
+                    incumbent=(upstream.best_x, upstream.best_f))
     report = {"status": "escape-error"}
     if method == "short-lifting":
         short.finish_short_lifting(budget.model, budget, report)

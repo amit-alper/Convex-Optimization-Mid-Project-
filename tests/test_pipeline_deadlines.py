@@ -2,7 +2,8 @@
 
 import sys
 import unittest
-from unittest.mock import Mock, patch
+from types import SimpleNamespace
+from unittest.mock import MagicMock, Mock, patch
 
 import numpy as np
 
@@ -87,6 +88,19 @@ class PipelineDeadlineTests(unittest.TestCase):
         np.testing.assert_array_equal(budget.best_x, self.better)
         self.assertEqual(budget.log[-1], (1.5, "cached", score))
 
+    def test_inherited_incumbent_at_zero_budget_does_not_admit_new_scores(self):
+        score = self.model.objective(self.start)
+        improved_score = self.model.objective(self.better)
+        budget = Budget(self.model, 0., frac=1., incumbent=(self.start, score))
+        with patch.object(self.model, "objective") as objective:
+            self.assertEqual(budget.offer(self.better), np.inf)
+        objective.assert_not_called()
+        self.assertEqual(budget.offer_scored(self.better, improved_score, evaluated_at=self.now), np.inf)
+        self.assertEqual(budget.best_f, score)
+        self.assertEqual(budget.best_tag, "incumbent")
+        self.assertEqual(budget.log, [])
+        np.testing.assert_array_equal(budget.best_x, self.start)
+
     def test_lm_discards_late_iterates_before_parent_rescoring_or_next_stage(self):
         delta = self.model.to_vector(self.better) - self.model.to_vector(self.start)
         objective, residuals = self.model.objective, self.model.residuals
@@ -141,6 +155,51 @@ class PipelineDeadlineTests(unittest.TestCase):
                 self.assertEqual(len(trial_residuals), {"solve": 0, "trial": 1, "score": 2}[phase])
                 self.assertEqual(len(trial_scores), int(phase == "score"))
                 jacobian.assert_called_once()
+
+    def test_lm_stops_between_assembly_operations_at_child_cutoff(self):
+        steps = ("weights", "weight matrix", "weighted Jacobian", "normal matrix",
+                 "CSR conversion", "gradient", "damping diagonal", "solve")
+        delta = self.model.to_vector(self.better) - self.model.to_vector(self.start)
+        for cutoff in (*steps[:-1], None):
+            with self.subTest(cutoff=cutoff):
+                self.now = 0.
+                budget = Budget(self.model, 2., frac=1.)
+                child = budget.share(.5)
+                calls = []
+
+                def operation(name, result):
+                    def run(*_args, **_kwargs):
+                        calls.append(name)
+                        if name == cutoff:
+                            self.now = child.deadline
+                        return result
+                    return run
+
+                jacobian, diagonal, weighted = MagicMock(), MagicMock(), MagicMock()
+                normal, csr = Mock(), Mock()
+                weights = operation("weights", np.ones(len(self.param.edges)))
+                matrix = operation("weight matrix", diagonal)
+                diagonal.__matmul__.side_effect = operation("weighted Jacobian", weighted)
+                jacobian.T.__matmul__.side_effect = operation("normal matrix", normal)
+                normal.tocsr.side_effect = operation("CSR conversion", csr)
+                weighted.T.__matmul__.side_effect = operation("gradient", np.zeros(self.model.n_vars))
+                csr.diagonal.side_effect = operation("damping diagonal", np.ones(self.model.n_vars))
+                solve = operation("solve", delta)
+
+                with (
+                    patch.object(self.model, "jacobian", return_value=jacobian),
+                    patch.object(weighted_lm.sp, "diags", side_effect=matrix),
+                    patch.dict(weighted_lm.LINEAR_SOLVERS, cg=solve),
+                ):
+                    x = weighted_lm.weighted_lm(self.model, self.start, weights, child,
+                                                max_iters=1, linear="cg")
+                if cutoff is None:
+                    self.assertEqual(calls, list(steps))
+                    np.testing.assert_allclose(x, self.better, atol=1e-15, rtol=0.)
+                else:
+                    self.assertEqual(calls, list(steps[:steps.index(cutoff) + 1]))
+                    np.testing.assert_array_equal(x, self.start)
+                    self.assertIsNone(budget.best_x)
 
     def test_lm_keeps_on_time_iterate_if_next_linearization_overruns(self):
         budget = Budget(self.model, 2., frac=1.)
@@ -262,6 +321,36 @@ class PipelineDeadlineTests(unittest.TestCase):
                 splu.assert_called_once()
                 self.assertEqual(lu.solve.call_count, int(phase == "first coordinate"))
                 pairs.assert_not_called()
+
+    def test_two_hop_sampling_stops_between_rows(self):
+        # In a star, several leaves have enough unmeasured neighbors to sample.
+        graph = SimpleNamespace(n=6, edges=np.array([(0, node) for node in range(1, 6)]))
+        expected = rubber_band.two_hop_pairs(graph, 1, 17)
+        budget = Budget(self.model, 1., frac=1.)
+        for exhaust in (True, False):
+            with self.subTest(exhaust=exhaust):
+                self.now = 0.
+                real_rng = np.random.default_rng(17)
+                rng = Mock(wraps=real_rng)
+
+                def sample(*args, **kwargs):
+                    if exhaust:
+                        self.now = budget.deadline
+                    return real_rng.choice(*args, **kwargs)
+
+                rng.choice.side_effect = sample
+                with patch.object(rubber_band.np.random, "default_rng", return_value=rng):
+                    result = rubber_band.two_hop_pairs(graph, 1, 17, budget=budget)
+                if exhaust:
+                    rng.choice.assert_called_once()
+                    self.assertIsNone(result)
+                else:
+                    np.testing.assert_array_equal(result, expected)
+
+        self.now = budget.deadline
+        with patch.object(rubber_band.sp, "coo_matrix") as assemble:
+            self.assertIsNone(rubber_band.two_hop_pairs(graph, 1, 17, budget=budget))
+        assemble.assert_not_called()
 
     def test_spread_cutoff_keeps_completed_harmonic_start(self):
         budget = Budget(self.model, 1., frac=1.)

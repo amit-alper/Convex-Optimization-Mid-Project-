@@ -8,13 +8,14 @@ from optimizers.dimension_lifting import score_before
 from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, peak_height, recover_planar
 
 
-def run_trial(param, incumbent, lifted, method, limit, *, preparation_s=0., model=None):
+def run_trial(param, incumbent, lifted, method, limit, *, preparation_s=0., model=None,
+              incumbent_score=None):
+    """Time recovery from an inherited planar incumbent with an optional validated score."""
     started = perf_counter()
     model = PlanarModel(param) if model is None else model
-    budget = Budget(model, limit, frac=1.0, t0=started - preparation_s)
+    start_score = model.objective(incumbent) if incumbent_score is None else incumbent_score
+    budget = Budget(model, limit, frac=1.0, t0=started - preparation_s, incumbent=(incumbent, start_score))
     deadline = budget.deadline - FINAL_RESERVE_S
-    start_score = model.objective(incumbent)
-    budget.offer_scored(incumbent, start_score, "incumbent")
     scored_lift = score_before(model.objective, lifted, deadline)
     lifted_score = scored_lift[0] if scored_lift is not None else None
     height = peak_height(lifted)

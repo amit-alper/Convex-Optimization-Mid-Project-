@@ -175,6 +175,29 @@ class ShortLiftingTests(unittest.TestCase):
         self.assertEqual(report["status"], "infeasible-recovery")
         np.testing.assert_array_equal(budget.best_x, self.start)
 
+    def test_zero_escape_window_keeps_the_upstream_incumbent_in_every_arm(self):
+        upstream = self.upstream_budget()
+        self.now = upstream.deadline
+        with (
+            self.fake_clock(),
+            patch.object(short, "prepare_lift") as lift,
+            patch.object(matched, "ordinary") as ordinary,
+            patch.object(upstream.model, "objective", wraps=upstream.model.objective) as score,
+            patch.object(self.param, "objective", wraps=self.param.objective) as course_score,
+        ):
+            for method in matched.METHODS:
+                with self.subTest(method=method):
+                    x, report, elapsed = matched.run_arm(upstream, 0., method, convexification=ordinary)
+                    np.testing.assert_array_equal(x, upstream.best_x)
+                    self.assertFalse(np.shares_memory(x, upstream.best_x))
+                    self.assertEqual(report["status"], "insufficient-time")
+                    self.assertEqual(report["remaining_s"], 0.)
+                    self.assertEqual(elapsed, 0.)
+        lift.assert_not_called()
+        ordinary.assert_not_called()
+        score.assert_not_called()
+        course_score.assert_not_called()
+
     def test_benchmark_archives_one_incumbent_and_one_cap_per_group(self):
         self.now = 3.0
         budget = self.upstream_budget()

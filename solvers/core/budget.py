@@ -21,11 +21,18 @@ TIME_FRACTION = 0.85     # internal deadline: return by 0.85 max_time
 
 
 class Budget:
-    def __init__(self, model, max_time, frac=TIME_FRACTION, t0=None, verbose=False, record=None):
+    def __init__(self, model, max_time, frac=TIME_FRACTION, t0=None, verbose=False, record=None, *,
+                 incumbent=None):
+        """Start a clock, optionally inheriting a validated (point, score) as the baseline."""
         self.model = model
         self.t0 = perf_counter() if t0 is None else t0
         self.deadline = self.t0 + frac * max_time
         self.best_x, self.best_f, self.best_tag = None, np.inf, None
+        if incumbent is not None:
+            x, score = incumbent
+            if not np.isfinite(score):
+                raise ValueError("The inherited incumbent must have a finite score")
+            self.best_x, self.best_f, self.best_tag = x.copy(), score, "incumbent"
         self.log = []                   # (elapsed seconds, tag, graded objective of the offered point)
         self.verbose = verbose
         self.recipe_error = None
