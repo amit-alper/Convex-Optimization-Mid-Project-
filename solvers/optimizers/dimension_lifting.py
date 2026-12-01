@@ -1,6 +1,7 @@
 """Height curvature at a planar point and bounded optimization in 3D."""
 
 from dataclasses import dataclass
+from math import ceil
 from time import perf_counter
 
 import numpy as np
@@ -191,8 +192,10 @@ class LiftedObjective:
         return value, self.vector(gradient)
 
 
-def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT, minimizer=None):
+def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LIMIT, minimizer=None, record=None):
     """Optimize from a feasible seed already scored before the cutoff."""
+    if record is not None:
+        record(seed)
     if perf_counter() + RETURN_RESERVE_S >= deadline:
         return seed, seed_value, 0, "lifting deadline"
     lifted = LiftedObjective(model, height_limit=height_limit)
@@ -218,18 +221,32 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
             best, best_value = positions, value
         return value, gradient
 
+    objective = evaluate
+    if record is not None:
+        next_snapshot = 1
+
+        def objective(vector):
+            nonlocal next_snapshot
+            result = evaluate(vector)
+            if evaluations == next_snapshot:
+                record(best)
+                next_snapshot = max(evaluations + 1, ceil(1.25 * evaluations))
+            return result
+
     minimize_run = minimize if minimizer is None else minimizer
     try:
-        result = minimize_run(evaluate, lifted.vector(seed), method="L-BFGS-B", jac=True, bounds=lifted.bounds,
+        result = minimize_run(objective, lifted.vector(seed), method="L-BFGS-B", jac=True, bounds=lifted.bounds,
                               options={"ftol": np.finfo(float).eps, "gtol": 1e-10, "maxiter": 10**9, "maxfun": 10**9})
         status = str(result.message)
     except DeadlineReached:
         status = "lifting deadline"
+    if record is not None:
+        record(best)
     return best, best_value, evaluations, status
 
 
 def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
-                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE):
+                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE, snapshot=None):
     """Probe curvature, then use a share of the remaining window to seed and optimize the lift."""
     param = model.param
     started = perf_counter()
@@ -259,7 +276,11 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
         summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
         return modes, None
     optimize = optimize_lifted if optimize is None else optimize
-    lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline)
+    if snapshot is not None:
+        lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline,
+                                                    record=lambda x: snapshot(x, "Bounded 3D lift"))
+    else:
+        lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline)
     summary.update(lift_s=perf_counter() - started, lift_objective=value, lift_stop=stop,
                    lift_evaluations=evaluations, seed_peak_height=float(np.max(np.abs(seed[:, 2]))),
                    peak_height=float(np.max(np.abs(lifted[:, 2]))),

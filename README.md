@@ -83,6 +83,7 @@ visualization/
   visualize.py                 static PNG of an instance and solver results
   render_trace.py              redraw a saved trace as an HTML viewer or GIF
   trace_viewer.html            viewer template
+  trajectory_viewer.html       elapsed-time comparison and 3D playback template
 examples/                      artificial_trace.py and pgd_trace.py demonstrations
 tests/                         unittest suite
 course_package/                supplied runner, official objective, projection, and public instances (use as supplied)
@@ -196,7 +197,7 @@ To record from Python, pass a recorder and save the trace after the algorithm re
 from pipelines.convergence_trace import Trace
 
 trace = Trace("A_1.npz", "My diagnostic run")
-solve(param, 20, record=trace.record)
+solve(param, 20, record=trace)
 trace.save("results/my-trace.npz")
 ```
 
@@ -212,6 +213,33 @@ The artificial example below uses prescribed positions and synthetic timing. The
 Open `results/artificial-trace.html` directly in a modern browser. The file embeds the frames and controls and works offline. Use **Play/Pause**, **Previous/Next**, the left and right arrow keys, or the **Frame** slider. The **Speed** menu ranges from 0.25× to 4×. Playback holds the final frame for 1.5 seconds at normal speed before looping.
 
 In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. Use the Matplotlib environment above. For repeat runs, choose a fresh trace or viewer path with `--output`. An explicit `.gif` output path still exports a GIF.
+
+### Compare trajectories and inspect lifting
+
+Pass saved NPZs of the same instance to `visualization.render_trace` for an offline comparison. Each 2D panel shows its last recorded planar snapshot on the shared elapsed-time cursor. The objective plot uses course-projected planar scores. Play, pause, seek, or step between recorded samples. Elapsed time follows each recording and the viewer holds a position until another snapshot is available. It draws no interpolated layouts. Use `--interactive` to open this viewer for a single trace.
+
+When a trace includes lifting samples, the viewer adds a rotatable 3D view with a stage selector. Fixed anchors stay at height zero. Bounded lifted trials and the `h/2` and `h/8` stages use the lifted distance loss computed with 3D edges. Their values appear in the lifted chart. Zero-height recovery candidates have a planar course objective, and the retained point is labeled after validation. The second attempt appears when it runs and a skipped attempt is labeled with its reason. The 2D comparison uses the main planar track throughout. Older saved traces load with their original times and a generic stage label.
+
+Recording `Trace` directly enables stage labels and the auxiliary lifting track. Solver calls without a recorder use the standard path. Diagnostic sampling copies coordinates inside the time budget and can change how much work completes. Use official runs for timing or ranking. The same viewer accepts further planar traces and lifting tracks with different recovery stage labels.
+
+After concurrent timing work is complete, capture all three actual solver paths at the same instance and budget. The long budget is the route that can execute the second lifting attempt.
+
+```bash
+source experiments/lbfgsb_polish/environment.sh
+out=results/optimization-visualizations
+for solver in gnc_v5 gnc_v5_lbfgsb gnc_v5_lbfgsb_combined_lifting; do
+  run_python -m pipelines.record_trace D_1.npz "solvers/$solver.py" --run long --record-only \
+    --output "$out/$solver.npz"
+done
+run_python -m visualization.render_trace "$out/gnc_v5.npz" "$out/gnc_v5_lbfgsb.npz" \
+  "$out/gnc_v5_lbfgsb_combined_lifting.npz" --output "$out/comparison.html"
+run_python -m visualization.render_trace "$out/gnc_v5_lbfgsb_combined_lifting.npz" --interactive \
+  --output "$out/combined-lift.html"
+```
+
+If the virtual environment is in another checkout, substitute `taskset -c "${POLISH_CPU:-2}" /path/to/.venv/bin/python -B` for `run_python` after sourcing the environment here.
+
+To re-render the archived C_1 2D comparison without solving, use the original `gnc_v5-C_1-20s.npz` and the earlier `C_1-lifting-long.npz` as the two inputs. The archived 3D preview uses saved profile stage endpoints and approximate elapsed times summed from the recorded stage durations. Its `c1-profile-stages.npz` can be opened with the single-trace interactive command. These archives cover the earlier single lift. The L-BFGS-B-only and combined comparison and full second-attempt geometry require new recordings.
 
 ## Projected gradient descent experiment
 

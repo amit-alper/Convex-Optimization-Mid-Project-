@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimization trajectories</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #eef3f8; --surface: #fff; --ink: #152338; --muted: #42566d;
+      --line: #d4dfea; --field: #f4f7fa; --active: #173a63; --active-ink: #fff;
+      --one: #1c609c; --two: #087963; --three: #83469b; --anchor: #b74331;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101923; --surface: #172432; --ink: #eff5fb; --muted: #b3c6d8;
+        --line: #34485d; --field: #1c2b3d; --active: #8cc2fa; --active-ink: #101923;
+        --one: #80bcf2; --two: #75d2b9; --three: #d1a0eb; --anchor: #ff9b7e;
+      }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+    main { max-width: 1260px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 38px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+    h2 { font-size: 1.18rem; }
+    h3 { font-size: 1rem; overflow-wrap: anywhere; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    .page-head { margin-bottom: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .toolbar, .section-head, .options, .key { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .toolbar, .head, .section-head { padding: 12px 15px; }
+    .toolbar { margin-bottom: 16px; }
+    .toolbar .seek { display: flex; gap: 9px; align-items: center; flex: 1 1 240px; }
+    input[type=range] { min-width: 60px; flex: 1; accent-color: var(--active); }
+    button, select {
+      font: inherit; min-height: 34px; border: 1px solid var(--line); border-radius: 6px;
+      padding: 3px 9px; background: var(--surface); color: var(--ink);
+    }
+    button:enabled, select:enabled { cursor: pointer; }
+    button:disabled { opacity: .48; }
+    #play { background: var(--active); color: var(--active-ink); min-width: 70px; }
+    .time, .reading { font-variant-numeric: tabular-nums; }
+    .section-head { justify-content: space-between; gap: 7px 16px; }
+    #position-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr)); gap: 10px; }
+    .map-head { padding: 11px 13px 5px; min-height: 6em; }
+    .reading { font-weight: 600; }
+    .map-status { color: var(--muted); font-size: .88rem; }
+    .key { padding: 0 15px 10px; color: var(--muted); font-size: .88rem; }
+    .dot, .diamond, .line-key { display: inline-block; width: .66em; height: .66em; margin-right: .48em; background: currentColor; }
+    .dot { color: var(--one); border-radius: 50%; }
+    .diamond { color: var(--anchor); transform: rotate(45deg); }
+    .line-key { width: 1.15em; height: 3px; vertical-align: middle; }
+    .chart-panel, .lift-panel { margin-top: 15px; }
+    .chart-panel .key { padding-top: 2px; }
+    canvas { display: block; width: 100%; }
+    .map { aspect-ratio: 1; }
+    .curve { height: 230px; cursor: crosshair; }
+    .scene { height: clamp(290px, 50vw, 460px); touch-action: none; cursor: grab; }
+    .scene:active { cursor: grabbing; }
+    .options { padding: 0 15px 11px; }
+    .options label { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .lift-content { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+    .lift-objective { border-left: 1px solid var(--line); padding-top: 8px; }
+    .lift-objective .curve { height: 240px; }
+    .lift-info { padding: 11px 15px 15px; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .lift-content { grid-template-columns: 1fr; }
+      .lift-objective { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-head">
+      <h1>Optimization trajectories</h1>
+      <p class="meta" id="instance"></p>
+    </header>
+    <div class="panel toolbar" aria-label="Playback controls">
+      <button type="button" id="previous" aria-label="Previous recorded sample">Previous</button>
+      <button type="button" id="play" aria-pressed="false">Play</button>
+      <button type="button" id="next" aria-label="Next recorded sample">Next</button>
+      <label for="speed">Speed</label>
+      <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <label class="seek" for="scrub">Elapsed time
+        <input type="range" id="scrub" min="0" step="any" value="0">
+      </label>
+      <output class="time" id="time" for="scrub"></output>
+    </div>
+
+    <section aria-labelledby="layout-title">
+      <div class="section-head">
+        <h2 id="layout-title">Planar trajectories</h2>
+        <p class="meta">Last planar snapshot at the selected time</p>
+      </div>
+      <div class="key"><span><span class="dot"></span>Sensor</span><span><span class="diamond"></span>Fixed anchor</span></div>
+      <div id="position-grid"></div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="planar-title">
+      <div class="section-head">
+        <h2 id="planar-title">Official planar objective</h2>
+        <p class="meta">Mean distance loss after course projection</p>
+      </div>
+      <div class="key" id="legend"></div>
+      <canvas class="curve" id="planar-chart" role="img" aria-label="Official planar objective versus elapsed time"></canvas>
+    </section>
+
+    <section class="panel lift-panel" id="lift-panel" aria-labelledby="lift-title" hidden>
+      <div class="section-head">
+        <h2 id="lift-title">Dimension lifting</h2>
+        <p class="meta">Drag to orbit. Heights use the same units as x and y.</p>
+      </div>
+      <div class="options">
+        <label for="lift-run">Trajectory <select id="lift-run"></select></label>
+        <label for="lift-stage">Jump to stage <select id="lift-stage"></select></label>
+        <button type="button" id="reset-camera">Reset view</button>
+      </div>
+      <div class="lift-content">
+        <canvas class="scene" id="scene" tabindex="0" role="img"
+                aria-label="Lifted sensor positions and zero-height anchors. Arrow keys orbit the view."></canvas>
+        <div class="lift-objective">
+          <div class="head">
+            <h3>Lifted objective</h3>
+            <p class="meta">Uses 3D edge lengths. Course feasibility applies to planar coordinates.</p>
+          </div>
+          <canvas class="curve" id="lift-chart" role="img" aria-label="Lifted objective by stage versus elapsed time"></canvas>
+        </div>
+      </div>
+      <div class="lift-info">
+        <div class="reading" id="lift-status"></div>
+        <div class="meta" id="lift-value"></div>
+      </div>
+    </section>
+    <noscript>Enable JavaScript to play the embedded trajectories.</noscript>
+  </main>
+  <script type="application/json" id="viewer-data">__VIEWER_DATA__</script>
+  <script>
+    "use strict";
+    const {instance, anchors, runs, baselines} = JSON.parse(document.getElementById("viewer-data").textContent);
+    const byId = id => document.getElementById(id);
+    const series = ["--one", "--two", "--three"];
+    const style = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const scoreText = value => value === 0 ? "0" : value.toExponential(5);
+    const timeText = value => value.toFixed(3) + " s";
+    const size = (value, digits = 2) => Number(value.toFixed(digits)).toString();
+    byId("instance").textContent = instance + " · " + runs[0].planar[0].sensors.length + " sensors · "
+      + anchors.length + " fixed anchors";
+    const times = [...new Set([0, ...runs.flatMap(run => [...run.planar, ...run.lifting].map(frame => frame.time))])]
+      .sort((a, b) => a - b);
+    const end = times[times.length - 1];
+    const scrub = byId("scrub");
+    const play = byId("play");
+    const liftRun = byId("lift-run");
+    const liftStage = byId("lift-stage");
+    const scene = byId("scene");
+    let current = 0, playing = false, clock = 0, animation;
+    let yaw = -.48, pitch = .66, drag = null;
+
+    function element(tag, parent, text, className) {
+      const child = document.createElement(tag);
+      if (text) child.textContent = text;
+      if (className) child.className = className;
+      parent.append(child);
+      return child;
+    }
+
+    const cards = runs.map((run, index) => {
+      const card = element("article", byId("position-grid"), "", "panel");
+      const heading = element("div", card, "", "map-head");
+      element("h3", heading, run.label);
+      const stage = element("div", heading, "", "map-status");
+      const objective = element("div", heading, "", "reading");
+      const canvas = element("canvas", card, "", "map");
+      canvas.width = canvas.height = 360;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "Planar sensor layout for " + run.label);
+      const label = element("span", byId("legend"));
+      element("span", label, "", "line-key").style.color = "var(" + series[index % series.length] + ")";
+      label.append(run.label);
+      if (run.lifting.length) liftRun.add(new Option(run.label, index));
+      return {run, stage, objective, canvas};
+    });
+
+    function context(canvas) {
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = "12px system-ui, sans-serif";
+      return {ctx, width, height};
+    }
+
+    function segment(ctx, a, b) {
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.stroke();
+    }
+
+    function marker(ctx, x, y, radius, diamond = false) {
+      ctx.beginPath();
+      if (diamond) {
+        ctx.moveTo(x, y - radius);
+        ctx.lineTo(x + radius, y);
+        ctx.lineTo(x, y + radius);
+        ctx.lineTo(x - radius, y);
+        ctx.closePath();
+      } else {
+        ctx.arc(x, y, radius, 0, 2 * Math.PI);
+      }
+      ctx.fill();
+    }
+
+    function lastAt(frames, time) {
+      for (let i = frames.length - 1; i >= 0; i--) if (frames[i].time <= time) return frames[i];
+      return null;
+    }
+
+    function stageName(label) {
+      if (label.startsWith("gnc")) return "Graduated non-convexity (" + label + ")";
+      return ({
+        init: "Initialization",
+        "init (fallback x0)": "Initialization (fallback x₀)",
+        warmup: "Squared-loss LM warm-up",
+        "warmup (squared)": "Squared-loss LM warm-up",
+        "polish lm": "Weighted LM polish",
+        "polish pgd": "Projected gradient polish",
+        "polish lbfgsb": "L-BFGS-B polish",
+        "lift incumbent": "Planar incumbent before lift",
+        "lift recovery": "Validated planar lift result"
+      })[label] || label;
+    }
+
+    function drawPlanar({run, canvas, stage, objective}, index) {
+      const frame = lastAt(run.planar, current);
+      stage.textContent = frame ? stageName(frame.stage) + " · " + timeText(frame.time) : "Awaiting first snapshot";
+      objective.textContent = frame ? scoreText(frame.score) : "—";
+      const {ctx, width, height} = context(canvas);
+      const span = Math.max(1, Math.min(width, height) - 53);
+      const x0 = (width - span) / 2 + 2, y0 = (height + span) / 2 - 7;
+      const xy = ([x, y]) => [x0 + x * span, y0 - y * span];
+      ctx.fillStyle = style("--field");
+      ctx.fillRect(x0, y0 - span, span, span);
+      ctx.strokeStyle = style("--line");
+      ctx.fillStyle = style("--muted");
+      for (const value of [0, .25, .5, .75, 1]) {
+        segment(ctx, xy([value, 0]), xy([value, 1]));
+        segment(ctx, xy([0, value]), xy([1, value]));
+        ctx.textAlign = "center";
+        ctx.fillText(size(value), x0 + value * span, y0 + 17);
+        ctx.textAlign = "right";
+        if (value !== 0) ctx.fillText(size(value), x0 - 5, y0 - value * span + 4);
+      }
+      ctx.fillText("x", x0 + span + 19, y0 + 17);
+      ctx.fillText("y", x0 - 6, y0 - span - 7);
+      if (frame) {
+        ctx.fillStyle = style(series[index % series.length]);
+        ctx.globalAlpha = .72;
+        frame.sensors.forEach(point => marker(ctx, ...xy(point), frame.sensors.length > 400 ? 1.35 : 2.5));
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = style("--anchor");
+      anchors.forEach(point => marker(ctx, ...xy(point), 4.7, true));
+    }
+
+    function drawChart(canvas, groups, references = []) {
+      const {ctx, width, height} = context(canvas);
+      const scores = [...groups.flatMap(group => group.frames.map(f => f.score)), ...references.map(r => r[1])];
+      if (!scores.length) {
+        ctx.fillStyle = style("--muted");
+        ctx.textAlign = "center";
+        ctx.fillText("No lifted objective samples", width / 2, height / 2);
+        return;
+      }
+      const min = Math.min(...scores), max = Math.max(...scores);
+      const log = min > 0 && max / min >= 5;
+      const scale = log ? Math.log10 : x => x;
+      const low = scale(min), high = scale(max);
+      const pad = Math.max((high - low) * .08, Math.abs(high) * .001, 1e-15);
+      const left = 77, right = Math.max(left + 1, width - 16), top = 12, base = Math.max(top + 1, height - 44);
+      const toX = t => left + t / (end || 1) * (right - left);
+      const toY = f => base - (scale(f) - low + pad) / (high - low + 2 * pad) * (base - top);
+      ctx.fillStyle = style("--muted");
+      ctx.strokeStyle = style("--line");
+      ctx.textAlign = "right";
+      for (let i = 0; i <= 4; i++) {
+        const ordinate = low - pad + i * (high - low + 2 * pad) / 4;
+        const label = log ? 10 ** ordinate : ordinate;
+        const y = base - i * (base - top) / 4;
+        segment(ctx, [left, y], [right, y]);
+        ctx.fillText(label.toExponential(2), left - 8, y + 4);
+      }
+      ctx.textAlign = "center";
+      for (let i = 0, ticks = width < 420 ? 3 : 5; i <= ticks; i++) {
+        const t = end * i / ticks, x = toX(t);
+        if (!end && i > 0) break;
+        segment(ctx, [x, top], [x, base]);
+        ctx.fillText(size(t), x, base + 16);
+      }
+      ctx.fillText("Elapsed time (s)" + (log ? " · log objective" : ""), (left + right) / 2, height - 9);
+      ctx.setLineDash([5, 4]);
+      references.forEach(([label, score]) => {
+        const y = toY(score);
+        segment(ctx, [left, y], [right, y]);
+        ctx.textAlign = "right";
+        ctx.fillText(label, right - 3, y - 4, right - left - 6);
+      });
+      ctx.setLineDash([]);
+      groups.forEach(({frames, color, broken}) => {
+        ctx.strokeStyle = ctx.fillStyle = style(color);
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        frames.forEach((frame, i) => {
+          const x = toX(frame.time), y = toY(frame.score), before = frames[i - 1];
+          if (!before || (broken && (frame.attempt !== before.attempt || frame.stage !== before.stage))) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        if (broken || frames.length === 1) {
+          frames.forEach(frame => marker(ctx, toX(frame.time), toY(frame.score), 2.1));
+        }
+        const active = lastAt(frames, current);
+        if (active) marker(ctx, toX(active.time), toY(active.score), 4);
+      });
+      ctx.strokeStyle = style("--muted");
+      ctx.lineWidth = 1;
+      segment(ctx, [toX(current), top], [toX(current), base]);
+    }
+
+    function selectedRun() { return runs[Number(liftRun.value)]; }
+    function stageText(frame) { return "Attempt " + frame.attempt + " · " + frame.stage; }
+
+    function drawLift() {
+      if (byId("lift-panel").hidden) return;
+      const run = selectedRun();
+      const frame = lastAt(run.lifting, current);
+      const previousPlanar = lastAt(run.planar, current);
+      const {ctx, width, height} = context(scene);
+      const sin = Math.sin(yaw), cos = Math.cos(yaw), scale = Math.min(width * .62, height * .62);
+      const tilt = Math.sin(pitch), vertical = Math.cos(pitch);
+      const xyz = ([x, y, z = 0]) => {
+        const a = x - .5, b = y - .5, depth = a * sin + b * cos;
+        return [width / 2 + (a * cos - b * sin) * scale, height * .53 + (depth * tilt - z * vertical) * scale,
+          depth * vertical + z * tilt];
+      };
+      ctx.strokeStyle = style("--line");
+      for (const grid of [0, .25, .5, .75, 1]) {
+        segment(ctx, xyz([0, grid]), xyz([1, grid]));
+        segment(ctx, xyz([grid, 0]), xyz([grid, 1]));
+      }
+      ctx.strokeStyle = ctx.fillStyle = style("--muted");
+      segment(ctx, xyz([0, 0]), xyz([0, 0, .21]));
+      const z = xyz([0, 0, .23]);
+      ctx.fillText("height", z[0] + 4, z[1] - 4);
+      const xLabel = xyz([1, 0]), yLabel = xyz([0, 1]);
+      ctx.fillText("x", xLabel[0] + 8, xLabel[1] + 10);
+      ctx.fillText("y", yLabel[0] - 12, yLabel[1] + 10);
+      const active = frame || previousPlanar;
+      if (active) {
+        ctx.fillStyle = style(active.dimension === 3 ? "--three" : "--one");
+        ctx.globalAlpha = .75;
+        active.sensors.map(xyz).sort((a, b) => b[2] - a[2]).forEach(([x, y]) => marker(ctx, x, y, 1.65));
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = style("--anchor");
+      anchors.forEach(anchor => {
+        const [x, y] = xyz(anchor);
+        marker(ctx, x, y, 5, true);
+      });
+      byId("lift-status").textContent = frame ? stageText(frame) + " · " + timeText(frame.time) : "Before the first lift";
+      byId("lift-value").textContent = !active ? "Awaiting first snapshot" : active.dimension === 3
+        ? "Lifted objective " + scoreText(active.score) + " · peak |height| "
+          + Math.max(0, ...active.sensors.map(point => Math.abs(point[2]))).toFixed(5)
+        : "Official planar objective " + scoreText(active.score);
+      drawChart(byId("lift-chart"), [{frames: run.lifting.filter(f => f.dimension === 3), color: "--three", broken: true}]);
+    }
+
+    function draw() {
+      scrub.value = current;
+      scrub.setAttribute("aria-valuetext", timeText(current));
+      byId("time").textContent = timeText(current) + " / " + timeText(end);
+      byId("previous").disabled = current <= 0;
+      byId("next").disabled = current >= end;
+      cards.forEach(drawPlanar);
+      drawChart(byId("planar-chart"), runs.map((run, i) => ({
+        frames: run.planar, color: series[i % series.length]
+      })), baselines);
+      drawLift();
+    }
+
+    function seek(time) {
+      current = Math.max(0, Math.min(time, end));
+      draw();
+    }
+
+    function nextSample() {
+      const target = times.find(time => time > current);
+      if (target !== undefined) seek(target);
+    }
+
+    function previousSample() {
+      for (let i = times.length - 1; i >= 0; i--) if (times[i] < current) return seek(times[i]);
+    }
+
+    function toggle(value) {
+      playing = value;
+      play.textContent = playing ? "Pause" : "Play";
+      play.setAttribute("aria-pressed", String(playing));
+      cancelAnimationFrame(animation);
+      if (playing) {
+        clock = performance.now();
+        animation = requestAnimationFrame(tick);
+      }
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      seek(current + Math.max(0, now - clock) * Number(byId("speed").value) / 1000);
+      clock = now;
+      if (current >= end) toggle(false);
+      else animation = requestAnimationFrame(tick);
+    }
+
+    function stageOptions() {
+      liftStage.replaceChildren(new Option("Choose a stage", ""));
+      let last = "";
+      selectedRun().lifting.forEach(({time, stage, attempt}) => {
+        const name = stageText({stage, attempt});
+        if (name !== last) liftStage.add(new Option(name + " (" + timeText(time) + ")", time));
+        last = name;
+      });
+    }
+
+    scrub.max = end || 1;
+    scrub.disabled = play.disabled = end === 0;
+    scrub.addEventListener("input", () => seek(Number(scrub.value)));
+    byId("previous").addEventListener("click", previousSample);
+    byId("next").addEventListener("click", nextSample);
+    play.addEventListener("click", () => {
+      if (!playing && current >= end) seek(0);
+      toggle(!playing);
+    });
+    [byId("planar-chart"), byId("lift-chart")].forEach(canvas => canvas.addEventListener("click", event => {
+      const rect = canvas.getBoundingClientRect();
+      seek(end * (event.clientX - rect.left - 77) / Math.max(1, rect.width - 93));
+    }));
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || /^(INPUT|SELECT|CANVAS)$/.test(event.target.tagName)) return;
+      if (event.key === "ArrowLeft") { event.preventDefault(); previousSample(); }
+      if (event.key === "ArrowRight") { event.preventDefault(); nextSample(); }
+    });
+    if (liftRun.options.length) {
+      byId("lift-panel").hidden = false;
+      stageOptions();
+      liftRun.addEventListener("change", () => { stageOptions(); drawLift(); });
+      liftStage.addEventListener("change", () => { if (liftStage.value !== "") seek(Number(liftStage.value)); });
+    }
+    byId("reset-camera").addEventListener("click", () => { yaw = -.48; pitch = .66; drawLift(); });
+    function orbit(dx, dy) {
+      yaw += dx;
+      pitch = Math.max(.16, Math.min(1.46, pitch + dy));
+      drawLift();
+    }
+    scene.addEventListener("pointerdown", event => {
+      drag = [event.clientX, event.clientY];
+      scene.setPointerCapture(event.pointerId);
+    });
+    scene.addEventListener("pointermove", event => {
+      if (!drag) return;
+      orbit((event.clientX - drag[0]) * .009, (event.clientY - drag[1]) * .007);
+      drag = [event.clientX, event.clientY];
+    });
+    scene.addEventListener("lostpointercapture", () => { drag = null; });
+    scene.addEventListener("keydown", event => {
+      const turns = {ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08]};
+      if (turns[event.key]) { event.preventDefault(); orbit(...turns[event.key]); }
+    });
+    window.addEventListener("resize", draw);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+    draw();
+  </script>
+</body>
+</html>

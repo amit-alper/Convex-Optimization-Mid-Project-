@@ -92,7 +92,7 @@ class RepeatedLiftingTests(unittest.TestCase):
                     repeated.finish_second_lift(self.model, self.budget, first, second)
                 self.assertAlmostEqual(second["remaining_s"], 17. - now)
                 if expected == "try":
-                    run.assert_called_once_with(self.model, self.budget, second, polish=None)
+                    run.assert_called_once_with(self.model, self.budget, second, polish=None, attempt=2)
                 else:
                     run.assert_not_called()
                     self.assertEqual(second["status"], expected)
