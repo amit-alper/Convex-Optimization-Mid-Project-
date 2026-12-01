@@ -63,7 +63,7 @@ The short-budget runs accepted 15–20% more LM steps in this pass. Each 20 s pa
 
 ## Reproduce
 
-Use a new output directory, the project virtual environment, and the archived profiling snapshots from [the profiling milestone](../optimization_performance/README.md).
+Use a new output directory, the project virtual environment, and the archived profiling snapshots from [the profiling milestone](../../../../experiments/optimization_performance/README.md).
 
 ```bash
 source experiments/lbfgsb_polish/environment.sh

@@ -101,4 +101,4 @@ Median diagnostics stage times in seconds across the 18 runs of each allocation.
 
 All 106 tests passed before the two benchmark passes. All 108 timed calls returned exactly feasible points within the 4.25-second internal deadline. All 54 diagnostic escapes finished within their effective caps. An audit verified the recorded clean revision, seed, split and six unique arm orders for each instance and mode. The run used Python 3.12.3, NumPy 2.5.5 and SciPy 1.18.1 on an Intel Core i7-13650HX.
 
-[Reproduction commands](../README.md) · [Diagnostics CSV](diagnostics.csv) · [Official runner CSV](official.csv)
+[Reproduction commands](short-allocation-protocol.md) · [Diagnostics CSV](short-allocation-diagnostics.csv) · [Official runner CSV](short-allocation-official.csv)

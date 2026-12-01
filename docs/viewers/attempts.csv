@@ -1,0 +1,13 @@
+instance,solver,budget_s,attempt,start_recorded_s,end_recorded_s,lift_3d_frames,half_height_frames,eighth_height_frames,planar_recovery_frames,start_planar_objective,retained_planar_objective,outcome
+B_1,gnc_v5_lbfgsb_combined_lifting,5,1,2.746485956995457,4.225037050993706,25,19,19,11,3.732119449464843e-06,3.6433984261402646e-06,Retained planar point (improved)
+B_1,gnc_v5_lbfgsb_combined_lifting,20,1,5.313625691997004,14.783692502998747,36,26,26,15,3.7289330102453224e-06,3.6377701666821276e-06,Retained planar point (improved)
+B_1,gnc_v5_lbfgsb_combined_lifting,20,2,14.785464406995743,16.9801479739981,29,18,18,10,3.6377701666821276e-06,3.614061737568954e-06,Retained planar point (improved)
+C_1,gnc_v5_lbfgsb_combined_lifting,5,1,2.7466302449975046,4.224468234999222,23,17,17,10,1.2785039300315356e-05,1.2692746917582015e-05,Retained planar point (improved)
+C_1,gnc_v5_lbfgsb_combined_lifting,20,1,6.571066410004278,14.324619357001211,31,27,26,13,1.279567215914971e-05,1.2625024887005063e-05,Retained planar point (improved)
+C_1,gnc_v5_lbfgsb_combined_lifting,20,2,14.327009290005662,16.979960770004254,28,17,17,9,1.2625024887005063e-05,1.2625024887005063e-05,Retained planar point (kept-incumbent)
+D_1,gnc_v5_lbfgsb_combined_lifting,5,1,2.7460158370013232,4.224796053000318,25,18,18,12,4.312470654595782e-05,4.266598527139784e-05,Retained planar point (improved)
+D_1,gnc_v5_lbfgsb_combined_lifting,20,1,3.9946354499988956,7.430973636997805,28,26,26,11,4.312450607990884e-05,4.272831870956125e-05,Retained planar point (improved)
+D_1,gnc_v5_lbfgsb_combined_lifting,20,2,7.432642958003271,10.995699503997457,28,25,27,12,4.272831870956125e-05,4.265487577333803e-05,Retained planar point (improved)
+B_3,gnc_v5_lbfgsb_combined_lifting,5,1,2.7454667550045997,4.223663698001474,26,19,19,12,3.3318257855043627e-06,3.225916202977228e-06,Retained planar point (improved)
+B_3,gnc_v5_lbfgsb_combined_lifting,20,1,4.839196248998633,11.120749996000086,32,28,28,14,3.3318137803182604e-06,3.2343255999736863e-06,Retained planar point (improved)
+B_3,gnc_v5_lbfgsb_combined_lifting,20,2,11.122292892003316,16.3955660549982,32,25,25,14,3.2343255999736863e-06,3.205496470427725e-06,Retained planar point (improved)

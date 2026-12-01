@@ -47,25 +47,25 @@ slightly from the table. The figures were reduced to a 256-color palette to keep
 
 ### A_1
 
-![A_1, 20 s: x0, MDS + PGD, LM, gnc_v5](figures/gnc_v5-vs-baselines-A_1-long.png)
+![A_1, 20 s: x0, MDS + PGD, LM, gnc_v5](../../../figures/gnc_v5-vs-baselines-A_1-long.png)
 
 gnc_v5 and MDS + PGD reach the same layout. LM from the random `x0` stays tangled.
 
 ### B_1
 
-![B_1, 20 s: x0, MDS + PGD, LM, gnc_v5](figures/gnc_v5-vs-baselines-B_1-long.png)
+![B_1, 20 s: x0, MDS + PGD, LM, gnc_v5](../../../figures/gnc_v5-vs-baselines-B_1-long.png)
 
 All three keep the 10:1 strip along the collinear anchors. MDS + PGD bends it in the middle, LM leaves gaps between groups of sensors, and gnc_v5 keeps it even.
 
 ### C_1
 
-![C_1, 20 s: x0, MDS + PGD, LM, gnc_v5](figures/gnc_v5-vs-baselines-C_1-long.png)
+![C_1, 20 s: x0, MDS + PGD, LM, gnc_v5](../../../figures/gnc_v5-vs-baselines-C_1-long.png)
 
 The largest difference. gnc_v5 recovers the full U around the hole, with the corner anchors covered. MDS + PGD squashes the U (shortest paths run around the hole), and LM produces thin arms.
 
 ### D_1
 
-![D_1, 20 s: x0, MDS + PGD, LM, gnc_v5](figures/gnc_v5-vs-baselines-D_1-long.png)
+![D_1, 20 s: x0, MDS + PGD, LM, gnc_v5](../../../figures/gnc_v5-vs-baselines-D_1-long.png)
 
 MDS + PGD is close to gnc_v5. LM pinches the square into an X.
 

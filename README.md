@@ -2,6 +2,12 @@
 
 Mid-semester project for Optimization 67731, Topic 4.
 
+## Algorithm overview
+
+The combined solver uses geometric initialization, graduated non-convexity for robustness, and weighted Levenberg–Marquardt, then polishes with L-BFGS-B. For Huber instances it can escape a planar local minimum by lifting into 3D along a verified negative-curvature direction and gradually reducing the allowed height back to zero. It retains the best feasible planar result.
+
+**[Read the algorithm overview](docs/ALGORITHM_OVERVIEW.md)** · **[See the final benchmark](docs/benchmarks/final-4944b15/REPORT.md)** · **[Open the interactive viewers](docs/viewers/README.md)** · **[Developer quick start](#quick-start)**
+
 ## Quick Start
 
 Use Git and Python 3.12. In PowerShell, `python --version` should show Python 3.12. A clone contains the supplied runner and public instances under `course_package/`. [Course package README](course_package/README.md) · [Project handout](Project_handout.pdf)

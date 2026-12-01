@@ -1,6 +1,6 @@
 # L-BFGS-B final polishing experiment
 
-The experimental entry point in [gnc_v5_lbfgsb.py](../../solvers/gnc_v5_lbfgsb.py) reuses the original recipe at `3153ccd` and replaces its last stage. SciPy L-BFGS-B uses the analytical gradient and box bounds on the free coordinates. The solver reserves time for finalization and publishes the best on-time feasible score directly to the budget. A gradient that overruns the cutoff does not discard an objective evaluation already completed in time.
+The experimental entry point in [gnc_v5_lbfgsb.py](../../../../solvers/gnc_v5_lbfgsb.py) reuses the original recipe at `3153ccd` and replaces its last stage. SciPy L-BFGS-B uses the analytical gradient and box bounds on the free coordinates. The solver reserves time for finalization and publishes the best on-time feasible score directly to the budget. A gradient that overruns the cutoff does not discard an objective evaluation already completed in time.
 
 ## Findings
 

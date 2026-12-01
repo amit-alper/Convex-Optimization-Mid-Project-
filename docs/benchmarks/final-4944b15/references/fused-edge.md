@@ -76,7 +76,7 @@ The matched work establishes a computational gain. Objective differences in dead
 
 ## Reproduce
 
-Use a fresh output directory and the previously saved stage positions from [the profiling milestone](../optimization_performance/README.md).
+Use a fresh output directory and the previously saved stage positions from [the profiling milestone](../../../../experiments/optimization_performance/README.md).
 
 ```bash
 source experiments/lbfgsb_polish/environment.sh
@@ -93,4 +93,4 @@ run_python -m pipelines.benchmark experiments/fused_edge_evaluation/fused_solver
 run_python -m experiments.fused_edge_evaluation.diagnostics "$out/diagnostics"
 ```
 
-The [archived measurement tables](measurements/) include both official run orders, fixed-work evaluation and solve timings, and stage diagnostics. The original run directory is `results/fused-edge-evaluation-c7ea165/`. Its local diagnostic NPZ files retain the coordinates entering and leaving each 2D stage and the final planar return. The local JSON files retain the full lifting reports.
+The [archived measurement tables](../../../../experiments/fused_edge_evaluation/measurements/) include both official run orders, fixed-work evaluation and solve timings, and stage diagnostics. The original run directory is `results/fused-edge-evaluation-c7ea165/`. Its local diagnostic NPZ files retain the coordinates entering and leaving each 2D stage and the final planar return. The local JSON files retain the full lifting reports.
