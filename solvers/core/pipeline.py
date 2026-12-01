@@ -54,7 +54,11 @@ def solve(param, max_time, recipe, *, frac=TIME_FRACTION, verbose=False, record=
         deadline = budget.deadline
         budget.deadline = deadline - reserve_s
         try:
-            initialize, steps = recipe(model, max_time)
+            try:
+                initialize, steps = recipe(model, max_time)
+            except Exception as error:
+                budget.recipe_error = f"{type(error).__name__}: {error}"
+                raise
             x = run_steps(model, initialize, steps, budget, score_final_step=score_final_step)
         finally:
             budget.deadline = deadline

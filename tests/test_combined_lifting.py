@@ -11,6 +11,7 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
+import gnc_v5
 import gnc_v5_lbfgsb as upstream
 import gnc_v5_lbfgsb_combined_lifting as combined
 import gnc_v5_lbfgsb_lifting as integrated
@@ -84,7 +85,8 @@ class CombinedLiftingTests(unittest.TestCase):
 
         with (
             self.fake_clock(),
-            patch.object(upstream, "original_recipe", return_value=(initialize, [("polish pgd", None)])),
+            patch.object(upstream, "original_recipe",
+                         side_effect=lambda _m, _t, *, final_polish: (initialize, [final_polish])),
             patch.object(short, "prepare_lift", prepare),
             patch.object(integrated, "prepare_lift", prepare),
             patch.object(integrated, "recover_planar", recover),
@@ -94,6 +96,74 @@ class CombinedLiftingTests(unittest.TestCase):
         ):
             result, budget = combined.run(self.param, limit, repeat_lift=repeat_lift)
         return result, budget, initial_deadlines, starts, lift_deadlines, settings, polish_calls
+
+    def test_real_recipe_uses_explicit_polisher_with_renamed_default(self):
+        calls = []
+
+        def initialize(_model, _budget, _cfg):
+            calls.append("initialize")
+            return self.start
+
+        def lm(_model, x, _weights, _budget, *, tag, **_kwargs):
+            calls.append(tag)
+            return x
+
+        def gnc(_model, x, _budget, _cutoff, **_kwargs):
+            calls.append("gnc")
+            return x, None
+
+        def pgd(_model, x, _budget, *, tag):
+            calls.append(tag)
+            return x
+
+        def polish(_model, x, _budget, *, fused):
+            self.assertTrue(fused)
+            calls.append("polish lbfgsb")
+            return x
+
+        def finish(_model, _budget, report, *, polish):
+            calls.append("short lift")
+            report["status"] = "ran"
+
+        with (
+            self.fake_clock(),
+            patch.object(gnc_v5, "BB_PGD_TAG", "renamed BB-PGD"),
+            patch.object(gnc_v5, "choose_start", initialize),
+            patch.object(gnc_v5, "weighted_lm", lm),
+            patch.object(gnc_v5, "gnc", gnc),
+            patch.object(gnc_v5, "bb_pgd", pgd),
+            patch.object(short, "lbfgsb", polish),
+            patch.object(short, "finish_short_lifting", finish),
+        ):
+            _, control = gnc_v5.run(self.param, 5.)
+            expected_upstream = ["initialize", "warmup", "gnc", "polish lm"]
+            self.assertEqual(calls, [*expected_upstream, "renamed BB-PGD"])
+            self.assertIsNone(control.recipe_error)
+            calls.clear()
+            x, budget = combined.run(self.param, 5.)
+
+        np.testing.assert_array_equal(x, self.start)
+        self.assertEqual(calls, [*expected_upstream, "polish lbfgsb", "short lift"])
+        self.assertEqual(budget.lifting_report["status"], "ran")
+        self.assertIsNone(budget.recipe_error)
+        self.assertNotIn("polish lbfgsb", [tag for _, tag, _ in budget.log])
+
+    def test_recipe_and_wrapper_failures_expose_diagnostics(self):
+        def fail(*_args, **_kwargs):
+            raise ValueError("broken recipe")
+
+        for build in ("recipe", "wrapper"):
+            with self.subTest(build=build), self.fake_clock():
+                if build == "recipe":
+                    with patch.object(upstream, "original_recipe", side_effect=fail):
+                        x, budget = combined.run(self.param, 5.)
+                    self.assertEqual(budget.lifting_report["status"], "no-incumbent")
+                    self.assertEqual(budget.deadline, 4.25)
+                else:
+                    x, budget = integrated.run(self.param, 20., wrap_recipe=fail)
+                np.testing.assert_array_equal(x, problem.project(self.param.x0, self.param))
+                self.assertEqual(budget.recipe_error, "ValueError: broken recipe")
+                self.assertEqual(budget.log, [])
 
     def test_short_run_uses_reserved_allocation_and_one_fused_escape(self):
         x, budget, upstream_deadlines, starts, deadlines, settings, calls = self.simulate_huber(5.)
@@ -148,7 +218,8 @@ class CombinedLiftingTests(unittest.TestCase):
 
         with (
             self.fake_clock(),
-            patch.object(upstream, "original_recipe", return_value=(initialize, [("polish pgd", None)])),
+            patch.object(upstream, "original_recipe",
+                         side_effect=lambda _m, _t, *, final_polish: (initialize, [final_polish])),
             patch.object(upstream, "lbfgsb", polish),
             patch.object(short, "lbfgsb") as fused,
             patch.object(short, "finish_short_lifting") as short_finish,

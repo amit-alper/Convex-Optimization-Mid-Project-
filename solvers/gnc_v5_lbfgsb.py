@@ -8,17 +8,18 @@ from optimizers.lbfgsb import lbfgsb
 
 
 def recipe(model, max_time, *, polish=None):
-    initialize, steps = original_recipe(model, max_time)
-    if steps[-1][0] != "polish pgd":
-        raise ValueError("Expected gnc_v5 to end with BB-PGD")
-    return initialize, [*steps[:-1], ("polish lbfgsb", lbfgsb if polish is None else polish)]
+    final_polish = ("polish lbfgsb", lbfgsb if polish is None else polish)
+    return original_recipe(model, max_time, final_polish=final_polish)
 
 
 def run(param, max_time, *, record=None, verbose=False, finish=None, polish=None, wrap_recipe=None,
         reserve_s=0.0):
-    build = recipe if polish is None else partial(recipe, polish=polish)
-    if wrap_recipe is not None:
-        build = wrap_recipe(build)
+    def build(model, limit):
+        selected = recipe if polish is None else partial(recipe, polish=polish)
+        if wrap_recipe is not None:
+            selected = wrap_recipe(selected)
+        return selected(model, limit)
+
     return run_recipe(param, max_time, build, record=record, verbose=verbose, score_final_step=False,
                       finish=finish, reserve_s=reserve_s)
 

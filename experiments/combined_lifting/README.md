@@ -20,3 +20,13 @@ run_python -m unittest discover -s tests -p test_fused_edge_evaluation.py -v
 ```
 
 If the virtual environment is in another checkout, substitute `taskset -c "${POLISH_CPU:-2}" /path/to/.venv/bin/python -B` for `run_python` after sourcing the environment from this worktree.
+
+## Recipe interface regression
+
+The combined solver supplies its terminal L-BFGS-B step explicitly to the original GNC recipe. The default recipe still uses BB-PGD. Recipe construction failures retain the projected course start and expose the error in `budget.recipe_error` and `pipelines.inspect_run`.
+
+The combined tests above exercise the real recipe with a renamed BB-PGD label and verify diagnostics for a failed build. Run the mocked L-BFGS-B finalization check to verify that it still publishes its cached score without redundant pipeline scoring:
+
+```bash
+run_python -m unittest discover -s tests -p test_lbfgsb.py -k pipeline_finalizes -v
+```

@@ -30,6 +30,9 @@ from optimizers.gnc import gnc
 from optimizers.weighted_lm import weighted_lm
 
 
+BB_PGD_TAG = "polish pgd"
+
+
 CONFIG = {
     "spread_min": 0.1,          # anchor_spread below this: collinear anchors, use hop-count MDS
     "linear": "cg",             # LM linear solves: "cg" (inexact, fast) or "direct" (sparse LU)
@@ -54,8 +57,8 @@ def choose_start(model, budget, cfg=CONFIG):
     return hop_mds_start(param)
 
 
-def recipe(model, max_time, cfg=CONFIG):
-    """(initialize, steps) for core.pipeline.solve."""
+def recipe(model, max_time, cfg=CONFIG, *, final_polish=None):
+    """Build the recipe, optionally using a (name, step) pair for its final polish."""
     local = partial(weighted_lm, linear=cfg["linear"])
     graded = w_for_loss(model.param.loss, model.param.delta)
     steps = []
@@ -71,7 +74,9 @@ def recipe(model, max_time, cfg=CONFIG):
     steps.append(("polish lm", lambda m, x, b: local(m, x, graded, b.share(cfg["polish_lm_share"]),
                                                     max_iters=10**9, rtol=cfg["polish_lm_rtol"],
                                                     tag="polish lm")))
-    steps.append(("polish pgd", lambda m, x, b: bb_pgd(m, x, b, tag="polish pgd")))
+    if final_polish is None:
+        final_polish = (BB_PGD_TAG, partial(bb_pgd, tag=BB_PGD_TAG))
+    steps.append(final_polish)
     return (lambda m, b: choose_start(m, b, cfg)), steps
 
 

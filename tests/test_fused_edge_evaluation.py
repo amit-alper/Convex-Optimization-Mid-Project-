@@ -143,14 +143,14 @@ class EvaluatorScopeTests(unittest.TestCase):
         gradient = Model.gradient
         edge_gradient = Model.gradient_from_edge_terms
 
-        def recipe(_model, _limit):
+        def recipe(_model, _limit, *, final_polish):
             def initialize(model, _budget):
                 hook = self.on_initialize.get(model.param.kind)
                 if hook is not None:
                     hook()
                 return model.param.x0
 
-            return initialize, [("polish pgd", None)]
+            return initialize, [final_polish]
 
         def prepare(model, incumbent, *_, **_kwargs):
             return [], at_height(incumbent, model.param.free, 0.)

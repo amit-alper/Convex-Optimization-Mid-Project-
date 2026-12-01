@@ -38,6 +38,8 @@ def main():
     x, budget = module.run(param, args.time, verbose=args.all)
 
     print(f"{name}: n={param.n} |E|={len(param.dist)} loss={param.loss} delta={param.delta:.3g}")
+    if recipe_error := getattr(budget, "recipe_error", None):
+        print(f"  recipe construction failed: {recipe_error}")
     last = None
     for seconds, tag, f in budget.log:
         step = tag.split(" mu=")[0]

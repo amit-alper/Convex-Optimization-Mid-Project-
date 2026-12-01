@@ -28,6 +28,7 @@ class Budget:
         self.best_x, self.best_f, self.best_tag = None, np.inf, None
         self.log = []                   # (elapsed seconds, tag, graded objective of the offered point)
         self.verbose = verbose
+        self.recipe_error = None
         self.record = record
         self._offers = self._last_recorded = 0
         self._next_snapshot = 0

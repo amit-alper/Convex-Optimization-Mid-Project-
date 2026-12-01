@@ -129,7 +129,8 @@ class LBFGSBTests(unittest.TestCase):
             patch.object(pipeline_module, "perf_counter", clock),
             patch.object(pipeline_module, "Model", return_value=self.model),
             patch.object(optimizer, "minimize", minimize),
-            patch.object(gnc_v5_lbfgsb, "original_recipe", return_value=(initialize, [("polish pgd", None)])),
+            patch.object(gnc_v5_lbfgsb, "original_recipe",
+                         side_effect=lambda _m, _t, *, final_polish: (initialize, [final_polish])),
             patch.object(self.model, "objective", side_effect=objective) as score,
         ):
             result, budget = gnc_v5_lbfgsb.run(self.param, 0.050)
@@ -139,11 +140,13 @@ class LBFGSBTests(unittest.TestCase):
         np.testing.assert_array_equal(result, better)
 
     def test_variant_reuses_original_steps_and_replaces_only_the_last(self):
-        initialize, lm, pgd = object(), object(), object()
+        initialize, lm = object(), object()
         with patch.object(
-            gnc_v5_lbfgsb, "original_recipe", return_value=(initialize, [("polish lm", lm), ("polish pgd", pgd)])
-        ):
+            gnc_v5_lbfgsb, "original_recipe",
+            side_effect=lambda _m, _t, *, final_polish: (initialize, [("polish lm", lm), final_polish]),
+        ) as recipe:
             start, steps = gnc_v5_lbfgsb.recipe(self.model, 5)
+        recipe.assert_called_once_with(self.model, 5, final_polish=("polish lbfgsb", optimizer.lbfgsb))
         self.assertIs(start, initialize)
         self.assertEqual(steps, [("polish lm", lm), ("polish lbfgsb", optimizer.lbfgsb)])
 
