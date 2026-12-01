@@ -6,7 +6,7 @@ import numpy as np
 
 from core.budget import Budget
 from core.derivatives import Model
-from problem import objective
+from problem import huber, objective
 
 from .dimension_lifting import optimize_lifted, score_before
 from .lbfgsb import lbfgsb
@@ -18,6 +18,12 @@ FINAL_RESERVE_S = 0.015
 class PlanarModel(Model):
     def objective(self, x):
         return objective(x, self.param)
+
+    def loss_from_residuals(self, r):
+        # Keep the course's arithmetic for the planar recovery score.
+        if self.huber:
+            return float(np.mean(huber(r, self.delta)))
+        return super().loss_from_residuals(r)
 
 
 class PlanarStageBudget(Budget):

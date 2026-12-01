@@ -52,14 +52,22 @@ class Model:
 
     # --- residuals ----------------------------------------------------------------------------
 
-    def edge_terms(self, x):
-        """Return (residuals r, unit directions u) per edge; u is zero where x_i == x_j."""
+    def edge_geometry(self, x):
+        """Return residuals, displacements and lengths for a shared evaluation."""
         difference = self.incidence @ x
         length = np.linalg.norm(difference, axis=1)
-        direction = np.divide(
+        return length - self.param.dist, difference, length
+
+    @staticmethod
+    def unit_directions(difference, length):
+        return np.divide(
             difference, length[:, None], out=np.zeros_like(difference), where=length[:, None] > 0,
         )
-        return length - self.param.dist, direction
+
+    def edge_terms(self, x):
+        """Return (residuals r, unit directions u) per edge; u is zero where x_i == x_j."""
+        residuals, difference, length = self.edge_geometry(x)
+        return residuals, self.unit_directions(difference, length)
 
     def residuals(self, x):
         """r_k = ||x_i - x_j|| - d_ij for every edge."""
@@ -78,7 +86,9 @@ class Model:
 
     def objective(self, x):
         """Same value as problem.objective (no projection applied)."""
-        r = self.residuals(x)
+        return self.loss_from_residuals(self.residuals(x))
+
+    def loss_from_residuals(self, r):
         if self.huber:
             a = np.abs(r)
             losses = np.where(a <= self.delta, 0.5 * r * r, self.delta * a - 0.5 * self.delta ** 2)
@@ -89,7 +99,9 @@ class Model:
 
     def gradient(self, x):
         """Gradient with respect to all positions (n x q); anchor rows are zero."""
-        r, u = self.edge_terms(x)
+        return self.gradient_from_edge_terms(*self.edge_terms(x))
+
+    def gradient_from_edge_terms(self, r, u):
         contribution = u * (self.loss_slope(r) / self.n_edges)[:, None]
         result = self.incidence.T @ contribution
         result[self.anchor] = 0

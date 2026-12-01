@@ -12,13 +12,14 @@ class _DeadlineReached(Exception):
     """Unwind SciPy even if it is still evaluating a line search."""
 
 
-def lbfgsb(model, x, budget, *, tag="polish lbfgsb"):
+def lbfgsb(model, x, budget, *, tag="polish lbfgsb", fused=False):
     """Return the best feasible graded point evaluated before the deadline."""
     start = project(x, model.param)
     # Finalization publishes the cached score. Allow extra time for diagnostic recorders.
     finalize_reserve = 0.005
     if model.n_vars == 0 or budget.expired(margin=finalize_reserve):
         return start
+    fused = fused and model.q == 2
 
     best_x, best_f = start, np.inf
     best_at = published = None
@@ -39,7 +40,11 @@ def lbfgsb(model, x, budget, *, tag="polish lbfgsb"):
             raise _DeadlineReached
         started = perf_counter()
         trial = model.to_positions(vector, start)
-        value = model.objective(trial)
+        if fused:
+            residuals, difference, length = model.edge_geometry(trial)
+            value = model.loss_from_residuals(residuals)
+        else:
+            value = model.objective(trial)
         scored_at = perf_counter()
         if scored_at >= budget.deadline:
             raise _DeadlineReached
@@ -50,7 +55,11 @@ def lbfgsb(model, x, budget, *, tag="polish lbfgsb"):
         if budget.expired(margin=finalize_reserve + longest_gradient):
             raise _DeadlineReached
         gradient_started = perf_counter()
-        gradient = model.to_vector(model.gradient(trial))
+        if fused:
+            direction = model.unit_directions(difference, length)
+            gradient = model.to_vector(model.gradient_from_edge_terms(residuals, direction))
+        else:
+            gradient = model.to_vector(model.gradient(trial))
         finished = perf_counter()
         longest_gradient = max(longest_gradient, finished - gradient_started)
         longest_evaluation = max(longest_evaluation, finished - started)
