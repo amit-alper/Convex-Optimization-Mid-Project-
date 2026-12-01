@@ -1,0 +1,109 @@
+Cloning into '/tmp/localization-final.cwgHt4Ly/repo'...
+done.
+Preparing worktree (detached HEAD 4944b15)
+HEAD is now at 4944b15 Stop expired assembly and preserve inherited incumbents
+Preparing worktree (detached HEAD 3153ccd)
+HEAD is now at 3153ccd Document gnc_v5 against the team baselines, with layout plots
+Verified mds_pgd at 4944b15162ebdd36893270133fed2ee494632435
+Verified lm at 4944b15162ebdd36893270133fed2ee494632435
+Verified gnc_v5 at 3153ccd49b693709d816eba9da4a37263cedfd8c
+Verified lbfgsb at 4944b15162ebdd36893270133fed2ee494632435
+Verified combined at 4944b15162ebdd36893270133fed2ee494632435
+Preflight passed. All 12 instances and the course files are byte-identical.
+Primary case 1/24 A_1.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py
+A_1.npz      short        5                                             9.715802159e-07                                                         0.0002279673963                                             9.715802159e-07                                                   9.715802159e-07                                                                    9.715802159e-07
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_1-short.csv
+Primary case 2/24 A_1.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py
+A_1.npz      long        20                                                         0.0002279667962                                             9.715802159e-07                                                   9.715802159e-07                                                                    9.715802159e-07                                             9.715802159e-07
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_1-long.csv
+Primary case 3/24 A_2.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py
+A_2.npz      short        5                                             1.254128671e-06                                                   1.254128671e-06                                                                    1.254128671e-06                                             1.254128671e-06                                                         0.0002321144892
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_2-short.csv
+Primary case 4/24 A_2.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py
+A_2.npz      long        20                                                   1.254128671e-06                                                                    1.254128671e-06                                             1.254128671e-06                                                         0.0002321066267                                             1.254128671e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_2-long.csv
+Primary case 5/24 A_3.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py
+A_3.npz      short        5                                                                     1.25490984e-06                                              1.25490984e-06                                                         0.0004629370133                                              1.25490984e-06                                                    1.25490984e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_3-short.csv
+Primary case 6/24 A_3.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py
+A_3.npz      long        20                                              1.25490984e-06                                                         0.0004629370133                                              1.25490984e-06                                                    1.25490984e-06                                                                     1.25490984e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/A_3-long.csv
+Primary case 7/24 B_1.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py
+B_1.npz      short        5                                                         4.968363024e-06                                             3.735262352e-06                                                   3.732118356e-06                                                                    3.641344992e-06                                             3.961012357e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_1-short.csv
+Primary case 8/24 B_1.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py
+B_1.npz      long        20                                             3.734456669e-06                                                    3.72893301e-06                                                                    3.638234951e-06                                             3.881584108e-06                                                         4.388272132e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_1-long.csv
+Primary case 9/24 B_2.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py
+B_2.npz      short        5                                                   3.987779933e-06                                                                    3.840165109e-06                                             4.268241785e-06                                                         4.645200804e-06                                             3.988478027e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_2-short.csv
+Primary case 10/24 B_2.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py
+B_2.npz      long        20                                                                    3.860439559e-06                                             4.160697672e-06                                                         4.520417238e-06                                             3.986533548e-06                                                   3.986533641e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_2-long.csv
+Primary case 11/24 B_3.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py
+B_3.npz      short        5                                              3.47663039e-06                                                         3.745793997e-06                                             3.332086214e-06                                                   3.331813834e-06                                                                     3.23166474e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_3-short.csv
+Primary case 12/24 B_3.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py
+B_3.npz      long        20                                                          3.61888075e-06                                             3.331813696e-06                                                    3.33181378e-06                                                                    3.180004602e-06                                             3.428939741e-06
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/B_3-long.csv
+Primary case 13/24 C_1.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py
+C_1.npz      short        5                                             1.279570232e-05                                                   1.279522569e-05                                                                    1.268290548e-05                                             1.593569121e-05                                                         1.604105095e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_1-short.csv
+Primary case 14/24 C_1.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py
+C_1.npz      long        20                                                   1.279567216e-05                                                                     1.26256211e-05                                             1.507131296e-05                                                         1.461518212e-05                                             1.279567464e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_1-long.csv
+Primary case 15/24 C_2.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py
+C_2.npz      short        5                                                                    1.424094468e-05                                             2.051920021e-05                                                         1.846122807e-05                                             1.433129416e-05                                                   1.432751016e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_2-short.csv
+Primary case 16/24 C_2.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py
+C_2.npz      long        20                                             1.906912328e-05                                                         1.678216789e-05                                             1.432751004e-05                                                   1.432751009e-05                                                                    1.419096248e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_2-long.csv
+Primary case 17/24 C_3.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py
+C_3.npz      short        5                                                         1.932254258e-05                                             1.414703483e-05                                                   1.412699042e-05                                                                    1.404165777e-05                                             1.944935289e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_3-short.csv
+Primary case 18/24 C_3.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py
+C_3.npz      long        20                                             1.412037164e-05                                                   1.412009334e-05                                                                    1.401385937e-05                                             1.799717697e-05                                                         1.671117243e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/C_3-long.csv
+Primary case 19/24 D_1.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py
+D_1.npz      short        5                                                   4.312450784e-05                                                                    4.272003207e-05                                             4.411210991e-05                                                         4.906288519e-05                                             4.312552477e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_1-short.csv
+Primary case 20/24 D_1.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py
+D_1.npz      long        20                                                                    4.265487577e-05                                             4.383947391e-05                                                         4.692910088e-05                                             4.312470649e-05                                                   4.312450608e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_1-long.csv
+Primary case 21/24 D_2.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py
+D_2.npz      short        5                                             3.788812948e-05                                                         4.360447415e-05                                             3.694004495e-05                                                   3.693942157e-05                                                                    3.667471647e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_2-short.csv
+Primary case 22/24 D_2.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py
+D_2.npz      long        20                                                         4.018899378e-05                                             3.693942152e-05                                                   3.693942157e-05                                                                    3.667231922e-05                                             3.749553358e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_2-long.csv
+Primary case 23/24 D_3.npz short
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py
+D_3.npz      short        5                                             3.280126552e-05                                                   3.277317288e-05                                                                    3.254897469e-05                                             3.369298374e-05                                                         3.909451601e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_3-short.csv
+Primary case 24/24 D_3.npz long
+instance     run   budget_s /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py /tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py /tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py /tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py /tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py
+D_3.npz      long        20                                                   3.278567563e-05                                                                    3.250368123e-05                                             3.351792173e-05                                                         3.715041969e-05                                              3.27856775e-05
+CSV written to /home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15/primary/D_3-long.csv
+Primary matrix complete.

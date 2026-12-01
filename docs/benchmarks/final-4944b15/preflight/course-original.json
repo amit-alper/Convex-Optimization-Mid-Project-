@@ -1,0 +1,43 @@
+{
+  "budgets_s": {
+    "short": 5.0,
+    "long": 20.0
+  },
+  "public_instances": [
+    "A_1.npz",
+    "A_2.npz",
+    "A_3.npz",
+    "B_1.npz",
+    "B_2.npz",
+    "B_3.npz",
+    "C_1.npz",
+    "C_2.npz",
+    "C_3.npz",
+    "D_1.npz",
+    "D_2.npz",
+    "D_3.npz"
+  ],
+  "sha256": {
+    "README.md": "5764dcc4872d385e5596b93918ffc9065d17a0da8c875d4176e75ec6f72df1e5",
+    "common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common/instances.py": "76be0d4f327c9bccbcd27b6bccc219902b8197f0eb44347afb63fe96119ef672",
+    "common/points.py": "2dff64a2e41f6aff7354802fc8044a5bb840ef062f994428ac360db1179da758",
+    "common/runner.py": "6ff37f920104ea88d5e3039e4f3ab20ca77213b72a0d3a6733cc2a6da99185de",
+    "example_solver.py": "cd9970da145600c51c7b620f8816b22b1283b0bf714a0f7b804296d346119b39",
+    "package.json": "a451247e7c2c4a32325ac8e4164bdef1641fb676e0d8c35a5ca9e82cfae69576",
+    "problem.py": "9adfe7c49b9b8a05fd51f2732f285c85c0648ebb3e8e190da4fb381232e0afc1",
+    "public/A_1.npz": "abc61c9d272a3fba78ee7eaac136a5500d70d94bde67b0fa686bf2763e85f582",
+    "public/A_2.npz": "2b16e95773741be77f7cd34c154049bf2d81e7c7370bf66813ec911c0bc86ea9",
+    "public/A_3.npz": "04047fde06bcbcfda2234e68a2e1e0a64938a427c3b2b730516b585bf698484c",
+    "public/B_1.npz": "aad0d8126830da6b231d81ecf05f57a770ab8418cf799ca8cde3ffafe5a4348e",
+    "public/B_2.npz": "32f1d89cc85cc0d346edaf8d6bcb5106ab684303955b8bd18e2640bb35dd6693",
+    "public/B_3.npz": "8a1e127cab184fdceabca2d6e4ec6e164bc2648e9624eb7c11e795b142261414",
+    "public/C_1.npz": "eacb5a6fae63555d9e53c8b10624d6a13a9728536119c463d00e16b9763571e0",
+    "public/C_2.npz": "94fd3ac1e6cb329898e9e4c42f65f878173ce06c30b6ae0ebc4f3e99769c1790",
+    "public/C_3.npz": "d773ff318e386591588267620915bc9c99a099b6f58aed2445038d814d374193",
+    "public/D_1.npz": "846fa7315b2a43542798437f4b49e8c2261a0f8e259426aa508ae5f72d234223",
+    "public/D_2.npz": "917cbcb181595ec06f5a65b656ab9c8e9972bb7aba8d582f0e76e532b5c11107",
+    "public/D_3.npz": "28b0988106663dbd3b4b07338da58b81e1a6c2dcb7de3c47fb871c9c8e9c531e",
+    "test_solver.py": "59165136276653fbc73d5aae122fa8df398326afa6e0aa0a202220f2b6fe612d"
+  }
+}

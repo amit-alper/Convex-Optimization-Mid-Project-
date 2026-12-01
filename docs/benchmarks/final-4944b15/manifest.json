@@ -1,0 +1,101 @@
+{
+  "published_utc": "2026-12-01T19:02:01.069166+00:00",
+  "benchmark_checkout": "4944b15162ebdd36893270133fed2ee494632435",
+  "solver_files": [
+    {
+      "arm": "mds_pgd",
+      "solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py",
+      "commit": "4944b15162ebdd36893270133fed2ee494632435"
+    },
+    {
+      "arm": "lm",
+      "solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py",
+      "commit": "4944b15162ebdd36893270133fed2ee494632435"
+    },
+    {
+      "arm": "gnc_v5",
+      "solver": "/tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py",
+      "commit": "3153ccd49b693709d816eba9da4a37263cedfd8c"
+    },
+    {
+      "arm": "lbfgsb",
+      "solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py",
+      "commit": "4944b15162ebdd36893270133fed2ee494632435"
+    },
+    {
+      "arm": "combined",
+      "solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py",
+      "commit": "4944b15162ebdd36893270133fed2ee494632435"
+    }
+  ],
+  "worktrees_clean": {
+    "release": true,
+    "original": true
+  },
+  "course_hashes": "preflight/course-release.json",
+  "environment": {
+    "start_utc": "2026-12-01T18:45:40.495958+00:00",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "executable": "/home/liam0/Convex-Optimization-Mid-Project-/.venv/bin/python",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.10.8",
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "affinity": [
+      2
+    ],
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "import_verification": [
+    "preflight/imports-mds_pgd.json",
+    "preflight/imports-lm.json",
+    "preflight/imports-gnc_v5.json",
+    "preflight/imports-lbfgsb.json",
+    "preflight/imports-combined.json"
+  ],
+  "public_instances": [
+    "A_1.npz",
+    "A_2.npz",
+    "A_3.npz",
+    "B_1.npz",
+    "B_2.npz",
+    "B_3.npz",
+    "C_1.npz",
+    "C_2.npz",
+    "C_3.npz",
+    "D_1.npz",
+    "D_2.npz",
+    "D_3.npz"
+  ],
+  "budgets_s": {
+    "short": 5,
+    "long": 20
+  },
+  "seed": 0,
+  "runner": "course_package/common/runner.py via pipelines.benchmark",
+  "timing": "Uninstrumented solver(param, max_time) calls. Course projection and score occur after timing.",
+  "peak_memory": "Official runner's sampled process RSS in MiB (field peak_memory_mb on Linux).",
+  "case_order": "Filename ascending, then short and long, with arm order rotated by zero-based case index.",
+  "base_arm_order": [
+    "mds_pgd",
+    "lm",
+    "gnc_v5",
+    "lbfgsb",
+    "combined"
+  ],
+  "primary_count": 120,
+  "followup_count": 0,
+  "tie_relative_tolerance": 0.0001,
+  "followup_policy": "Two independent runs in opposite arm order for each primary release loss. Near ties are retained with their primary classification and only warrant follow-up when a presentation claim depends on the outcome.",
+  "followup_targets": [],
+  "benchmark_command": "bash run_benchmark.sh primary",
+  "target_command": "bash run_benchmark.sh followup INSTANCE.npz {short,long} CONTROL",
+  "publish_command": "MPLBACKEND=Agg MPLCONFIGDIR=.matplotlib /home/liam0/Convex-Optimization-Mid-Project-/.venv/bin/python -B analyze.py publish"
+}

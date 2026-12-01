@@ -1,0 +1,45 @@
+{
+  "arm": "lm",
+  "solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py",
+  "intended_solver_tree": "/tmp/localization-final.cwgHt4Ly/release",
+  "sys_path": [
+    "/tmp/localization-final.cwgHt4Ly/release/solvers",
+    "/tmp/localization-final.cwgHt4Ly/release/course_package",
+    "/home/liam0/Convex-Optimization-Mid-Project-/results/final-4944b15",
+    "/tmp/localization-final.cwgHt4Ly/release",
+    "/tmp/localization-final.cwgHt4Ly/release/solvers",
+    "/tmp/localization-final.cwgHt4Ly/release/course_package",
+    "/usr/lib/python312.zip",
+    "/usr/lib/python3.12",
+    "/usr/lib/python3.12/lib-dynload",
+    "/home/liam0/Convex-Optimization-Mid-Project-/.venv/lib/python3.12/site-packages"
+  ],
+  "local_module_origins": {
+    "student_solver": "/tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py",
+    "common": "/tmp/localization-final.cwgHt4Ly/release/course_package/common/__init__.py",
+    "common.instances": "/tmp/localization-final.cwgHt4Ly/release/course_package/common/instances.py",
+    "common.runner": "/tmp/localization-final.cwgHt4Ly/release/course_package/common/runner.py",
+    "core": "/tmp/localization-final.cwgHt4Ly/release/solvers/core/__init__.py",
+    "core.derivatives": "/tmp/localization-final.cwgHt4Ly/release/solvers/core/derivatives.py",
+    "initialization": "/tmp/localization-final.cwgHt4Ly/release/solvers/initialization/__init__.py",
+    "initialization.baseline_initialization": "/tmp/localization-final.cwgHt4Ly/release/solvers/initialization/baseline_initialization.py",
+    "initialization.mds": "/tmp/localization-final.cwgHt4Ly/release/solvers/initialization/mds.py",
+    "optimizers": "/tmp/localization-final.cwgHt4Ly/release/solvers/optimizers/__init__.py",
+    "optimizers.levenberg_marquardt": "/tmp/localization-final.cwgHt4Ly/release/solvers/optimizers/levenberg_marquardt.py",
+    "problem": "/tmp/localization-final.cwgHt4Ly/release/course_package/problem.py"
+  },
+  "local_module_sha256": {
+    "student_solver": "04ede7fdfb14735a9908f1dd52ed4be62b5d369350b30fddde03aa1b9917e814",
+    "common": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common.instances": "76be0d4f327c9bccbcd27b6bccc219902b8197f0eb44347afb63fe96119ef672",
+    "common.runner": "6ff37f920104ea88d5e3039e4f3ab20ca77213b72a0d3a6733cc2a6da99185de",
+    "core": "0d281ecc37f8bb7c8be2e751d5347cc3b01bd2b004ef730f5f4757d2cca0380c",
+    "core.derivatives": "dfb2ec266a55cfa10429edcf109b8a80b6f78a365f72a12bc6bb9c90b5bd11ff",
+    "initialization": "9018c72a9eb050f9ca29a853bdc88037b3a2e2ba282da384d203688c2fc3f5b8",
+    "initialization.baseline_initialization": "f78975670de84cc4271790bbc2ea910775ee5febd7383fabdf1aca52687ff8e3",
+    "initialization.mds": "0fe11930b886be23d026e39337884190f0565a04fcef29b5b75c8df5a477e5b4",
+    "optimizers": "53d8d623038406c694efeb3cd7e78d311e7cf54c207434effe48bd94a535d67c",
+    "optimizers.levenberg_marquardt": "358d70434cbed0b8725b0acdf58dd22c339597756a26ffe470160e31f7079b0e",
+    "problem": "9adfe7c49b9b8a05fd51f2732f285c85c0648ebb3e8e190da4fb381232e0afc1"
+  }
+}
