@@ -6,7 +6,9 @@ Use `solvers/gnc_v5_lbfgsb_combined_lifting.py` with the course solver interface
 - At the reviewed long budget, the first Huber escape uses the existing 10-second cap and allocation. The optional repeat from `eec46b8` starts only after a strictly better first result and with at least 2 seconds left on the same clock. It recomputes curvature and uses the same recovery and validation routines. The long route keeps its original separate objective and gradient evaluation. Use `solve(param, max_time, repeat_lift=False)` for the single-lift control.
 - Squared-loss inputs use the unreserved, separate-evaluation recipe at both official budgets.
 
-The imported repeated-lifting measurements describe the original experiment. Timing and objective measurements for this combined entry point are pending.
+The imported repeated-lifting measurements describe the original experiment.
+
+Fresh diagnostic trajectories cover the three-solver comparison, both official budget paths, and full second attempts on D_1 and B_3. [Standalone viewers, Windows opening commands and manifests](visualizations/README.md)
 
 Run the focused mocked integration and regression checks from this worktree:
 

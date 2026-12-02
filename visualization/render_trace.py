@@ -20,15 +20,55 @@ FRAME_MS = 120
 FINAL_FRAME_MS = 1500
 
 
+def write_embedded_viewer(template_name, data, destination):
+    payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
+    template = Path(__file__).with_name(template_name).read_text(encoding="utf-8")
+    destination.write(template.replace("__VIEWER_DATA__", payload).encode("utf-8"))
+
+
 def write_viewer(frames, destination):
     images = []
     for frame in frames:
         with BytesIO() as buffer:
             frame.save(buffer, format="PNG", optimize=True)
             images.append(b64encode(buffer.getvalue()).decode("ascii"))
-    data = json.dumps({"frames": images, "frameMs": FRAME_MS, "finalFrameMs": FINAL_FRAME_MS})
-    template = Path(__file__).with_name("trace_viewer.html").read_text(encoding="utf-8")
-    destination.write(template.replace("__VIEWER_DATA__", data).encode("utf-8"))
+    data = {"frames": images, "frameMs": FRAME_MS, "finalFrameMs": FINAL_FRAME_MS}
+    write_embedded_viewer("trace_viewer.html", data, destination)
+
+
+def render_trajectories(traces, problem, param, output, *, baselines=()):
+    """Embed original elapsed times and separately score planar and lifted geometry."""
+    if not traces or param.q != 2 or any(trace.instance != traces[0].instance for trace in traces):
+        raise ValueError("interactive comparisons require traces of one planar instance")
+    if any(not np.isfinite(value) or value < 0 for _, value in baselines):
+        raise ValueError("reference objectives must be finite and nonnegative")
+
+    def frame(x, elapsed, stage, **details):
+        if x.shape == (param.n, 2):
+            x = problem.project(x, param)
+        elif (x.shape != (param.n, 3) or not np.array_equal(x[param.anchor, :2], param.anchor_pos)
+              or np.any(x[param.anchor, 2] != 0)):
+            raise ValueError("lifted snapshots must have the instance's nodes and zero-height fixed anchors")
+        score = problem.objective(x, param)
+        if not np.isfinite(score):
+            raise ValueError("a trace snapshot has a nonfinite objective")
+        return dict(time=elapsed, stage=stage, score=score, dimension=x.shape[1],
+                    sensors=x[param.free].round(6).tolist(), **details)
+
+    runs = []
+    for trace in traces:
+        if not trace.positions or any(x.shape != (param.n, 2) for x in trace.positions):
+            raise ValueError("the main trace track must contain planar snapshots of the instance")
+        planar = [frame(x, elapsed, stage, iteration=iteration) for x, elapsed, stage, iteration in zip(
+            trace.positions, trace.elapsed_s, trace.stages, trace.iterations, strict=True)]
+        lifting = [frame(item.positions, item.elapsed_s, item.stage, attempt=item.attempt) for item in trace.lifting]
+        runs.append(dict(label=trace.label, planar=planar, lifting=lifting))
+
+    data = dict(instance=traces[0].instance, anchors=param.anchor_pos.tolist(), runs=runs, baselines=baselines)
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("xb") as destination:
+        write_embedded_viewer("trajectory_viewer.html", data, destination)
 
 
 def render_trace(trace, problem, param, output, *, baselines=()):
@@ -130,20 +170,26 @@ def render_trace(trace, problem, param, output, *, baselines=()):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("trace", type=Path, help="saved NPZ trace")
+    parser.add_argument("traces", type=Path, nargs="+", metavar="TRACE", help="saved NPZ traces of the same instance")
+    parser.add_argument("--interactive", action="store_true", help="use elapsed-time playback and 3D inspection")
     parser.add_argument("--output", type=Path, help="new HTML or GIF path (defaults to HTML in results/)")
     parser.add_argument("--baseline", nargs=2, metavar=("LABEL", "OBJECTIVE"), action="append",
                         default=[], help="add a measured benchmark objective to the plot")
     args = parser.parse_args()
-    output = args.output or RESULTS / f"{args.trace.stem}.html"
+    interactive = args.interactive or len(args.traces) > 1
+    stem = args.traces[0].stem + ("-comparison" if len(args.traces) > 1 else "")
+    output = args.output or RESULTS / f"{stem}.html"
     if output.suffix.lower() not in (".html", ".gif") or output.exists():
         parser.error("choose a new .html or .gif output path")
+    if interactive and output.suffix.lower() != ".html":
+        parser.error("interactive playback requires an .html output")
 
     try:
-        trace = Trace.load(args.trace)
+        traces = [Trace.load(path) for path in args.traces]
     except (OSError, ValueError, KeyError) as error:
         parser.error(f"cannot load the trace ({error})")
     public = {path.name: path for path in (COURSE / "public").glob("*.npz")}
+    trace = traces[0]
     if trace.instance not in public or not (COURSE / "problem.py").is_file():
         parser.error(f"cannot find public instance {trace.instance} in course_package/ (see README.md)")
 
@@ -152,7 +198,12 @@ def main():
 
     try:
         baselines = [(label, float(value)) for label, value in args.baseline]
-        render_trace(trace, problem, problem.load(public[trace.instance]), output, baselines=baselines)
+        param = problem.load(public[trace.instance])
+        if interactive:
+            render_trajectories(traces, problem, param, output, baselines=baselines)
+            print(f"Saved interactive playback to {output}")
+        else:
+            render_trace(trace, problem, param, output, baselines=baselines)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

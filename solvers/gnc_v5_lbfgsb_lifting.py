@@ -69,22 +69,40 @@ def finish_planar_escape(model, budget, report, escape, *, cap_s, min_remaining_
         report["elapsed_s"] = perf_counter() - started
 
 
+def lifting_recorder(budget, attempt):
+    recorder = getattr(budget, "record", None)
+    record = getattr(type(recorder), "record_lifting", None)
+    if record is None:
+        return None
+
+    def snapshot(x, stage):
+        record(recorder, x, elapsed_s=budget.elapsed(), stage=stage, attempt=attempt)
+
+    return snapshot
+
+
 def finish_lifting(model, budget, report, *, polish=None, prepare=None, recover=None,
-                   cap_s=LIFT_CAP_S, min_remaining_s=MIN_REMAINING_S):
+                   cap_s=LIFT_CAP_S, min_remaining_s=MIN_REMAINING_S, attempt=1):
     prepare = prepare_lift if prepare is None else prepare
     recover = recover_planar if recover is None else recover
     report["status"] = "lifting-error"
+    snapshot = lifting_recorder(budget, attempt)
+    tracing = {} if snapshot is None else {"snapshot": snapshot}
 
     def escape(planar, local, deadline, details):
-        _, lifted = prepare(planar, local.best_x, local.best_f, deadline, details)
+        if snapshot is not None:
+            snapshot(local.best_x, "Curvature analysis")
+        _, lifted = prepare(planar, local.best_x, local.best_f, deadline, details, **tracing)
         if lifted is None:
             details["status"] = details["lift_stop"]
             return False
-        details["recovery"] = recover(planar, lifted, local, deadline, gradual=True, polish=polish)
+        details["recovery"] = recover(planar, lifted, local, deadline, gradual=True, polish=polish, **tracing)
         return True
 
     finish_planar_escape(model, budget, report, escape, cap_s=cap_s,
                          min_remaining_s=min_remaining_s, tag="lift")
+    if snapshot is not None:
+        snapshot(budget.best_x, f"Retained planar point ({report['status']})")
 
 
 def run(param, max_time, *, record=None, verbose=False, lifting=True, polish=None, wrap_recipe=None, lift_finish=None):

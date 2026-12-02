@@ -85,16 +85,26 @@ class Budget:
         self.log.append((elapsed, tag, f))
         if self.verbose:
             print(f"  [{elapsed:6.2f}s] {tag:28s} f = {f:.6e}   best = {self.best_f:.6e}")
-        if self.record is not None and (force_record or self._offers == self._next_snapshot):
-            self.record(x, iteration=self._offers, elapsed_s=elapsed)
-            self._last_recorded, self._next_snapshot = self._offers, ceil(1.25 * self._offers) or 1
+        if self.record is not None:
+            wants_stage = getattr(type(self.record), "wants_stage", None)
+            if (force_record or self._offers == self._next_snapshot
+                    or wants_stage is not None and wants_stage(self.record, tag)):
+                self._record_snapshot(x, self._offers, elapsed, tag)
+                self._last_recorded, self._next_snapshot = self._offers, ceil(1.25 * self._offers) or 1
         self._offers += 1
         return f
+
+    def _record_snapshot(self, x, iteration, elapsed, stage):
+        record_stage = getattr(type(self.record), "record_stage", None)
+        if record_stage is None:
+            self.record(x, iteration=iteration, elapsed_s=elapsed)
+        else:
+            record_stage(self.record, x, iteration=iteration, elapsed_s=elapsed, stage=stage)
 
     def record_final(self, x):
         """Record the returned point once, if a recorder is attached."""
         if self.record is not None:
-            self.record(x, iteration=max(self._offers, self._last_recorded + 1), elapsed_s=self.elapsed())
+            self._record_snapshot(x, max(self._offers, self._last_recorded + 1), self.elapsed(), "Returned solution")
 
 
 class SubBudget:

@@ -45,7 +45,7 @@ def rescale_heights(positions, bound):
     return scaled
 
 
-def positive_stage(model, positions, bound, label, deadline, *, optimize=None):
+def positive_stage(model, positions, bound, label, deadline, *, optimize=None, snapshot=None):
     started = perf_counter()
     result, seed_score, score, evaluations = positions, None, None, 0
     seed_height = None
@@ -57,7 +57,11 @@ def positive_stage(model, positions, bound, label, deadline, *, optimize=None):
             seed_score, _ = scored
             seed_height = peak_height(seed)
             optimize = optimize_lifted if optimize is None else optimize
-            result, score, evaluations, stop = optimize(model, seed, seed_score, deadline, height_limit=bound)
+            if snapshot is not None:
+                result, score, evaluations, stop = optimize(model, seed, seed_score, deadline, height_limit=bound,
+                                                            record=lambda x: snapshot(x, f"Height reduction {label}"))
+            else:
+                result, score, evaluations, stop = optimize(model, seed, seed_score, deadline, height_limit=bound)
     return result, dict(stage=label, height_bound=bound, incoming_peak_height=peak_height(positions),
                         seed_peak_height=seed_height,
                         final_peak_height=peak_height(result) if score is not None else None,
@@ -65,7 +69,7 @@ def positive_stage(model, positions, bound, label, deadline, *, optimize=None):
                         evaluations=evaluations, stop=stop)
 
 
-def zero_stage(model, positions, budget, deadline, *, polish=None):
+def zero_stage(model, positions, budget, deadline, *, polish=None, snapshot=None):
     started = perf_counter()
     seed_score = score = None
     stop = "zero-height initialization reached deadline"
@@ -75,9 +79,13 @@ def zero_stage(model, positions, budget, deadline, *, polish=None):
         if scored is not None:
             seed_score, evaluated_at = scored
             local = PlanarStageBudget(model, deadline - started, frac=1.0, t0=started)
+            if snapshot is not None:
+                local.record = lambda x, **_: snapshot(x, "Planar recovery candidate")
             local.offer_scored(planar, seed_score, "zero seed", evaluated_at=evaluated_at)
             polish = lbfgsb if polish is None else polish
             polish(model, planar, local)
+            if snapshot is not None:
+                local.record_final(local.best_x)
             elapsed, tag, score = min(local.log, key=lambda entry: entry[2])
             if score < budget.best_f:
                 budget.offer_scored(local.best_x, score, tag, evaluated_at=started + elapsed)
@@ -87,11 +95,12 @@ def zero_stage(model, positions, budget, deadline, *, polish=None):
                 runtime_s=perf_counter() - started, evaluations=None, stop=stop)
 
 
-def recover_planar(model, lifted, budget, deadline, *, gradual, polish=None, positive=None):
+def recover_planar(model, lifted, budget, deadline, *, gradual, polish=None, positive=None, snapshot=None):
     """Run the reviewed recovery schedule and publish only feasible planar scores."""
     height = peak_height(lifted)
     stages = []
     current = lifted
+    tracing = {} if snapshot is None else {"snapshot": snapshot}
     if gradual and height > 0:
         positive = positive_stage if positive is None else positive
         # Use absolute cutoffs so that the final 60% is reserved for the zero-height solve.
@@ -101,7 +110,7 @@ def recover_planar(model, lifted, budget, deadline, *, gradual, polish=None, pos
             cutoff = schedule_start + window * fraction
             if perf_counter() >= cutoff:
                 break
-            current, report = positive(model, current, bound, label, cutoff)
+            current, report = positive(model, current, bound, label, cutoff, **tracing)
             stages.append(report)
-    stages.append(zero_stage(model, current, budget, deadline, polish=polish))
+    stages.append(zero_stage(model, current, budget, deadline, polish=polish, **tracing))
     return stages
