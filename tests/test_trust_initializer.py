@@ -15,6 +15,7 @@ import gnc_v5_lbfgsb as upstream
 import gnc_v5_lbfgsb_repeated_lifting as repeated
 import gnc_v5_lbfgsb_short_lifting as short
 import gnc_v5_lbfgsb_trust_initializer as experimental
+import gnc_v5_lbfgsb_trust_initializer_trial as trial
 import problem
 from core import budget as clock_budget, pipeline
 from core.derivatives import Model
@@ -59,6 +60,15 @@ class TrustInitializerTests(unittest.TestCase):
                 self.assertIs(selected, steps)
                 self.assertEqual(start is not initialize, changed)
 
+    def test_initializer_is_disabled_by_default_and_the_trial_opts_in(self):
+        with patch.object(experimental.combined, "run", return_value=(self.param.x0, None)) as run:
+            for entry in (experimental.run, experimental.solve, experimental.solver):
+                entry(self.param, 5.)
+                self.assertIs(run.call_args.kwargs["wrap_recipe"], experimental.pass_through)
+            for entry in (trial.run, trial.solve, trial.solver):
+                entry(self.param, 5.)
+                self.assertIs(run.call_args.kwargs["wrap_recipe"], experimental.with_trust_initializer)
+
     def test_mask_is_local_to_initialization_at_both_official_budgets(self):
         param = self.param
         edges, dist = param.edges.copy(), param.dist.copy()
@@ -96,7 +106,7 @@ class TrustInitializerTests(unittest.TestCase):
                 patch.object(short, "finish_short_lifting", side_effect=lift),
                 patch.object(repeated, "finish_repeated_lifting", side_effect=lift),
             ):
-                x, budget = experimental.run(param, limit)
+                x, budget = experimental.run(param, limit, trust_initializer=True)
                 hop.assert_called_once()
                 steps[0][1].assert_called_once()
                 self.assertIn("warmup", [tag for _, tag, _ in budget.log])

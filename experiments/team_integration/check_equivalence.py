@@ -28,7 +28,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
     parser.add_argument("--solver-module", default="gnc_v5_lbfgsb_combined_lifting")
-    parser.add_argument("--pass-through", action="store_true", help="disable trust in the experimental entry point")
+    initializer = parser.add_mutually_exclusive_group()
+    initializer.add_argument("--pass-through", action="store_true", help="disable trust in the initializer entry point")
+    initializer.add_argument("--trust-initializer", action="store_true", help="enable the archived initializer")
     parser.add_argument("--only", nargs="+", choices=sorted({name for name, _, _ in CASES}))
     args = parser.parse_args()
     checkout = args.checkout.resolve()
@@ -49,6 +51,8 @@ def main():
     ]
     assert clock_modules
     options = {"trust_initializer": False} if args.pass_through else {}
+    if args.trust_initializer:
+        options["trust_initializer"] = True
     for name, limit, repeat in CASES:
         if args.only and name not in args.only:
             continue

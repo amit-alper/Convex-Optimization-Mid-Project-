@@ -17,7 +17,7 @@ from pipelines.paths import COURSE, SOLVERS
 INSTANCES = ("A_1.npz", "B_1.npz", "C_1.npz", "D_1.npz")
 ARMS = (
     ("reviewed", "gnc_v5_lbfgsb_combined_lifting"),
-    ("trust", "gnc_v5_lbfgsb_trust_initializer"),
+    ("trust", "gnc_v5_lbfgsb_trust_initializer_trial"),
 )
 STAGE_TAGS = {
     "warmup_objective": "warmup (squared)",

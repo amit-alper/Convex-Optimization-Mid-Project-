@@ -1,0 +1,200 @@
+instance,run,budget_s,order,arm,solver,seed,attempt,stage,runtime_s,entry_s,deadline_s,status
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.002839788001438137,0.0006731969988322817,4.25,
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,0.021231956001429353,0.0036871319971396588,4.25,
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.0013890879999962635,0.0249855709989788,4.25,
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,,,,unsupported-instance
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.0022243440034799278,0.00046407400077441707,4.25,
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,0.02312061400152743,0.0028061470002285205,4.25,
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.0011281570041319355,0.025988733999838587,4.25,
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,,,,unsupported-instance
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.0021172390042920597,0.0003477749996818602,17.0,
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,0.02079545300512109,0.0025621919994591735,17.0,
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.001115644998208154,0.023415483003191184,17.0,
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,,,,non-huber
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.0021030990028521046,0.0003143479989375919,17.0,
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,0.020391616002598312,0.002505097996618133,17.0,
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.0010101660009240732,0.022956847999012098,17.0,
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,,,,non-huber
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.12218579500040505,0.0019065489977947436,2.75,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.07906764600193128,0.12485793799714884,2.75,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,1.2004079460020876,0.20443216899730032,2.75,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,0.6750535750034032,1.405386352998903,2.75,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.662700382003095,2.081273063995468,2.75,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,1.479504385002656,2.744000184997276,,improved
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.002097547003359068,,,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.04049449499871116,,,converged
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,0.6437573680013884,,,lifting deadline
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.0010675279991119169,,,
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,0.15337819699925603,,,lifting deadline
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,0.16046494899637764,,,lifting deadline
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,0.47804992299643345,,,planar L-BFGS-B returned
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.14128699799766764,0.0011914959977730177,2.75,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.07963169799768366,0.14312522699765395,2.75,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,1.2659449290003977,0.22327393899468007,2.75,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,0.6328700770027353,1.4897746719943825,2.75,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.6198568449981394,2.123412893997738,2.75,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,1.479758077999577,2.7432971640009782,,improved
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0019645119973574765,,,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.039042839998728596,,,converged
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,0.6430098880009609,,,lifting deadline
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.0011321609999868087,,,
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,0.15342285099904984,,,lifting deadline
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.16068450800230494,,,lifting deadline
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,0.4803215790016111,,,planar L-BFGS-B returned
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.11723270700167632,0.001110992998292204,17.0,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.07620789599604905,0.11894251900230302,17.0,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,1.207860422997328,0.19573874500201782,17.0,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,3.69182316899969,1.4041461939996225,17.0,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,1.3222329380005249,5.0966822859991225,17.0,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,9.910904951000703,6.4189379130039015,,improved
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.002037243997619953,,,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.04138722199422773,,,converged
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,6.455603668997355,,,lifting deadline
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.00129439499869477,,,
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,0.690211202003411,,,lifting deadline
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,0.6982219609999447,,,lifting deadline
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,2.0219745860013063,,,planar L-BFGS-B returned
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,lift attempt,,,,insufficient-time
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.14654863200121326,0.0012230170032125898,17.0,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.0797250420000637,0.14848342099867295,17.0,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,1.3308707460018923,0.2287950300014927,17.0,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,2.245478616001492,1.5601959350024117,17.0,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.9495784749960876,3.806216705001134,17.0,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,9.196354597996105,4.755819413003337,,improved
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0019782519957516342,,,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.04158352500235196,,,converged
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,5.2618290900063585,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.00113260999933118,,,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,0.9299286850000499,,,lifting deadline
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.9351336339968839,,,lifting deadline
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,2.024590355998953,,,planar L-BFGS-B returned
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,lift attempt,3.0262606389951543,13.952199730003485,,improved
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,setup,0.002305556998180691,,,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,curvature,0.04256047099624993,,,converged
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,lift,1.9361840580022545,,,lifting deadline
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,validation,0.001507530003436841,,,
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,h/2,0.2048538019953412,,,lifting deadline
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,h/8,0.2104003089989419,,,lifting deadline
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,zero,0.6282589900001767,,,planar L-BFGS-B returned
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,1.091597782993631,0.0016415999998571351,2.75,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.11425635699561099,1.0941756059983163,2.75,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,0.9281890109996311,1.2091586429960444,2.75,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,0.3063258180045523,2.1382786619942635,2.75,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.29832927499955986,2.445616211000015,2.75,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,1.4805403060017852,2.7439677759975893,,improved
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.002777754001726862,,,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.06375934200332267,,,converged
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,0.6313587240001652,,,lifting deadline
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.0016981270018732175,,,
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,0.15091298399784137,,,lifting deadline
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,0.158835487003671,,,lifting deadline
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,0.470986892003566,,,planar L-BFGS-B returned
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,1.1382756810053252,0.0019837250001728535,2.75,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.1304746950045228,1.1413727079998353,2.75,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,0.8873807910058531,1.2726266530007706,2.75,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,0.29671737700118683,2.160894079999707,2.75,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.28587980500014964,2.458579466001538,2.75,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,1.4809156839983189,2.7444890440019662,,improved
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0033465960004832596,,,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.06250497799919685,,,converged
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,0.6338768549976521,,,lifting deadline
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.0017119280018960126,,,
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,0.15104437699483242,,,lifting deadline
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.15668088900565635,,,lifting deadline
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,0.471502888998657,,,planar L-BFGS-B returned
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,1.1339944779974758,0.0018890420033130795,17.0,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.12416998400294688,1.1368640349974157,17.0,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,2.00000919100421,1.2617906349987607,17.0,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,4.108170061001147,3.2626084450021153,17.0,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,1.5173666140035493,7.371675071997743,17.0,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,8.088821241995902,8.88908486100263,,improved
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.0033371399986208417,,,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.06701786499615991,,,converged
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,4.6786161990021355,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.0017751710038282908,,,
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,0.6611200889965403,,,lifting deadline
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,0.6702352880020044,,,lifting deadline
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,2.0063899689994287,,,planar L-BFGS-B returned
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,lift attempt,,,,insufficient-time
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,1.1595478329982143,0.00215822400059551,17.0,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.13612123399798293,1.1627900099992985,17.0,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,2.259585068000888,1.2998542339992127,17.0,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,2.2141575349960476,3.5604686130027403,17.0,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,1.823577581999416,5.775487143000646,17.0,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,9.339146540994989,7.5991063460023724,,improved
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0036594939956557937,,,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.06038516200351296,,,converged
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,4.6033686049995595,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.0016764960018917918,,,
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,0.9363219090009807,,,lifting deadline
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.9446925789961824,,,lifting deadline
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,2.788672836999467,,,planar L-BFGS-B returned
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,lift attempt,,,,insufficient-time
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.629387606997625,0.001177256002847571,2.75,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.07404255100118462,0.6311861459980719,2.75,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,1.183475684003497,0.7057022509980015,2.75,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,0.43040363999898545,1.8897271259993431,2.75,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.42327679399750195,2.320790604004287,2.75,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,1.4792572869992,2.74412756300444,,improved
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.002830079996783752,,,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.03939720200287411,,,converged
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,0.6424188199962373,,,lifting deadline
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.0012230840002303012,,,
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,0.15406063700356754,,,lifting deadline
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,0.1599727119973977,,,lifting deadline
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,0.4791727109986823,,,planar L-BFGS-B returned
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.6672155129999737,0.0011908570013474673,2.75,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.08451578899985179,0.6689762030000566,2.75,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,1.0270427140058018,0.7540033219993347,2.75,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,0.484410614000808,1.781573266001942,2.75,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.47679394599981606,2.266489949004608,2.75,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,1.479994027999055,2.7433102760041947,,improved
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0022400279995054007,,,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.03870598399953451,,,converged
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,0.6441964310070034,,,lifting deadline
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.0011035459974664263,,,
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,0.1540428649968817,,,lifting deadline
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.1607852310044109,,,lifting deadline
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,0.4786938090037438,,,planar L-BFGS-B returned
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,init,0.6398946609988343,0.0010930540011031553,17.0,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,warmup (squared),0.07525757200346561,0.6415875469974708,17.0,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,gnc,1.2630857769981958,0.7173510060019908,17.0,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lm,2.3114918239953113,1.980977184000949,17.0,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,,polish lbfgsb,0.8590542059973814,4.2930046879992005,17.0,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift attempt,4.510412401999929,5.15208852700016,,improved
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,setup,0.0025489940016996115,,,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,curvature,0.03901532199961366,,,converged
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,lift,1.4744896920019528,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,validation,0.0010718300036387518,,,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/2,1.035955820007075,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,h/8,1.0274788759998046,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,1,zero,0.92968058999395,,,planar L-BFGS-B returned
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,lift attempt,4.825458661005541,9.662523166996834,,improved
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,setup,0.0020161890060990117,,,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,curvature,0.03753405500174267,,,converged
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,lift,1.5799903840015759,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,validation,0.001045683995471336,,,
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,h/2,0.7749986259950674,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,h/8,1.3418768089977675,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,2,zero,1.0878355610038852,,,planar L-BFGS-B returned
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,init,0.6722841500013601,0.001146871996752452,17.0,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,warmup (squared),0.07592196900077397,0.6740540889950353,17.0,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,gnc,1.0993489309985307,0.7504821399998036,17.0,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lm,3.0119593999988865,1.850352921996091,17.0,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,,polish lbfgsb,0.6284002130050794,4.86285992199555,17.0,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift attempt,4.958324480001465,5.491283188996022,,improved
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,setup,0.0019006920047104359,,,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,curvature,0.04061783100041794,,,converged
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,lift,1.6223953590015299,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,validation,0.0010670920019038022,,,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/2,1.2931492459974834,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,h/8,0.9169670289993519,,,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,1,zero,1.0820503149952856,,,planar L-BFGS-B returned
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,lift attempt,4.90962664700055,10.449631917996157,,improved
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,setup,0.0020132300051045604,,,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,curvature,0.04081916999712121,,,converged
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,lift,1.4695573710050667,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,validation,0.0010713529991335236,,,
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,h/2,0.8259475150043727,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,h/8,1.1419804539982579,,,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,2,zero,1.4280597710021539,,,planar L-BFGS-B returned

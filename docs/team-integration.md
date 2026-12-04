@@ -58,7 +58,7 @@ cmp "$scratch/reviewed.jsonl" "$scratch/integrated.jsonl"
 
 ## Proposed algorithm experiment
 
-The initialization-only trial is ready for independent review. [Controlled-work checks and benchmark commands](../experiments/team_integration/README.md)
+The initialization-only pilot found four reproducible regressions. It is archived, with the experimental initializer available as an explicit opt-in. [Pilot report and raw results](benchmarks/trust-initializer-5a6102d/REPORT.md)
 
 1. After approval, add a separate experimental course entry point using the `wrap_recipe` hook in `gnc_v5_lbfgsb.run`. The short and repeated entry paths currently lack a pass-through for this hook. Reuse their existing finish functions, reserve, and polisher settings. Check that a wrapper which returns the original recipe reproduces the combined solver under the controlled clock at both budgets.
 2. Change only the Huber initializer in the first trial. For collinear anchors, pass the teammate `keep_mask` to the existing hop-count MDS, with a fallback to the original start if masking disconnects free sensors from anchors. For the other Huber instances, pass graph-only `edge_trust` to `harmonic_start`, then run the original spread step. Compute scores within the existing upstream budget and keep the squared-loss route as the control for activation. Keep the original warm-up, GNC, polish, and lifting settings in this comparison.

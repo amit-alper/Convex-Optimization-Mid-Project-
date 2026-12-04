@@ -1,0 +1,17 @@
+instance,run,budget_s,order,arm,solver,seed
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0

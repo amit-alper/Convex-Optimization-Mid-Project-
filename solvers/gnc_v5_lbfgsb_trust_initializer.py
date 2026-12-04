@@ -19,14 +19,14 @@ def with_trust_initializer(build):
     return recipe
 
 
-def run(param, max_time, *, record=None, verbose=False, repeat_lift=True, trust_initializer=True):
-    """Use trust for planar Huber starts, with a pass-through control for either budget."""
+def run(param, max_time, *, record=None, verbose=False, repeat_lift=True, trust_initializer=False):
+    """Use the reviewed start by default. Enable trust explicitly for planar Huber trials."""
     use_trust = trust_initializer and param.loss == "huber" and param.q == 2
     return combined.run(param, max_time, record=record, verbose=verbose, repeat_lift=repeat_lift,
                         wrap_recipe=with_trust_initializer if use_trust else pass_through)
 
 
-def solve(param, max_time, *, record=None, trust_initializer=True):
+def solve(param, max_time, *, record=None, trust_initializer=False):
     return run(param, max_time, record=record, trust_initializer=trust_initializer)[0]
 
 

@@ -1,6 +1,8 @@
 # Trust-aware initialization trial
 
-The reviewed control is `solvers/gnc_v5_lbfgsb_combined_lifting.py`. Selecting `solvers/gnc_v5_lbfgsb_trust_initializer.py` enables the experimental start for planar Huber instances. Its `run(..., trust_initializer=False)` option passes through the original recipe at either budget.
+The trust initializer failed the pilot's reproducible-regression criterion and is disabled by default. [Archived pilot, raw results, and replay instructions](../../docs/benchmarks/trust-initializer-5a6102d/REPORT.md)
+
+The reviewed control is `solvers/gnc_v5_lbfgsb_combined_lifting.py`. The initializer module uses the reviewed start by default. Use `run(..., trust_initializer=True)` or select `solvers/gnc_v5_lbfgsb_trust_initializer_trial.py` explicitly to run the archived treatment on planar Huber instances.
 
 - **Nearly collinear anchors.** Use the reviewed anchor-spread threshold and hop-count MDS with the teammate edge mask. The mask must preserve the connected components of the original graph, including the paths between anchors. If it splits a component or keeps no edges, use the original hop-count start.
 - **Other planar Huber instances.** Use graph-only trust weights for the harmonic springs, then run the reviewed spread step on the original measurement graph.
@@ -30,7 +32,7 @@ cmp "$scratch/reviewed.jsonl" "$scratch/pass-through.jsonl"
 
 "$trial_python" -B experiments/team_integration/check_equivalence.py "$scratch/reviewed" --only A_1 > "$scratch/reviewed-a.jsonl"
 "$trial_python" -B experiments/team_integration/check_equivalence.py "$repo" \
-    --solver-module gnc_v5_lbfgsb_trust_initializer --only A_1 > "$scratch/trust-a.jsonl"
+    --solver-module gnc_v5_lbfgsb_trust_initializer --trust-initializer --only A_1 > "$scratch/trust-a.jsonl"
 cmp "$scratch/reviewed-a.jsonl" "$scratch/trust-a.jsonl"
 
 "$trial_python" -B -m unittest discover -s tests -v
