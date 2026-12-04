@@ -47,4 +47,4 @@ cmp "$scratch/gnc_v5_lbfgsb_combined_lifting.jsonl" "$scratch/gnc_v5_lbfgsb_hube
 
 `fixed-work.csv` gives the full-graph objective after each planar stage, the upstream incumbent, lifting gains, and feasibility as constraint violation. `work-caps.json` records the shared caps for each case. `geometry/` contains stage coordinates and objectives, the actual GNC ladder, LM offers and linear solves, and evaluation counts for each lift and polish call.
 
-The native official-budget comparison uses the reviewed arm and both full early-trust variants, including the variant with trust-aware initialization. Its separate course and stage commands are documented with the native experiment. [Native comparison](TRUST_EARLY.md#official-comparison-after-review)
+The native official-budget comparison includes the three warm-up arms and both full early-trust variants. Its balanced trial order and separate course and stage commands are documented with the native experiment. [Native comparison](TRUST_EARLY.md#official-comparison-after-review)

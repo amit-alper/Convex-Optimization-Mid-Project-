@@ -59,6 +59,8 @@ def stage_metrics(budget):
                    upstream_best_objective=upstream_best, recipe_error=budget.recipe_error)
     for field, tag in STAGE_TAGS.items():
         metrics[field] = offers.get(tag, (None, None))[1]
+    if metrics["warmup_objective"] is None:
+        metrics["warmup_objective"] = offers.get("warmup (huber)", (None, None))[1]
 
     first = budget.lifting_report
     for attempt, report in enumerate((first, first.get("second_attempt", {})), 1):
@@ -82,7 +84,7 @@ def run_stages(solver, param, limit, *, record=None):
     return dict(x=x, time=elapsed, status="ok" if elapsed <= limit else "late", error=""), budget
 
 
-def benchmark(plan, mode, output, checkout, *, stage_runner=None):
+def benchmark(plan, mode, output, checkout, *, stage_runner=None, plan_fields=PLAN_FIELDS):
     sys.path.insert(0, str(COURSE))
     from common import runner
     os.environ.update(runner.SINGLE_THREAD_ENV)
@@ -91,7 +93,7 @@ def benchmark(plan, mode, output, checkout, *, stage_runner=None):
     import numpy as np
     import problem
 
-    fields = PLAN_FIELDS + RESULT_FIELDS
+    fields = plan_fields + RESULT_FIELDS
     if mode == "stages":
         sys.path.insert(0, str(SOLVERS))
         fields += STAGE_FIELDS
@@ -120,7 +122,8 @@ def benchmark(plan, mode, output, checkout, *, stage_runner=None):
                    peak_memory_mb=result.get("peak_mem_mb"), error=result["error"], **stage_metrics(budget))
         writer.writerow(row)
         output.flush()
-        print(trial["instance"], f"{limit:g}s", trial["arm"], status, flush=True)
+        position = f"repeat {trial['repeat']} position {trial['order']} " if "repeat" in trial else ""
+        print(trial["instance"], f"{limit:g}s", f"{position}{trial['arm']}", status, flush=True)
 
 
 def main():

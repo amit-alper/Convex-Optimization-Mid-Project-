@@ -1,4 +1,4 @@
-"""Compare three solver arms and capture exact stage layouts in a diagnostic pass."""
+"""Compare five solver arms at official budgets in balanced execution orders."""
 
 import argparse
 import csv
@@ -16,9 +16,23 @@ from pipelines.paths import COURSE
 INSTANCES = ("B_1.npz", "C_1.npz", "D_1.npz")
 ARMS = (
     ("reviewed", "gnc_v5_lbfgsb_combined_lifting"),
+    ("trusted_squared", "gnc_v5_lbfgsb_trusted_warmup"),
+    ("huber", "gnc_v5_lbfgsb_huber_warmup"),
     ("trust_early", "gnc_v5_lbfgsb_trust_early"),
     ("trust_early_with_initializer", "gnc_v5_lbfgsb_trust_early_with_initializer"),
 )
+PLAN_FIELDS = ("instance", "run", "budget_s", "repeat", "order", "arm", "solver", "seed")
+FADING_ARMS = {"trust_early", "trust_early_with_initializer"}
+
+
+def trial_plan(limits, *, instances=INSTANCES, reverse=False):
+    # Shift the arm labels through every column of a five-order Latin square.
+    offsets = (0, 1, 4, 2, 3)
+    instances = tuple(instances)
+    for shift in range(len(ARMS)):
+        ordered = tuple(ARMS[(shift + offset) % len(ARMS)] for offset in offsets)
+        for trial in bench.trial_plan(limits, instances=instances, arms=ordered, reverse=reverse):
+            yield dict(trial, repeat=shift + 1)
 
 
 class StageGeometry:
@@ -96,7 +110,7 @@ def diagnostic_run(trial, solver, param, limit, *, directory):
     def no_trust(_mu, _initial_mu):
         return 0.0
 
-    exponent = no_trust if trial["arm"] == "reviewed" else trust_exponent
+    exponent = trust_exponent if trial["arm"] in FADING_ARMS else no_trust
     observe_round = trace.round_observer(exponent)
     gnc = partial(gnc_v5.gnc, observe_round=observe_round)
     with (
@@ -108,7 +122,7 @@ def diagnostic_run(trial, solver, param, limit, *, directory):
     if budget is not None:
         metadata.update(budget_log=budget.log, best_tag=budget.best_tag, lifting=budget.lifting_report)
     stem = Path(trial["instance"]).stem
-    trace.save(directory / f"{stem}-{trial['run']}-{trial['arm']}", param, metadata)
+    trace.save(directory / f"{stem}-{trial['run']}-{trial['arm']}-repeat{trial['repeat']}", param, metadata)
     return result, budget
 
 
@@ -117,13 +131,13 @@ def main():
     parser.add_argument("mode", choices=("plan", "course", "stages"))
     parser.add_argument("--output", type=Path, help="results directory for course or stages mode")
     parser.add_argument("--only", nargs="+", choices=("A_1.npz", *INSTANCES), default=INSTANCES)
-    parser.add_argument("--reverse", action="store_true", help="reverse arm order within each case")
+    parser.add_argument("--reverse", action="store_true", help="mirror each balanced arm order")
     args = parser.parse_args()
 
     limits = json.loads((COURSE / "package.json").read_text(encoding="utf-8"))["runs"]
-    plan = bench.trial_plan(limits, instances=dict.fromkeys(args.only), arms=ARMS, reverse=args.reverse)
+    plan = trial_plan(limits, instances=dict.fromkeys(args.only), reverse=args.reverse)
     if args.mode == "plan":
-        writer = csv.DictWriter(sys.stdout, fieldnames=bench.PLAN_FIELDS)
+        writer = csv.DictWriter(sys.stdout, fieldnames=PLAN_FIELDS)
         writer.writeheader()
         writer.writerows(plan)
         return
@@ -138,7 +152,7 @@ def main():
         directory.mkdir()
         stage_runner = partial(diagnostic_run, directory=directory)
     with (args.output / f"{args.mode}.csv").open("x", encoding="utf-8", newline="") as stream:
-        bench.benchmark(plan, args.mode, stream, checkout, stage_runner=stage_runner)
+        bench.benchmark(plan, args.mode, stream, checkout, stage_runner=stage_runner, plan_fields=PLAN_FIELDS)
 
 
 if __name__ == "__main__":
