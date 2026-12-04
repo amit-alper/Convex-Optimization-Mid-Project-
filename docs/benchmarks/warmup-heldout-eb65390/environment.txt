@@ -1,0 +1,37 @@
+Checkout eb653900f5e2c7267e1bdba590696ccb57cebe7d
+Git branch bench/warmup-heldout-eb65390
+Working tree clean before the official pass
+Start UTC 2026-12-04T19:53:43Z
+Command taskset -c 2 /home/liam0/Convex-Optimization-Mid-Project-/.venv/bin/python -B <archive>/run.py course --output <output directory>/course.csv
+Architecture:                         x86_64
+CPU(s):                               20
+Model name:                           13th Gen Intel(R) Core(TM) i7-13650HX
+Thread(s) per core:                   2
+Core(s) per socket:                   10
+Socket(s):                            1
+Platform Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39
+Python 3.12.3
+numpy 2.5.5
+scipy 1.18.1
+matplotlib 3.10.8
+Inherited logical CPU affinity [2]
+OMP_NUM_THREADS 1
+OPENBLAS_NUM_THREADS 1
+MKL_NUM_THREADS 1
+BLIS_NUM_THREADS 1
+VECLIB_MAXIMUM_THREADS 1
+NUMEXPR_NUM_THREADS 1
+a451247e7c2c4a32325ac8e4164bdef1641fb676e0d8c35a5ca9e82cfae69576  course_package/package.json
+32f1d89cc85cc0d346edaf8d6bcb5106ab684303955b8bd18e2640bb35dd6693  course_package/public/B_2.npz
+8a1e127cab184fdceabca2d6e4ec6e164bc2648e9624eb7c11e795b142261414  course_package/public/B_3.npz
+94fd3ac1e6cb329898e9e4c42f65f878173ce06c30b6ae0ebc4f3e99769c1790  course_package/public/C_2.npz
+d773ff318e386591588267620915bc9c99a099b6f58aed2445038d814d374193  course_package/public/C_3.npz
+917cbcb181595ec06f5a65b656ab9c8e9972bb7aba8d582f0e76e532b5c11107  course_package/public/D_2.npz
+28b0988106663dbd3b4b07338da58b81e1a6c2dcb7de3c47fb871c9c8e9c531e  course_package/public/D_3.npz
+c648fc8552f09a68638eeff03e927861103088cde348e68b8c7c6114e44199df  docs/benchmarks/trust-early-f8232d3/course.csv
+The original terminal left 94 completed rows. Resume starts at planned row 95.
+Resume start UTC 2026-12-04T23:23:17Z
+Resume checkout eb653900f5e2c7267e1bdba590696ccb57cebe7d
+Resume logical CPU affinity [2]
+Resume command taskset -c 2 <trial Python> -B <archive>/run.py course --resume-after <initial CSV> --output <resume CSV>
+Resume finish UTC 2026-12-04T23:25:53Z
