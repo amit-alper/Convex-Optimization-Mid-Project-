@@ -1,0 +1,30 @@
+Checkout f8232d35560cede7387d3bff8cb81e36ed5b6658
+Git branch bench/early-trust-f8232d3
+Working tree clean before the official pass
+Start UTC 2026-12-04T19:18:42Z
+Command taskset -c 2 /home/liam0/Convex-Optimization-Mid-Project-/.venv/bin/python -B -m experiments.team_integration.benchmark_trust_early course --output <output directory>
+Architecture:                         x86_64
+CPU(s):                               20
+Model name:                           13th Gen Intel(R) Core(TM) i7-13650HX
+Thread(s) per core:                   2
+Core(s) per socket:                   10
+Socket(s):                            1
+Platform Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39
+Python 3.12.3
+NumPy 2.5.5
+SciPy 1.18.1
+Matplotlib 3.10.8
+Inherited logical CPU affinity [2]
+OMP_NUM_THREADS 1
+OPENBLAS_NUM_THREADS 1
+MKL_NUM_THREADS 1
+BLIS_NUM_THREADS 1
+VECLIB_MAXIMUM_THREADS 1
+NUMEXPR_NUM_THREADS 1
+a451247e7c2c4a32325ac8e4164bdef1641fb676e0d8c35a5ca9e82cfae69576  course_package/package.json
+aad0d8126830da6b231d81ecf05f57a770ab8418cf799ca8cde3ffafe5a4348e  course_package/public/B_1.npz
+eacb5a6fae63555d9e53c8b10624d6a13a9728536119c463d00e16b9763571e0  course_package/public/C_1.npz
+846fa7315b2a43542798437f4b49e8c2261a0f8e259426aa508ae5f72d234223  course_package/public/D_1.npz
+Finish UTC 2026-12-04T19:46:07Z
+Targeted diagnostic start UTC 2026-12-04T19:46:17Z
+Targeted diagnostic finish UTC 2026-12-04T19:47:13Z
