@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import sys
 from time import perf_counter
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from experiments.team_integration import benchmark_initializer as bench
@@ -26,6 +27,9 @@ ARMS = (
 )
 ARCHIVE = ROOT / "docs/benchmarks/trust-initializer-5a6102d/stages.jsonl"
 PLANAR_EVALUATIONS = {"short": 80, "long": 400}
+LM_SOLVE_ALLOWANCE_MULTIPLIER = 4
+SPREAD_LM_ITERATIONS = 30
+PLAN_FIELDS = bench.BALANCED_PLAN_FIELDS
 LIFT_FIELDS = tuple(f"lift{i}_{field}" for i in (1, 2)
                     for field in ("status", "retained_objective", "gain_pct"))
 
@@ -35,12 +39,17 @@ class WorkCaps:
     # One entry per inner round, followed by the final pass at mu=1.
     gnc_rounds: tuple[tuple[float, int], ...]
     polish_lm_iters: int
+    lm_linear_solves: int
     planar_evaluations: int
     lift_evaluations: int
     positive_height_evaluations: int
 
 
-def archived_caps(row, *, inner_iters, final_iters):
+def trial_plan(limits, *, instances=early.INSTANCES, reverse=False):
+    return bench.balanced_trial_plan(limits, instances=instances, arms=ARMS, reverse=reverse)
+
+
+def archived_caps(row, *, warmup_iters, inner_iters, final_iters):
     tags = (tag for _, tag, _ in row["budget_log"] if tag.startswith("gnc mu="))
     rounds = [(float(tag.split("=")[1]), sum(1 for _ in group)) for tag, group in groupby(tags)]
     if not rounds or rounds[-1][0] != 1.:
@@ -52,9 +61,13 @@ def archived_caps(row, *, inner_iters, final_iters):
     lm = next(call for call in row["stage_calls"] if call["stage"] == "polish lm")
     lm_iters = sum(tag == "polish lm" and lm["started_s"] <= at <= lm["finished_s"]
                    for at, tag, _ in row["budget_log"])
+    total_iters = SPREAD_LM_ITERATIONS + warmup_iters + sum(cap for _, cap in rounds) + lm_iters
     lift = row["lifting"]
     recovery = min(stage["evaluations"] for stage in lift["recovery"] if stage["stage"] in ("h/2", "h/8"))
-    return WorkCaps(tuple(rounds), lm_iters, PLANAR_EVALUATIONS[row["run"]], lift["lift_evaluations"], recovery)
+    return WorkCaps(gnc_rounds=tuple(rounds), polish_lm_iters=lm_iters,
+                    lm_linear_solves=LM_SOLVE_ALLOWANCE_MULTIPLIER * total_iters,
+                    planar_evaluations=PLANAR_EVALUATIONS[row["run"]], lift_evaluations=lift["lift_evaluations"],
+                    positive_height_evaluations=recovery)
 
 
 def replay_gnc(schedule, observe):
@@ -101,27 +114,42 @@ def capped_minimizer(minimize, cap, calls):
     return run
 
 
-def capped_lm(polish_cap, calls):
+def capped_lm(polish_cap, solve_cap, calls):
+    """Share one attempted-solve allowance across every LM call in a replay."""
     from core.budget import SubBudget
     from optimizers import weighted_lm as lm
+
+    remaining = solve_cap
 
     def run(model, x, rule, budget, *, max_iters, linear, tag, **options):
         if tag == "polish lm":
             max_iters = polish_cap
         solve = lm.LINEAR_SOLVERS[linear]
         parent = budget.parent if isinstance(budget, SubBudget) else budget
-        before = len(parent.log)
+        log = parent.log if options.get("offer", True) else ()
+        before = len(log)
         linear_solves = 0
+        blocked = remaining == 0 and max_iters > 0
 
         def counted_solve(*args, **kwargs):
-            nonlocal linear_solves
+            nonlocal blocked, linear_solves, remaining
+            if remaining == 0:
+                # LM checks the cutoff before inspecting this result. Stop at the next attempt
+                # so that the final allowed solve can still produce an accepted point.
+                blocked = True
+                return None
+            remaining -= 1
             linear_solves += 1
             return solve(*args, **kwargs)
 
-        with patch.dict(lm.LINEAR_SOLVERS, {linear: counted_solve}):
-            result = lm.weighted_lm(model, x, rule, budget, max_iters=max_iters, linear=linear, tag=tag, **options)
-        calls.append(dict(tag=tag, cap=max_iters, offers=len(parent.log) - before, linear_solves=linear_solves))
-        return result
+        local_budget = SimpleNamespace(expired=lambda: blocked or budget.expired(), offer=budget.offer)
+        try:
+            with patch.dict(lm.LINEAR_SOLVERS, {linear: counted_solve}):
+                return lm.weighted_lm(model, x, rule, local_budget, max_iters=max_iters, linear=linear,
+                                      tag=tag, **options)
+        finally:
+            calls.append(dict(tag=tag, cap=max_iters, offers=len(log) - before, linear_solves=linear_solves,
+                              solve_cap_reached=blocked))
 
     return run
 
@@ -130,10 +158,12 @@ def fixed_run(solver, param, limit, caps, trace):
     """Run the native recipe and lifting dispatch without clock-driven differences."""
     import gnc_v5
     from core import pipeline
+    from initialization import rubber_band
     from optimizers import dimension_lifting as lift, height_recovery as recovery, lbfgsb
 
     work = dict(lm=[], planar=[], bounded_lift=[], positive_height=[])
     observe = trace.round_observer(lambda _mu, _initial_mu: 0.)
+    lm = capped_lm(caps.polish_lm_iters, caps.lm_linear_solves, work["lm"])
     planar = capped_minimizer(lbfgsb.minimize, caps.planar_evaluations, work["planar"])
     bounded = capped_minimizer(lift.minimize, caps.lift_evaluations, work["bounded_lift"])
     positive = capped_minimizer(lift.minimize, caps.positive_height_evaluations, work["positive_height"])
@@ -149,7 +179,8 @@ def fixed_run(solver, param, limit, caps, trace):
                 stack.enter_context(patch.object(module, "perf_counter", frozen_clock))
         stack.enter_context(patch.object(early, "perf_counter", frozen_clock))
         stack.enter_context(patch.object(gnc_v5, "gnc", replay_gnc(caps.gnc_rounds, observe)))
-        stack.enter_context(patch.object(gnc_v5, "weighted_lm", capped_lm(caps.polish_lm_iters, work["lm"])))
+        stack.enter_context(patch.object(gnc_v5, "weighted_lm", lm))
+        stack.enter_context(patch.object(rubber_band, "weighted_lm", lm))
         stack.enter_context(patch.object(lbfgsb, "minimize", planar))
         stack.enter_context(patch.object(lift, "optimize_lifted", partial(lift.optimize_lifted, minimizer=bounded)))
         stack.enter_context(patch.object(recovery, "optimize_lifted", partial(recovery.optimize_lifted, minimizer=positive)))
@@ -167,14 +198,13 @@ def compare(plan, output, checkout):
     import gnc_v5
     import problem
 
+    lm_iters = {key: gnc_v5.CONFIG[key] for key in ("warmup_iters", "inner_iters", "final_iters")}
     profiles = {}
     with ARCHIVE.open(encoding="utf-8") as source:
         for line in source:
             row = json.loads(line)
             if row["arm"] == "reviewed" and row["instance"] in early.INSTANCES:
-                profiles[row["instance"], row["run"]] = archived_caps(
-                    row, inner_iters=gnc_v5.CONFIG["inner_iters"], final_iters=gnc_v5.CONFIG["final_iters"],
-                )
+                profiles[row["instance"], row["run"]] = archived_caps(row, **lm_iters)
 
     output.mkdir(parents=True, exist_ok=True)
     directory = output / "geometry"
@@ -185,8 +215,9 @@ def compare(plan, output, checkout):
                   stream, indent=2)
         stream.write("\n")
 
-    fields = (*bench.PLAN_FIELDS, "git_commit", "git_dirty", "init_objective", *bench.STAGE_TAGS,
-              "upstream_best_objective", *LIFT_FIELDS, "objective", "violation")
+    fields = (*PLAN_FIELDS, "git_commit", "git_dirty", "init_objective", *bench.STAGE_TAGS,
+              "upstream_best_objective", *LIFT_FIELDS, "objective", "violation",
+              "lm_linear_solves", "lm_solve_cap", "lm_solve_cap_reached")
     initializations = {}
     with (output / "fixed-work.csv").open("x", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -217,7 +248,11 @@ def compare(plan, output, checkout):
             if any(report.get("status") in {"lifting-error", "no-incumbent", "insufficient-time"} for report in reports):
                 raise RuntimeError(f"Incomplete lifting for {name}/{run}/{trial['arm']}")
 
-            trace.save(directory / f"{Path(name).stem}-{run}-{trial['arm']}", param,
+            lm_solves = sum(call["linear_solves"] for call in work["lm"])
+            if lm_solves > caps.lm_linear_solves:
+                raise RuntimeError(f"LM solve cap exceeded for {name}/{run}/{trial['arm']}")
+            stem = f"{Path(name).stem}-{run}-{trial['arm']}-repeat{trial['repeat']}"
+            trace.save(directory / stem, param,
                        dict(**trial, **checkout, work=work, best_tag=budget.best_tag,
                             budget_log=budget.log, lifting=budget.lifting_report))
             stage_frames = dict(bench.STAGE_TAGS, init_objective="init", warmup_objective=warmup,
@@ -225,9 +260,12 @@ def compare(plan, output, checkout):
             stage_scores = {field: frames[stage]["objective"] for field, stage in stage_frames.items()}
             lift_metrics = bench.stage_metrics(budget)
             writer.writerow(dict(**trial, **checkout, **stage_scores, objective=score, violation=violation,
+                                 lm_linear_solves=lm_solves, lm_solve_cap=caps.lm_linear_solves,
+                                 lm_solve_cap_reached=any(call["solve_cap_reached"] for call in work["lm"]),
                                  **{field: lift_metrics[field] for field in LIFT_FIELDS}))
             stream.flush()
-            print(f"{name} {run} {trial['arm']} {score:.10g}", flush=True)
+            print(f"{name} {run} repeat {trial['repeat']} position {trial['order']} {trial['arm']} {score:.10g}",
+                  flush=True)
 
 
 def main():
@@ -235,13 +273,13 @@ def main():
     parser.add_argument("mode", choices=("plan", "fixed"))
     parser.add_argument("--output", type=Path, help="output directory for fixed mode")
     parser.add_argument("--only", nargs="+", choices=early.INSTANCES, default=early.INSTANCES)
-    parser.add_argument("--reverse", action="store_true", help="reverse arm order within each case")
+    parser.add_argument("--reverse", action="store_true", help="mirror each balanced arm order")
     args = parser.parse_args()
 
     limits = json.loads((COURSE / "package.json").read_text(encoding="utf-8"))["runs"]
-    plan = bench.trial_plan(limits, instances=dict.fromkeys(args.only), arms=ARMS, reverse=args.reverse)
+    plan = trial_plan(limits, instances=dict.fromkeys(args.only), reverse=args.reverse)
     if args.mode == "plan":
-        writer = csv.DictWriter(sys.stdout, fieldnames=bench.PLAN_FIELDS)
+        writer = csv.DictWriter(sys.stdout, fieldnames=PLAN_FIELDS)
         writer.writeheader()
         writer.writerows(plan)
         return

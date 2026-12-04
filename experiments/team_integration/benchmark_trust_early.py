@@ -21,18 +21,12 @@ ARMS = (
     ("trust_early", "gnc_v5_lbfgsb_trust_early"),
     ("trust_early_with_initializer", "gnc_v5_lbfgsb_trust_early_with_initializer"),
 )
-PLAN_FIELDS = ("instance", "run", "budget_s", "repeat", "order", "arm", "solver", "seed")
+PLAN_FIELDS = bench.BALANCED_PLAN_FIELDS
 FADING_ARMS = {"trust_early", "trust_early_with_initializer"}
 
 
 def trial_plan(limits, *, instances=INSTANCES, reverse=False):
-    # Shift the arm labels through every column of a five-order Latin square.
-    offsets = (0, 1, 4, 2, 3)
-    instances = tuple(instances)
-    for shift in range(len(ARMS)):
-        ordered = tuple(ARMS[(shift + offset) % len(ARMS)] for offset in offsets)
-        for trial in bench.trial_plan(limits, instances=instances, arms=ordered, reverse=reverse):
-            yield dict(trial, repeat=shift + 1)
+    return bench.balanced_trial_plan(limits, instances=instances, arms=ARMS, reverse=reverse, offsets=(0, 1, 4, 2, 3))
 
 
 class StageGeometry:

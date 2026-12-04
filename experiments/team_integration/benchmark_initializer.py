@@ -27,6 +27,7 @@ STAGE_TAGS = {
 }
 LIFT_FIELDS = ("status", "entry_s", "incumbent_objective", "retained_objective", "gain_pct")
 PLAN_FIELDS = ("instance", "run", "budget_s", "order", "arm", "solver", "seed")
+BALANCED_PLAN_FIELDS = ("instance", "run", "budget_s", "repeat", "order", "arm", "solver", "seed")
 RESULT_FIELDS = ("status", "objective", "runtime_s", "feasible", "violation", "peak_memory_mb",
                  "error", "git_commit", "git_dirty")
 STAGE_FIELDS = (
@@ -43,6 +44,17 @@ def trial_plan(limits, *, instances=INSTANCES, arms=ARMS, reverse=False):
             for order, (arm, solver) in enumerate(arms, 1):
                 yield dict(instance=instance, run=run, budget_s=limits[run], order=order,
                            arm=arm, solver=solver, seed=SEED)
+
+
+def balanced_trial_plan(limits, *, instances, arms, reverse=False, offsets=None):
+    """Shift arm labels through each position once per instance and budget."""
+    instances = tuple(instances)
+    count = len(arms)
+    offsets = range(count) if offsets is None else offsets
+    for shift in range(count):
+        ordered = tuple(arms[(shift + offset) % count] for offset in offsets)
+        for trial in trial_plan(limits, instances=instances, arms=ordered, reverse=reverse):
+            yield dict(trial, repeat=shift + 1)
 
 
 def stage_metrics(budget):
