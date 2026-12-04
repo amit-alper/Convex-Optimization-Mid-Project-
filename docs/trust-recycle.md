@@ -13,7 +13,7 @@ Branch `refinemnt_and_graph_sturtcure`. Baseline files are unchanged.
    so a suspect short edge no longer makes a false shortcut. Then classical MDS and an anchor fit,
    both taken from the baseline.
 3. **Recycling** (`refinement/recycle.py`, after AlphaFold 2). Three cycles of weighted LM
-   (`optimizers/weighted_lm.py` on `core/weighted.py`), re-scoring the edges after each cycle with
+   (`optimizers/edge_weighted_lm.py` on `core/weighted.py`), re-scoring the edges after each cycle with
    the residual detector added. The cycles use 60% of the remaining time.
 4. **Polish.** LM on the official objective for the rest of the 0.9 max_time budget.
 5. **Return** the stage with the lowest official objective.

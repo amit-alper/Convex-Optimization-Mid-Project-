@@ -28,6 +28,17 @@ class EdgeContext:
         self.tolerance = tolerance
         self.x = None if x is None else np.asarray(x, dtype=float)
 
+    def at(self, x):
+        """A context for positions x that reuses this one's cached triangles and degrees.
+
+        Re-scoring after every solver stage then enumerates the triangles only once.
+        """
+        other = EdgeContext(self.param, x=x, tolerance=self.tolerance)
+        for name in ("triangles", "degrees"):
+            if name in self.__dict__:
+                other.__dict__[name] = self.__dict__[name]
+        return other
+
     @cached_property
     def triangles(self):
         """TriangleScores of the measured distances (graph/triangles.py)."""

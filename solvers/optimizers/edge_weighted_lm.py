@@ -12,6 +12,11 @@ iteration rejections may raise it to LAMBDA_MAX, which ends the run. With edge_w
 minimizes the official objective. The baseline file stays unchanged; this one is meant to be
 called several times in a row (recycling), so it uses the whole max_time it is given (the caller
 keeps the safety margin) and can carry its timing estimate and damping across calls in `state`.
+
+Weight rules (the GNC pipeline's protocol, core/weights.py on feature/localization-solver): with
+weight_rule=rule, a function r -> w, W = rule(r) replaces edge weight * Huber weight, and a trial is
+accepted when the fixed-weight cost (1/2) sum w r^2 decreases (IRLS, as that pipeline's LM does).
+local_solver() wraps this in that pipeline's `local(model, x, rule, budget, ...)` signature.
 """
 
 from math import ceil
@@ -40,13 +45,15 @@ def new_state():
     return {"trial_time": MIN_TRIAL_TIME, "damping": LAMBDA_START, "iterations": 0}
 
 
-def run_weighted_lm(param, max_time, *, x0=None, edge_weights=None, state=None, record=None,
-                    iteration_offset=0, time_offset=0.0):
+def run_weighted_lm(param, max_time, *, x0=None, edge_weights=None, weight_rule=None, max_iters=None,
+                    state=None, record=None, iteration_offset=0, time_offset=0.0):
     """Run weighted LM for up to max_time seconds and return the last accepted point.
 
     state:  dict from new_state(), updated in place (trial time, damping, iteration count).
     record: record(x, iteration=, elapsed_s=) on a geometric schedule; iteration_offset and
             time_offset shift the recorded numbers so several calls form one trace.
+    weight_rule: optional r -> w; replaces edge_weights (see the module docstring).
+    max_iters: optional cap on accepted iterations.
     """
     started = perf_counter()
     deadline = started + max_time
@@ -56,14 +63,23 @@ def run_weighted_lm(param, max_time, *, x0=None, edge_weights=None, state=None, 
         return x
 
     model = WeightedModel(param, edge_weights)
+    least_squares_weights = model.least_squares_weights if weight_rule is None else weight_rule
+    cost = None                              # set per iteration when a weight rule is given
     value = model.objective(x)
     damping = min(max(state["damping"], LAMBDA_FLOOR), LAMBDA_CAP)
     iteration = last_recorded = 0
     next_snapshot = 1
     while deadline - perf_counter() >= state["trial_time"] and damping < LAMBDA_MAX:
+        if max_iters is not None and iteration >= max_iters:
+            break
         r = model.residuals(x)
         jac = model.jacobian(x)
-        weights = model.least_squares_weights(r)
+        weights = least_squares_weights(r)
+        if weight_rule is not None:          # IRLS: the cost with these weights held fixed
+            def cost(y, w=weights):
+                residual = model.residuals(y)
+                return 0.5 * float(w @ (residual * residual))
+            value = cost(x)
         normal = (jac.T @ sp.diags(weights) @ jac).tocsc()
         rhs = -(jac.T @ (weights * r))
         diagonal = normal.diagonal()
@@ -77,7 +93,7 @@ def run_weighted_lm(param, max_time, *, x0=None, edge_weights=None, state=None, 
                 break
             step = spsolve(normal + sp.diags(damping * scaling, format="csc"), rhs)
             candidate = project(model.to_positions(vector + step, x), param)
-            candidate_value = model.objective(candidate)
+            candidate_value = model.objective(candidate) if cost is None else cost(candidate)
             trial_finished = perf_counter()
             if trial_finished >= deadline:
                 break
@@ -102,3 +118,22 @@ def run_weighted_lm(param, max_time, *, x0=None, edge_weights=None, state=None, 
     state["damping"] = damping
     state["iterations"] += iteration
     return x
+
+
+def local_solver(state=None):
+    """This LM in the GNC pipeline's `local` signature: local(model, x, rule, budget, max_iters=, tag=).
+
+    The returned function runs until max_iters or budget.remaining(), offers its final point to the
+    budget under `tag`, and returns it. Pass it where that pipeline takes `local=` (optimizers/gnc.py)
+    or to the steps in refinement/steps.py; at merge time its own weighted_lm is a drop-in. One
+    `state` per solver run carries the timing estimate and damping across calls.
+    """
+    state = new_state() if state is None else state
+
+    def local(model, x, rule, budget, max_iters=100, tag="lm", **_):
+        x = run_weighted_lm(model.param, max(budget.remaining(), 0.0), x0=x, weight_rule=rule,
+                            max_iters=max_iters, state=state)
+        budget.offer(x, tag)
+        return x
+
+    return local

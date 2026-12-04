@@ -9,27 +9,25 @@
 Each cycle feeds the previous output back in, as AlphaFold does, and the residual detector
 sharpens the trust as positions improve. Suspect edges are down-weighted, never removed.
 Returns every stage's output so the caller can keep the best one by the official objective.
+
+This is the deadline-based form used by trust_recycle.py and experiments 02-03. The same loop as
+a pipeline step (model, x, budget) -> x is refinement/steps.reweighted_cycles.
 """
 
 from time import perf_counter
 
-from outliers.context import EdgeContext
-from outliers.ensemble import score_edges
-from optimizers.weighted_lm import new_state, run_weighted_lm
+from core.trust import GRAPH_DETECTORS, POSITION_DETECTORS, WEIGHT_FLOOR, WEIGHT_POWER, edge_trust
+from optimizers.edge_weighted_lm import new_state, run_weighted_lm
 
 
-GRAPH_DETECTORS = ("triangle_violation", "triangle_blame", "beyond_range")
-RECYCLE_DETECTORS = GRAPH_DETECTORS + ("large_residual",)
+RECYCLE_DETECTORS = POSITION_DETECTORS
 CYCLES = 3
 CYCLE_SHARE = 0.6        # share of the remaining time for the weighted cycles; the rest polishes
-WEIGHT_FLOOR = 0.05
-WEIGHT_POWER = 2.0       # w = floor + (1 - floor) * (1 - score) ** power
 
 
 def edge_weights(param, x=None, floor=WEIGHT_FLOOR, power=WEIGHT_POWER):
-    """Trust weights from the ensemble; uses the residual detector only when positions are given."""
-    names = GRAPH_DETECTORS if x is None else RECYCLE_DETECTORS
-    return score_edges(EdgeContext(param, x=x), names).weights(floor=floor, power=power)
+    """Trust weights from the ensemble (core/trust.edge_trust); residual detector only with positions."""
+    return edge_trust(param, x, floor=floor, power=power)
 
 
 def recycle(param, x, deadline, weights, *, cycles=CYCLES, cycle_share=CYCLE_SHARE,

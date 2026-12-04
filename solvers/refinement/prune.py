@@ -9,45 +9,19 @@
 The guard keeps at least MIN_DEGREE edges per free sensor (its least suspect ones), so a pruned
 sensor is never left free to drift. ROUNDS = 1 with no re-scoring is "prune once".
 Returns every stage's output so the caller can keep the best one by the official objective.
+
+keep_mask and edge_scores now live in core/trust.py (re-exported here). The same loop as a
+pipeline step (model, x, budget) -> x is refinement/steps.reweighted_cycles with prune_reweight.
 """
 
 from time import perf_counter
 
-import numpy as np
-
-from outliers.context import EdgeContext
-from outliers.ensemble import score_edges
-from optimizers.weighted_lm import new_state, run_weighted_lm
-from refinement.recycle import GRAPH_DETECTORS, RECYCLE_DETECTORS
+from core.trust import MIN_DEGREE, SUSPECT_FROM, edge_scores, keep_mask   # noqa: F401 (re-exported)
+from optimizers.edge_weighted_lm import new_state, run_weighted_lm
 
 
-SUSPECT_FROM = 0.7
-MIN_DEGREE = 3
 ROUNDS = 3
 PRUNE_SHARE = 0.6        # share of the remaining time for the pruned rounds; the rest polishes
-
-
-def keep_mask(param, scores, suspect_from=SUSPECT_FROM, min_degree=MIN_DEGREE):
-    """1.0 for kept edges, 0.0 for removed ones, with at least min_degree kept per free sensor."""
-    keep = scores < suspect_from
-    edges = np.asarray(param.edges)
-    free = np.ones(param.n, dtype=bool)
-    free[np.asarray(param.anchor)] = False
-    order = np.argsort(np.concatenate([edges[:, 0], edges[:, 1]]), kind="stable")
-    ends = np.concatenate([edges[:, 0], edges[:, 1]])[order]
-    bounds = np.searchsorted(ends, np.arange(param.n + 1))
-    for node in np.flatnonzero(free):
-        incident = order[bounds[node]:bounds[node + 1]] % len(edges)
-        missing = min(min_degree, len(incident)) - int(keep[incident].sum())
-        if missing > 0:
-            removed = incident[~keep[incident]]
-            keep[removed[np.argsort(scores[removed])[:missing]]] = True
-    return keep.astype(float)
-
-
-def edge_scores(param, x=None):
-    names = GRAPH_DETECTORS if x is None else RECYCLE_DETECTORS
-    return score_edges(EdgeContext(param, x=x), names).combined
 
 
 def prune_refine(param, x, deadline, *, rounds=ROUNDS, rescore=True, prune_share=PRUNE_SHARE,

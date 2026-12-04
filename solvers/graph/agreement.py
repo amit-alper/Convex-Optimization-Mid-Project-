@@ -37,3 +37,19 @@ def edge_losses(param, x):
         a = np.abs(r)
         return np.where(a <= param.delta, 0.5 * r * r, param.delta * a - 0.5 * param.delta ** 2)
     return 0.5 * r * r
+
+
+def node_strain(param, x, trusted):
+    """Where a solution is folded or crumpled: (unfit, strain).
+
+    unfit:  (m,) bool, trusted edges with |r| > threshold (Huber delta) at x.
+    strain: (n,) share of each node's trusted edges that are unfit (0 for a node with none).
+    With 3% noise almost every correct edge fits within delta, so high strain marks a region in
+    the wrong shape (experiment 03, fold strain). `trusted` is a boolean mask over the edges.
+    """
+    trusted = np.asarray(trusted, dtype=bool)
+    residuals = param.residuals(np.asarray(x, dtype=float))
+    unfit = trusted & (np.abs(residuals) > residual_threshold(param, residuals))
+    incident = np.bincount(param.edges[trusted].ravel(), minlength=param.n)
+    bad = np.bincount(param.edges[unfit].ravel(), minlength=param.n)
+    return unfit, bad / np.maximum(incident, 1)

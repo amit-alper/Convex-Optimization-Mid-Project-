@@ -10,7 +10,7 @@ To add a detector:
 """
 
 from outliers.length_detectors import beyond_range
-from outliers.residual_detectors import large_residual
+from outliers.residual_detectors import geman_mcclure_residual, large_residual
 from outliers.triangle_detectors import triangle_blame, triangle_violation
 
 
@@ -19,6 +19,7 @@ DETECTORS = {
     "triangle_blame": triangle_blame,
     "beyond_range": beyond_range,
     "large_residual": large_residual,      # abstains unless positions are supplied
+    "geman_mcclure_residual": geman_mcclure_residual,   # GNC's final weights; needs positions too
 }
 
 # Relative weights in the combined score. The two triangle detectors read the same triangles,
@@ -30,4 +31,5 @@ DEFAULT_WEIGHTS = {
     "triangle_blame": 0.5,
     "beyond_range": 1.0,
     "large_residual": 0.5,
+    "geman_mcclure_residual": 0.5,
 }

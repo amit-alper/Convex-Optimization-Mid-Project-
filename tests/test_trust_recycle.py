@@ -19,7 +19,7 @@ from core.derivatives import Model
 from core.weighted import WeightedModel
 from initialization.trusted_mds import trusted_mds_start, trusted_path_distances
 from initialization.mds import shortest_path_distances
-from optimizers.weighted_lm import new_state, run_weighted_lm
+from optimizers.edge_weighted_lm import new_state, run_weighted_lm
 from refinement.recycle import edge_weights, recycle
 
 

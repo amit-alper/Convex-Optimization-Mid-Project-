@@ -6,6 +6,10 @@ about 2R, so a measured length well above R is almost surely wrong. R is not giv
 estimated from the histogram: correct lengths in a 2-D region have density growing like d up to
 R and then stop, so the length density drops most sharply at R (down to the flat level of the
 wrong distances, or to zero when there are none, as in type A).
+
+The GNC pipeline's rubber_band.spread (branch feature/localization-solver) estimates R differently,
+as the 0.9 quantile of the measured lengths. When the two meet, compare them on the public
+instances and keep one.
 """
 
 import numpy as np

@@ -8,7 +8,7 @@ from time import perf_counter
 
 from problem import objective
 from initialization.baseline_initialization import mds_start
-from optimizers.weighted_lm import run_weighted_lm
+from optimizers.edge_weighted_lm import run_weighted_lm
 
 
 TIME_FRACTION = 0.9
