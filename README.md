@@ -59,7 +59,7 @@ solvers/                       solver files: each defines solver(param, max_time
   optimizers/                  algorithms, one file per method: run_<method>(param, max_time, *, x0=None, record=None)
     pgd.py                     run_pgd: projected gradient descent with Armijo backtracking
     levenberg_marquardt.py     run_lm: damped Gauss-Newton with Huber IRLS weights
-    weighted_lm.py             run_weighted_lm: the same step on the edge-weighted objective
+    edge_weighted_lm.py        run_weighted_lm: the same step on the edge-weighted objective
   initialization/              starting points, one file per family; each takes param and returns a projected array
     baseline_initialization.py from_x0, random_start, collapsed_start, mds_start
     mds.py                     MDS-MAP steps behind mds_start

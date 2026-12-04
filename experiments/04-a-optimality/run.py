@@ -2,7 +2,7 @@
 
 Process, per A instance (64 sensors, squared loss, 1% noise, no wrong distances):
   1. Ours: solvers/trusted_mds_lm.py at 5 s (in-process).
-  2. 300 random starts in the box, each LM (optimizers/weighted_lm.py, no weights) for 0.3 s.
+  2. 300 random starts in the box, each LM (optimizers/edge_weighted_lm.py, no weights) for 0.3 s.
   3. Noise-level reference: 0.5 * mean((0.01 d)^2) * (m - 2 * free) / m, the expected objective
      at the least-squares fit when each distance has 1% relative noise (m edges, 2 coordinates per
      free sensor). It needs no ground truth, only the stated noise level.
@@ -25,7 +25,7 @@ import numpy as np  # noqa: E402
 import problem  # noqa: E402
 import trusted_mds_lm  # noqa: E402
 from core.derivatives import Model  # noqa: E402
-from optimizers.weighted_lm import run_weighted_lm  # noqa: E402
+from optimizers.edge_weighted_lm import run_weighted_lm  # noqa: E402
 
 INSTANCES = ("A_1", "A_2", "A_3")
 STARTS = 300

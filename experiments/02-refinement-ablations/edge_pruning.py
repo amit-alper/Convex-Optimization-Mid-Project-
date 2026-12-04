@@ -25,7 +25,7 @@ from experiments.common import (  # noqa: E402
 
 import problem  # noqa: E402
 from initialization.baseline_initialization import from_x0, mds_start  # noqa: E402
-from optimizers.weighted_lm import run_weighted_lm  # noqa: E402
+from optimizers.edge_weighted_lm import run_weighted_lm  # noqa: E402
 from refinement.prune import edge_scores, keep_mask, prune_refine  # noqa: E402
 
 INSTANCES = [f"{kind}_{i}" for kind in "BCD" for i in (1, 2, 3)]
