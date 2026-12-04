@@ -60,6 +60,14 @@ class EdgeTrustBenchmarkTests(unittest.TestCase):
         lift_calls = []
         incumbent = (self.start, self.param.objective(self.start))
 
+        def allocate(*args, **kwargs):
+            budget = Budget(*args, **kwargs)
+            self.now += .01
+            return budget
+
+        def dispatch(_seed):
+            self.now += .02
+
         def polish(model, x, budget, *, fused):
             polished.append((budget.deadline, x.copy(), fused))
             if model.param is self.param:
@@ -82,14 +90,16 @@ class EdgeTrustBenchmarkTests(unittest.TestCase):
             return original_violation(x)
 
         original_violation = self.param.violation
-        with (patch.object(matched, "lbfgsb", polish),
+        with (patch.object(matched, "Budget", side_effect=allocate),
+              patch.object(matched.np.random, "seed", side_effect=dispatch),
+              patch.object(matched, "lbfgsb", polish),
               patch.object(edge_trust_continuation, "lbfgsb", polish),
               patch.object(edge_trust_continuation, "edge_trust", trust),
               patch.object(matched.short, "prepare_lift", prepare),
               patch.object(matched.lifting, "prepare_lift", prepare),
               patch.object(matched.lifting, "recover_planar", recover),
               patch.object(self.param, "violation", validate)):
-            for run, window in (("short", 1.25), ("long", 10.)):
+            for run, window in (("short", 1.25), ("long", 2.), ("long", 2.005), ("long", 10.)):
                 polished.clear()
                 for method in matched.METHODS:
                     self.now = 10.
@@ -101,57 +111,95 @@ class EdgeTrustBenchmarkTests(unittest.TestCase):
                     np.testing.assert_array_equal(used[0][1], self.start)
                     self.assertEqual({fused for _, _, fused in used}, {run == "short"})
                     self.assertAlmostEqual(budget.deadline, 10. + window)
-                    self.assertGreaterEqual(elapsed, .0009)
                     self.assertEqual(budget.best_f, self.param.objective(self.better))
                     if method == "edge-trust":
-                        self.assertAlmostEqual(elapsed, .033)
+                        expected = [10. + fraction * window - matched.FINAL_RESERVE_S
+                                    for _, fraction in edge_trust_continuation.SCHEDULE]
+                        np.testing.assert_allclose([cutoff for cutoff, _, _ in used], expected, rtol=0., atol=1e-12)
+                        self.assertAlmostEqual(elapsed, .063)
                         self.assertAlmostEqual(report["trust_s"], .03)
                     else:
-                        self.assertAlmostEqual(elapsed, .001)
-        self.assertEqual(len(lift_calls), 2)
+                        self.assertAlmostEqual(used[0][0], budget.deadline - matched.FINAL_RESERVE_S)
+                        self.assertAlmostEqual(elapsed, .031)
+        self.assertEqual(len(lift_calls), 4)
         np.testing.assert_array_equal(incumbent[0], self.start)
+
+    def test_ineligible_group_or_expired_dispatch_starts_no_escape(self):
+        incumbent = (self.start, self.param.objective(self.start))
+
+        def dispatch(_seed):
+            self.now += 2.
+
+        with (patch.object(matched.np.random, "seed", side_effect=dispatch) as reseed,
+              patch.object(matched.lifting, "finish_planar_escape") as finish,
+              patch.object(matched.lifting, "finish_lifting") as lift,
+              patch.object(matched, "edge_trust_continuation") as trust):
+            for window, eligible, runtime, status in ((1.995, False, 0., "insufficient-time"),
+                                                      (2., True, 2., "setup-cutoff")):
+                for method in matched.METHODS:
+                    with self.subTest(window=window, method=method):
+                        self.now = 10.
+                        budget, report, elapsed = matched.run_arm(self.model, incumbent, window, method,
+                                                                  run="long", eligible=eligible)
+                        self.assertEqual(budget.deadline, 10. + window)
+                        self.assertEqual(elapsed, runtime)
+                        self.assertEqual(report["status"], status)
+                        np.testing.assert_array_equal(budget.best_x, self.start)
+        self.assertEqual(reseed.call_count, len(matched.METHODS))
+        finish.assert_not_called()
+        lift.assert_not_called()
+        trust.assert_not_called()
 
     def test_benchmark_captures_once_per_group_and_archives_the_matched_starts(self):
         captures, arms = [], []
         before = self.param.objective(self.start)
+        windows = iter((1.25, 1.995, 2., 2.005))
 
         def capture(_param, run):
-            self.now = 3. if run == "short" else 8.5
             budget = Budget(self.model, matched.LIMITS[run], t0=0., incumbent=(self.start, before))
+            self.now = budget.deadline - next(windows)
             captures.append(run)
             return budget.best_x, budget
 
-        def arm(model, incumbent, window, method, *, run):
-            arms.append((incumbent, window, method, run))
+        def arm(model, incumbent, window, method, *, run, eligible, seed):
+            arms.append((incumbent, window, method, run, eligible, seed))
             result = Budget(model, window, frac=1., incumbent=incumbent)
-            return result, {"status": "kept-incumbent"}, .1
+            self.now += .02
+            return result, {"status": "kept-incumbent" if eligible else "insufficient-time"}, .02
 
+        groups = [*matched.trial_groups(("B_1",), ("short",), 1), *matched.trial_groups(("B_1",), ("long",), 3)]
         with (tempfile.TemporaryDirectory() as directory,
               patch.object(matched.problem, "load", return_value=self.param),
               patch.object(matched, "capture_upstream", capture),
               patch.object(matched, "run_arm", arm),
               patch("builtins.print")):
             output = Path(directory) / "results"
-            groups = matched.trial_groups(("B_1",), ("short", "long"), 1)
             matched.benchmark(groups, output, {"git_commit": "test", "git_dirty": False})
             with (output / "trials.csv").open(encoding="utf-8", newline="") as stream:
                 rows = list(csv.DictReader(stream))
             with (output / "stages.jsonl").open(encoding="utf-8") as stream:
                 stages = [json.loads(line) for line in stream]
-            for run, window in (("short", 1.25), ("long", 8.5)):
-                paired = [row for row in rows if row["run"] == run]
+            cases = (("short", 1, 1.25, True), ("long", 1, 1.995, False),
+                     ("long", 2, 2., True), ("long", 3, 2.005, True))
+            for run, repeat, window, eligible in cases:
+                paired = [row for row in rows if row["run"] == run and int(row["repeat"]) == repeat]
                 self.assertEqual(len(paired), 3)
-                self.assertEqual({float(row["escape_budget_s"]) for row in paired}, {window})
+                np.testing.assert_allclose([float(row["escape_budget_s"]) for row in paired], window)
+                self.assertEqual({row["eligible"] for row in paired}, {str(eligible)})
+                self.assertEqual({row["status"] for row in paired},
+                                 {"kept-incumbent" if eligible else "insufficient-time"})
                 self.assertEqual({float(row["objective"]) for row in paired}, {before})
                 files = {row["positions_file"] for row in paired}
                 self.assertEqual(len(files), 1)
                 with np.load(output / files.pop(), allow_pickle=False) as positions:
                     for key in ("incumbent", *matched.METHODS):
                         np.testing.assert_array_equal(positions[key], self.start)
-        self.assertEqual(captures, ["short", "long"])
-        self.assertEqual(len(stages), 6)
-        for group in (arms[:3], arms[3:]):
-            self.assertEqual([call[2] for call in group], list(matched.METHODS))
+        self.assertEqual(captures, ["short", "long", "long", "long"])
+        self.assertEqual(len(stages), 12)
+        for index, ((_, methods), (_, _, _, eligible)) in enumerate(zip(groups, cases, strict=True)):
+            group = arms[index * 3:(index + 1) * 3]
+            self.assertEqual([call[2] for call in group], list(methods))
+            self.assertEqual({call[4] for call in group}, {eligible})
             self.assertTrue(all(call[0] is group[0][0] and call[1] == group[0][1] for call in group))
 
 

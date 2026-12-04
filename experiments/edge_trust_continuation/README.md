@@ -21,7 +21,7 @@ Run continued ordinary L-BFGS-B, edge-trust continuation, and the existing singl
 | Short | Reviewed 5 s recipe with the 1.5 s reservation | Up to 1.5 s, ending by the 4.25 s internal deadline | Fused |
 | Long | Reviewed 20 s upstream recipe | Up to 10 s, ending by the 17 s internal deadline | Separate objective and gradient |
 
-Upstream validation counts toward the shared handoff time. For the short and long cases, all three arms inherit the reviewed minimum windows of 15 ms and 2 s, respectively. Escape setup, trust computation, and candidate validation are included in each arm's runtime. The experiment keeps the existing short and long lifting allocations and uses one lift per comparison.
+Upstream validation counts toward the shared handoff time. The benchmark decides eligibility for the whole group at that handoff. A window of at least 15 ms for the short case or 2 s for the long case admits all three arms. Each arm sets an absolute deadline from its own start and the common window duration. Dispatch, random seed reset, escape setup, trust computation, and candidate validation all use that clock. The experiment keeps the existing short and long lifting allocations and uses one lift per comparison.
 
 ## Reproduce
 
@@ -40,4 +40,4 @@ run_python -m experiments.edge_trust_continuation.benchmark results/edge-trust-c
   --only B_1 C_1 D_1 --run both --repeats 3
 ```
 
-`trials.csv` records the common cap and actual escape window, the on-time flag, and the official incumbent and retained scores. Compare objectives within each `(instance, run, repeat)` group where the arms were eligible and returned within the window. `stages.jsonl` records trust and lifting diagnostics with separate surrogate and official scores. Each `positions/*.npz` contains the shared `incumbent` and the three method endpoints keyed by method name.
+`trials.csv` records the common cap, actual escape window, group eligibility, on-time flag, and official incumbent and retained scores. Compare objectives within each `(instance, run, repeat)` group where the arms were eligible and returned within the window. `stages.jsonl` records trust and lifting diagnostics with separate surrogate and official scores. Each `positions/*.npz` contains the shared `incumbent` and the three method endpoints keyed by method name.

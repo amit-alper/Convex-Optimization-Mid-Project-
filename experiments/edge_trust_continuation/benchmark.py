@@ -29,7 +29,7 @@ ESCAPE_CAPS = {"short": short.ESCAPE_BUDGET_S, "long": lifting.LIFT_CAP_S}
 MIN_WINDOWS = {"short": FINAL_RESERVE_S, "long": lifting.MIN_REMAINING_S}
 PLAN_FIELDS = ("instance", "run", "repeat", "seed", "budget_s", "escape_cap_s", "fused", "order", "method")
 TRIAL_FIELDS = (
-    *PLAN_FIELDS, "positions_file", "upstream_s", "upstream_tag", "escape_budget_s", "runtime_s", "on_time",
+    *PLAN_FIELDS, "positions_file", "upstream_s", "upstream_tag", "escape_budget_s", "eligible", "runtime_s", "on_time",
     "feasible", "status", "incumbent_objective", "objective", "gain_pct", "trust_s", "trust_status",
     "git_commit", "git_dirty",
 )
@@ -51,32 +51,37 @@ def capture_upstream(param, run):
     return upstream.run(param, LIMITS[run])
 
 
-def run_arm(model, incumbent, window_s, method, *, run):
-    """Start a fresh clock with the shared window and a copy of the validated incumbent."""
+def run_arm(model, incumbent, window_s, method, *, run, eligible=None, seed=SEED):
+    """Apply the group's decision on a deadline set before any arm setup."""
+    started = perf_counter()
     if method not in METHODS:
         raise ValueError(f"unknown escape method {method}")
-    started = perf_counter()
     budget = Budget(model, window_s, frac=1., t0=started, incumbent=incumbent)
-    report = {}
-    minimum = MIN_WINDOWS[run]
-    fused = run == "short"
-    polish = partial(lbfgsb, fused=fused)
-    try:
-        if window_s < minimum:
-            report["status"] = "insufficient-time"
-        elif method == "lbfgsb":
-            def escape(planar, local, _deadline, _report):
-                polish(planar, local.best_x, local)
-                return True
+    if eligible is None:
+        eligible = window_s >= MIN_WINDOWS[run]
+    if not eligible:
+        return budget, {"status": "insufficient-time"}, perf_counter() - started
 
-            lifting.finish_planar_escape(model, budget, report, escape, cap_s=window_s,
-                                        min_remaining_s=minimum, tag=method)
+    report = {}
+    try:
+        np.random.seed(seed)
+        fused = run == "short"
+        if budget.expired(margin=FINAL_RESERVE_S):
+            report["status"] = "setup-cutoff"
         elif method == "edge-trust":
             edge_trust_continuation(budget, report, fused=fused)
-        elif run == "short":
-            short.finish_short_lifting(model, budget, report, polish=polish)
         else:
-            lifting.finish_lifting(model, budget, report, polish=polish)
+            polish = partial(lbfgsb, fused=fused)
+            if method == "lbfgsb":
+                def escape(planar, local, _deadline, _report):
+                    polish(planar, local.best_x, local)
+                    return True
+
+                lifting.finish_planar_escape(model, budget, report, escape, tag=method,
+                                            cap_s=None, min_remaining_s=None)
+            else:
+                finish = short.finish_short_lifting if fused else lifting.finish_lifting
+                finish(model, budget, report, polish=polish, cap_s=None, min_remaining_s=None)
     except Exception as error:
         report.update(status="escape-error", error=f"{type(error).__name__}: {error}")
     return budget, report, perf_counter() - started
@@ -104,23 +109,26 @@ def benchmark(groups, output, checkout):
             handoff = perf_counter()
             upstream_s = handoff - captured.t0
             window = max(0., min(group["escape_cap_s"], captured.deadline - handoff))
+            eligible = window >= MIN_WINDOWS[run]
             incumbent = (x, score)
             archive = Path("positions") / f"{name}-{run}-{repeat:02d}.npz"
             positions = {"incumbent": x}
             for order, method in enumerate(methods, 1):
-                np.random.seed(seed)
-                budget, report, elapsed = run_arm(captured.model, incumbent, window, method, run=run)
+                budget, report, elapsed = run_arm(captured.model, incumbent, window, method, run=run,
+                                                  eligible=eligible, seed=seed)
                 positions[method] = budget.best_x
                 # The start and all replacements have already passed their validation on the clock.
                 value = budget.best_f
                 row = dict(**group, **checkout, order=order, method=method, positions_file=str(archive),
                            upstream_s=upstream_s, upstream_tag=captured.best_tag, escape_budget_s=window,
-                           runtime_s=elapsed, on_time=elapsed <= window, feasible=True, status=report["status"],
+                           eligible=eligible, runtime_s=elapsed, on_time=elapsed <= window, feasible=True,
+                           status=report["status"],
                            incumbent_objective=score, objective=value,
                            gain_pct=100 * (score - value) / score if score > 0. else None,
                            trust_s=report.get("trust_s"), trust_status=report.get("trust_status"))
                 writer.writerow(row)
-                stages.write(json.dumps({**group, "method": method, "report": report}, default=np.generic.item) + "\n")
+                stages.write(json.dumps({**group, "method": method, "escape_budget_s": window,
+                                         "eligible": eligible, "report": report}, default=np.generic.item) + "\n")
             np.savez_compressed(output / archive, **positions)
             stream.flush()
             stages.flush()

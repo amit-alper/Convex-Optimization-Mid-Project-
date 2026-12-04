@@ -14,19 +14,26 @@ MIN_REMAINING_S = 2.0
 
 
 def finish_planar_escape(model, budget, report, escape, *, cap_s, min_remaining_s, tag):
-    """Time an escape from the upstream incumbent and validate its best planar offer."""
+    """Time an escape from the upstream incumbent and validate its best planar offer.
+
+    Use cap_s=None to inherit the budget deadline and min_remaining_s=None when
+    the caller has already checked eligibility.
+    """
     started = perf_counter()
     remaining = budget.deadline - started
     report.update(entry_s=started - budget.t0, remaining_s=remaining)
-    if remaining < min_remaining_s:
+    if min_remaining_s is not None and remaining < min_remaining_s:
         report["status"] = "insufficient-time"
         return
 
-    cap = min(budget.deadline, started + cap_s)
+    cap = budget.deadline if cap_s is None else min(budget.deadline, started + cap_s)
     deadline = cap - FINAL_RESERVE_S
     report["cap_s"] = cap - started
     incumbent = budget.best_x
     try:
+        if started >= deadline:
+            report["status"] = "setup-cutoff"
+            return
         planar = PlanarModel(model.param)
         scored = score_before(planar.objective, incumbent, deadline)
         if scored is None:
