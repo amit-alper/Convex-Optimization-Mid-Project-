@@ -1,0 +1,10 @@
+Source 8edaea8142d9bb82141c0af0b8c75d37b977f1a3 with a clean checkout in all 54 rows
+Reviewed order and budgets reproduced in 18 matched groups
+Exact course rescoring and zero raw violation for 3 incumbents and 54 returns
+On-time arms 54/54, minimum escape margin 0.018499525 s
+Arm statuses {'improved': 54}
+Measured nominal curvature cap overruns 8/54, maximum 0.017483299 s
+short both ranked six 3/9
+short mixed-arm seed sources {'original': 9}
+long both ranked six 9/9
+long mixed-arm seed sources {'trust': 3, 'original': 6}
