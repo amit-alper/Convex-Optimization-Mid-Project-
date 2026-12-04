@@ -1,4 +1,4 @@
-"""Use graph trust to propose height seeds for the original lifting objective."""
+"""Select height seeds from matched pools for the original lifting objective."""
 
 from dataclasses import replace
 from functools import partial
@@ -9,7 +9,7 @@ import numpy as np
 from core.trust import edge_trust
 
 from .dimension_lifting import (
-    DeadlineReached, at_height, grounded_height_hessian, prepare_lift, score_before,
+    MODE_COUNT, at_height, grounded_height_hessian, prepare_lift, score_before,
     seed_peak, smallest_modes, unit_peak_direction, verify_modes,
 )
 
@@ -56,46 +56,41 @@ def score_seed_at_peak(param, x, mode, peak, deadline):
     return (seed, scored[0]) if scored is not None else None
 
 
-def _best_seed_at_peak(param, x, modes, peak, deadline, ceiling):
+def propose_pool_seed(model, x, start_score, hessian, modes, deadline, report, *, include_trust=False):
+    """Rank every verified candidate at one peak using the original lifted objective."""
+    report.update(original_candidates=len(modes), trust_candidates=0, trust_verified_modes=0,
+                  seed_evaluations=0, seed_selection_stop="curvature deadline")
+    candidates = [("original", mode) for mode in modes]
+    if include_trust:
+        started = perf_counter()
+        try:
+            trusted = trust_modes(model, x, start_score, hessian, deadline, report)
+            candidates.extend(("trust", mode) for mode in trusted)
+        except Exception as error:
+            report.update(trust_stop="trust proposal error", trust_error=f"{type(error).__name__}: {error}")
+        finally:
+            report["trust_analysis_s"] = perf_counter() - started
+
+    if perf_counter() >= deadline:
+        return None
+    param = model.param
+    peak = seed_peak(param)
     best = None
-    for mode in modes:
+    ceiling = start_score
+    for source, mode in candidates:
         if not mode.verified:
             continue
         scored = score_seed_at_peak(param, x, mode, peak, deadline)
         if scored is None:
-            raise DeadlineReached
+            return None
         seed, value = scored
+        report["seed_evaluations"] += 1
         if np.isfinite(value) and value < ceiling:
-            best = seed, value
+            best = seed, value, source
             ceiling = value
+    report["seed_selection_stop"] = "selected" if best is not None else "no downhill finite seed"
     return best
 
 
-def propose_trust_seed(model, x, start_score, hessian, modes, deadline, report):
-    """Use a trust seed only if it beats the incumbent and original seeds at the same peak."""
-    started = perf_counter()
-    try:
-        trusted = trust_modes(model, x, start_score, hessian, deadline, report)
-        if not any(mode.verified for mode in trusted):
-            report["trust_seed_stop"] = "no verified trust mode"
-            return None
-        if perf_counter() >= deadline:
-            raise DeadlineReached
-        param = model.param
-        peak = seed_peak(param)
-        baseline = _best_seed_at_peak(param, x, modes, peak, deadline, start_score)
-        score = start_score if baseline is None else baseline[1]
-        proposal = _best_seed_at_peak(param, x, trusted, peak, deadline, score)
-        report["trust_seed_stop"] = "selected" if proposal is not None else "no better finite seed"
-        return proposal
-    except DeadlineReached:
-        report["trust_seed_stop"] = "curvature deadline"
-        return None
-    except Exception as error:
-        report.update(trust_seed_stop="trust proposal error", trust_error=f"{type(error).__name__}: {error}")
-        return None
-    finally:
-        report["trust_analysis_s"] = perf_counter() - started
-
-
-prepare_trust_guided_lift = partial(prepare_lift, propose_seed=propose_trust_seed)
+prepare_six_unweighted_lift = partial(prepare_lift, mode_count=2 * MODE_COUNT, propose_seed=propose_pool_seed)
+prepare_trust_guided_lift = partial(prepare_lift, propose_seed=partial(propose_pool_seed, include_trust=True))

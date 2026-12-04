@@ -1,4 +1,4 @@
-"""Screen saved height directions or compare paired lifting escapes."""
+"""Screen saved height directions or compare matched lifting escapes."""
 
 import argparse
 import csv
@@ -15,14 +15,21 @@ import problem
 from core.budget import Budget
 from core.derivatives import Model
 from optimizers import dimension_lifting as height
-from optimizers.trust_guided_lifting import prepare_trust_guided_lift, score_seed_at_peak, trust_modes
+from optimizers.trust_guided_lifting import (
+    prepare_six_unweighted_lift, prepare_trust_guided_lift, score_seed_at_peak, trust_modes,
+)
 from pipelines.benchmark import SEED, git_metadata
 from pipelines.paths import COURSE
 
 
 INSTANCES = ("B_1", "C_1", "D_1")
 INCUMBENTS = Path(__file__).resolve().with_name("incumbents")
-METHODS = ("original", "trust-guided")
+PREPARERS = {
+    "original": None,
+    "six-unweighted": prepare_six_unweighted_lift,
+    "trust-guided": prepare_trust_guided_lift,
+}
+METHODS = tuple(PREPARERS)
 WINDOWS = {"short": short.ESCAPE_BUDGET_S, "long": lifting.LIFT_CAP_S}
 PEAK_FRACTIONS = (1., .5, .25)
 SCREEN_FIELDS = (
@@ -31,10 +38,14 @@ SCREEN_FIELDS = (
     "lifted_objective", "descent", "gain_pct",
 )
 PLAN_FIELDS = ("instance", "run", "repeat", "seed", "order", "method", "escape_budget_s", "fused")
+METRIC_FIELDS = (
+    "lift_seed_objective", "lift_objective", "curvature_s", "original_candidates", "verified_modes",
+    "trust_s", "trust_analysis_s", "trust_candidates", "trust_verified_modes",
+    "seed_evaluations", "seed_selection_stop",
+)
 TRIAL_FIELDS = (
     *PLAN_FIELDS, "runtime_s", "on_time", "status", "incumbent_objective", "retained_objective", "gain_pct",
-    "seed_source", "lift_seed_objective", "lift_objective", "curvature_s", "trust_s", "trust_analysis_s",
-    "trust_candidates", "trust_verified_modes", "trust_seed_stop", "positions_file", "git_commit", "git_dirty",
+    "seed_source", *METRIC_FIELDS, "positions_file", "git_commit", "git_dirty",
 )
 
 
@@ -76,7 +87,8 @@ def trial_plan(names, runs, repeats):
     for index, name in enumerate(names):
         for run in runs:
             for repeat in range(1, repeats + 1):
-                methods = METHODS if (index + repeat) % 2 else METHODS[::-1]
+                offset = (index + repeat - 1) % len(METHODS)
+                methods = METHODS[offset:] + METHODS[:offset]
                 for order, method in enumerate(methods, 1):
                     yield dict(instance=name, run=run, repeat=repeat, seed=SEED, order=order, method=method,
                                escape_budget_s=WINDOWS[run], fused=run == "short")
@@ -87,9 +99,10 @@ def run_arm(model, x, score, trial):
     started = perf_counter()
     budget = Budget(model, trial["escape_budget_s"], frac=1., t0=started, incumbent=(x, score))
     report = {}
-    prepare = prepare_trust_guided_lift if trial["method"] == "trust-guided" else None
+    prepare = PREPARERS[trial["method"]]
     finish = short.finish_short_lifting if trial["run"] == "short" else lifting.finish_lifting
     try:
+        np.random.seed(trial.get("seed", SEED))
         finish(model, budget, report, prepare=prepare)
     except Exception as error:
         report.update(status="escape-error", error=f"{type(error).__name__}: {error}")
@@ -108,16 +121,12 @@ def benchmark(cases, plan, output):
         writer.writeheader()
         for trial in plan:
             name, run, repeat, method = (trial[key] for key in ("instance", "run", "repeat", "method"))
-            np.random.seed(trial["seed"])
             model, x, score = cases[name]
             budget, report, elapsed = run_arm(model, x, score, trial)
             retained = budget.best_f
             archive = Path("positions") / f"{name}-{run}-{repeat:02d}-{method}.npz"
             np.savez_compressed(output / archive, x=budget.best_x, objective=retained)
-            metrics = {key: report.get(key) for key in (
-                "lift_seed_objective", "lift_objective", "curvature_s", "trust_s", "trust_analysis_s",
-                "trust_candidates", "trust_verified_modes", "trust_seed_stop",
-            )}
+            metrics = {key: report.get(key) for key in METRIC_FIELDS}
             seed_source = report.get("seed_source", "original" if report.get("lift_seed_objective") is not None else None)
             writer.writerow(dict(**trial, **checkout, **metrics, runtime_s=elapsed,
                                  on_time=elapsed <= trial["escape_budget_s"], status=report["status"],
@@ -137,7 +146,7 @@ def main():
     parser.add_argument("--incumbents", type=Path, default=INCUMBENTS)
     parser.add_argument("--only", nargs="+", choices=INSTANCES, default=INSTANCES)
     parser.add_argument("--run", choices=("short", "long", "both"), default="both")
-    parser.add_argument("--repeats", type=int, default=2)
+    parser.add_argument("--repeats", type=int, default=len(METHODS))
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be at least 1")

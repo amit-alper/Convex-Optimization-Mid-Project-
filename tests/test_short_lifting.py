@@ -61,10 +61,10 @@ class ShortLiftingTests(unittest.TestCase):
             self.now = 2.75
             return np.zeros_like(self.start)
 
-        def curvature(hessian, deadline):
+        def curvature(hessian, deadline, *, count):
             self.assertAlmostEqual(deadline, 2.85)
             self.now = 2.80
-            return smallest_modes(hessian, deadline)
+            return smallest_modes(hessian, deadline, count=count)
 
         def optimize(_model, seed, value, deadline, *, height_limit=None):
             limits.append(deadline)

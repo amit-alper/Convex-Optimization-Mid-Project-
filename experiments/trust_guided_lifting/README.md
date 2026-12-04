@@ -2,7 +2,7 @@
 
 At a feasible planar incumbent, form the original grounded height Hessian `H = B.T @ diag(c) @ B / m` and the proposal Hessian `H_trust = B.T @ diag(t * c) @ B / m`. Here `B` contains the free-node columns of the measured-edge incidence matrix, `c` contains the original height-curvature coefficients, and `t = edge_trust(param)` uses the fixed graph-only ensemble. Anchors stay at zero height. The weighted matrix uses the same treatment of coincident edges as the original.
 
-Both Hessians propose their three lowest algebraic modes. Evaluate each mode's Rayleigh quotient on `H` and use the reviewed centered finite differences of the original lifted objective to verify negative curvature. A seed must also lower the original lifted objective at finite height. Directions are scaled to the same maximum absolute height in each comparison.
+Evaluate each mode's Rayleigh quotient on `H` and use the reviewed centered finite differences of the original lifted objective to verify negative curvature. A seed must also lower the original lifted objective at finite height. Directions are scaled to the same maximum absolute height in each comparison.
 
 ## Fixed-work screen
 
@@ -20,14 +20,22 @@ All 18 directions passed the original curvature verification. At full peak, one 
 
 ## Matched lifting and recovery
 
-Both arms start from the same saved incumbent. The original arm uses the reviewed single lift. The treatment verifies the original modes first, then computes graph trust and analyzes the weighted Hessian within the same curvature cutoff. It selects a trust seed only if a completed comparison at `h0` beats the incumbent and every eligible original seed at that height. Otherwise it uses the original direction selection and height backtracking. All accepted seeds use the existing unweighted 3D optimizer, gradual height continuation, and timed course validation of the retained planar point.
+All three arms start from the same saved incumbent and receive the same escape budget.
+
+| Arm | Requested directions | Seed rule |
+| --- | --- | --- |
+| `original` | Three unweighted modes | Reviewed first verified mode with height backtracking |
+| `six-unweighted` | Six unweighted modes from one eigensolve | Lowest verified downhill course score at `h0` |
+| `trust-guided` | Three unweighted modes and three trust-weighted modes | Lowest verified downhill course score at `h0` |
+
+The two six-candidate arms use the same original curvature checks and the same finite-height selector. The selector scores every verified candidate at `h0` and chooses the lowest original lifted objective that improves on the common incumbent. Exact ties retain the first candidate in pool order, with unweighted modes considered first. If there is no downhill seed at `h0` or a score misses the curvature cutoff, both arms fall back to height backtracking from their first verified unweighted mode. All accepted seeds use the existing unweighted 3D optimizer, gradual height continuation, and timed course validation of the retained planar point.
 
 | Escape window | Curvature cap | Share of post-curvature work for the initial 3D solve | Planar recovery |
 | --- | ---: | ---: | --- |
 | 1.5 s | 0.10 s | 45% | Fused L-BFGS-B |
 | 10 s | 2 s | 65% | Separate objective and gradient L-BFGS-B |
 
-Trust computation, the additional eigensolve, and matched seed checks consume the treatment's curvature window and count toward its escape runtime. If the extra work reaches the cutoff, the already screened original directions remain available on the remaining clock. Each matched pair uses seed 0 and a fresh clock per arm. Two repeats reverse the order. `trials.csv` records the selected source, escape runtime, and official retained score. `stages.jsonl` records the lifting and recovery details, and the NPZ files save the returned planar coordinates and scores.
+Every eigensolve, trust computation, verification, and seed check consumes its arm's curvature window and counts toward its escape runtime. The two candidate sources may complete different numbers of modes within the cutoff. Each matched group uses seed 0 and a fresh clock per arm. Three repeats rotate the order so each arm runs once in each position. `trials.csv` records actual candidate and seed evaluation counts for the six-candidate arms, the selected source, escape runtime, and official retained score. `stages.jsonl` records the lifting and recovery details, and the NPZ files save the returned planar coordinates and scores.
 
 ## Reproduce
 
@@ -40,9 +48,9 @@ run_python -m experiments.trust_guided_lifting.benchmark screen results/trust-gu
 run_python -m experiments.trust_guided_lifting.benchmark plan
 ```
 
-After approval to measure, run the paired trials with a new output directory.
+After approval to measure, run the matched trials with a new output directory.
 
 ```bash
 run_python -m experiments.trust_guided_lifting.benchmark timed results/trust-guided-lifting \
-  --run both --repeats 2
+  --run both --repeats 3
 ```

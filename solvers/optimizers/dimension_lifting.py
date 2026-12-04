@@ -259,11 +259,12 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
 
 
 def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
-                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE, snapshot=None, propose_seed=None):
+                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE, snapshot=None,
+                 mode_count=MODE_COUNT, propose_seed=None):
     """Probe curvature, then seed and optimize the lift on the remaining clock.
 
     A seed proposer receives the original Hessian and screened modes. It can supply
-    a seed and its course score validated by the curvature deadline.
+    a seed, its course score validated by the curvature deadline, and its source.
     """
     param = model.param
     started = perf_counter()
@@ -272,7 +273,7 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
         summary.update(curvature_stop="curvature deadline", lift_stop="work deadline")
         return [], None
     hessian = grounded_height_hessian(model, x)
-    modes, status = smallest_modes(hessian, curvature_deadline)
+    modes, status = smallest_modes(hessian, curvature_deadline, count=mode_count)
     verify_modes(param, x, start_score, hessian, modes, curvature_deadline)
     proposal = None
     if propose_seed is not None:
@@ -290,13 +291,17 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
         summary["lift_stop"] = "work deadline"
         return modes, None
     lift_deadline = started + lift_share * (deadline - started)
-    seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline) if proposal is None else proposal
+    if proposal is None:
+        seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline)
+        source = "original"
+    else:
+        seed, seed_score, source = proposal
     summary["lift_seed_objective"] = seed_score
     if seed is None:
         summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
         return modes, None
     if propose_seed is not None:
-        summary["seed_source"] = "original" if proposal is None else "trust"
+        summary["seed_source"] = source
     optimize = optimize_lifted if optimize is None else optimize
     if snapshot is not None:
         lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline,
