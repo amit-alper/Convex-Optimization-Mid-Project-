@@ -31,6 +31,8 @@ from optimizers.weighted_lm import weighted_lm
 
 
 BB_PGD_TAG = "polish pgd"
+WARMUP_STAGE = "warmup (squared)"
+GNC_STAGE = "gnc"
 
 
 CONFIG = {
@@ -57,21 +59,28 @@ def choose_start(model, budget, cfg=CONFIG):
     return hop_mds_start(param, deadline=budget.deadline)
 
 
+def gnc_step(model, local, cfg=CONFIG, *, wrap_rule=None):
+    """Use the reviewed continuation settings with an optional IRLS rule wrapper."""
+    c = cfg["c_mult"] * model.param.delta
+
+    def run(m, x, budget):
+        return gnc(m, x, budget, c, mu_factor=cfg["mu_factor"], mu_factor_min=cfg["mu_factor_min"],
+                   inner_iters=cfg["inner_iters"], final_iters=cfg["final_iters"],
+                   time_share=cfg["gnc_time_share"], local=local, return_weights=False,
+                   wrap_rule=wrap_rule)[0]
+
+    return run
+
+
 def recipe(model, max_time, cfg=CONFIG, *, final_polish=None):
     """Build the recipe, optionally using a (name, step) pair for its final polish."""
     local = partial(weighted_lm, linear=cfg["linear"])
     graded = w_for_loss(model.param.loss, model.param.delta)
     steps = []
     if model.param.loss == "huber":
-        c = cfg["c_mult"] * model.param.delta
-        steps.append(("warmup (squared)", lambda m, x, b: local(m, x, w_squared(), b,
-                                                                max_iters=cfg["warmup_iters"], tag="warmup")))
-        steps.append(("gnc", lambda m, x, b: gnc(m, x, b, c, mu_factor=cfg["mu_factor"],
-                                                 mu_factor_min=cfg["mu_factor_min"],
-                                                 inner_iters=cfg["inner_iters"],
-                                                 final_iters=cfg["final_iters"],
-                                                 time_share=cfg["gnc_time_share"], local=local,
-                                                 return_weights=False)[0]))
+        steps.append((WARMUP_STAGE, lambda m, x, b: local(m, x, w_squared(), b,
+                                                         max_iters=cfg["warmup_iters"], tag="warmup")))
+        steps.append((GNC_STAGE, gnc_step(model, local, cfg)))
     steps.append(("polish lm", lambda m, x, b: local(m, x, graded, b.share(cfg["polish_lm_share"]),
                                                     max_iters=10**9, rtol=cfg["polish_lm_rtol"],
                                                     tag="polish lm")))

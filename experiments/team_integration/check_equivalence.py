@@ -22,6 +22,7 @@ CASES = (
     ("B_1", 20, False),
     ("D_1", 20, True),
 )
+EARLY_CASES = tuple((instance, budget, True) for instance in ("B_1", "C_1", "D_1") for budget in (5, 20))
 
 
 def main():
@@ -31,8 +32,12 @@ def main():
     initializer = parser.add_mutually_exclusive_group()
     initializer.add_argument("--pass-through", action="store_true", help="disable trust in the initializer entry point")
     initializer.add_argument("--trust-initializer", action="store_true", help="enable the archived initializer")
-    parser.add_argument("--only", nargs="+", choices=sorted({name for name, _, _ in CASES}))
+    parser.add_argument("--early-pilot", action="store_true", help="check B_1, C_1 and D_1 at both limits")
+    parser.add_argument("--only", nargs="+")
     args = parser.parse_args()
+    cases = EARLY_CASES if args.early_pilot else CASES
+    if args.only and not set(args.only) <= {name for name, _, _ in cases}:
+        parser.error("--only must select instances in the chosen case set")
     checkout = args.checkout.resolve()
     course = checkout / "course_package"
     solvers = checkout / "solvers"
@@ -53,7 +58,7 @@ def main():
     options = {"trust_initializer": False} if args.pass_through else {}
     if args.trust_initializer:
         options["trust_initializer"] = True
-    for name, limit, repeat in CASES:
+    for name, limit, repeat in cases:
         if args.only and name not in args.only:
             continue
         param = problem.load(course / "public" / f"{name}.npz")

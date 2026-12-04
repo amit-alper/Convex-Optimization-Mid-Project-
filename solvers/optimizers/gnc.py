@@ -30,10 +30,13 @@ C_MULT = 2.0      # default cutoff of run_gnc: c = C_MULT * delta
 
 
 def gnc(model, x, budget, c, mu_factor=1.4, inner_iters=3, final_iters=20, mu_max=1e4, time_share=0.6,
-        local=weighted_lm, tag="gnc", mu_factor_min=None, *, return_weights=True):
+        local=weighted_lm, tag="gnc", mu_factor_min=None, *, return_weights=True,
+        wrap_rule=None, observe_round=None):
     """Run the time-aware schedule; omit final diagnostic weights with return_weights=False.
 
     mu_factor_min allows the schedule to slow down when rounds are cheap.
+    wrap_rule(rule, mu, initial_mu) can modify continuation weights above mu=1.
+    observe_round(x, mu, initial_mu, sub, final=...) receives the completed local output.
     """
     x = project(x, model.param)
     if budget.expired() and not return_weights:
@@ -42,11 +45,19 @@ def gnc(model, x, budget, c, mu_factor=1.4, inner_iters=3, final_iters=20, mu_ma
     if budget.expired():
         return x, w_geman_mcclure(1.0, c)(r) if return_weights else None
     mu = float(np.clip(2.0 * np.max(r * r) / (c * c), 1.0, mu_max))
+    initial_mu = mu
     sub = budget.share(time_share)                   # GNC, final stage included, ends by sub.deadline
     t_end = sub.deadline - 0.15 * sub.remaining()    # leave ~15% of the share for the final stage
     factor, rounds, t_start = mu_factor, 0, perf_counter()
     while not sub.expired():
-        x = local(model, x, w_geman_mcclure(mu, c), sub, max_iters=inner_iters, tag=f"{tag} mu={mu:.3g}")
+        rule = w_geman_mcclure(mu, c)
+        if wrap_rule is not None and mu > 1.0:
+            rule = wrap_rule(rule, mu, initial_mu)
+            if sub.expired():
+                break
+        x = local(model, x, rule, sub, max_iters=inner_iters, tag=f"{tag} mu={mu:.3g}")
+        if observe_round is not None:
+            observe_round(x, mu, initial_mu, sub, final=False)
         rounds += 1
         if mu <= 1.0:
             break
@@ -59,6 +70,8 @@ def gnc(model, x, budget, c, mu_factor=1.4, inner_iters=3, final_iters=20, mu_ma
         mu = max(1.0, mu / factor)
     if not sub.expired():
         x = local(model, x, w_geman_mcclure(1.0, c), sub, max_iters=final_iters, tag=f"{tag} mu=1")
+        if observe_round is not None:
+            observe_round(x, 1.0, initial_mu, sub, final=True)
     final_weights = w_geman_mcclure(1.0, c)(model.residuals(x)) if return_weights else None
     return x, final_weights
 

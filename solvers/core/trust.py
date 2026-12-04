@@ -44,6 +44,11 @@ def edge_scores(param, x=None, *, names=None, context=None):
 def edge_trust(param, x=None, *, names=None, floor=WEIGHT_FLOOR, power=WEIGHT_POWER, context=None):
     """Trust weight per edge in [floor, 1]: floor + (1 - floor) * (1 - score) ** power."""
     scores = edge_scores(param, x, names=names, context=context)
+    return trust_from_scores(scores, floor=floor, power=power)
+
+
+def trust_from_scores(scores, *, floor=WEIGHT_FLOOR, power=WEIGHT_POWER):
+    """Map an existing ensemble score to edge weights."""
     return floor + (1.0 - floor) * (1.0 - scores) ** power
 
 

@@ -36,9 +36,9 @@ STAGE_FIELDS = (
 )
 
 
-def trial_plan(limits, *, reverse=False):
-    arms = ARMS[::-1] if reverse else ARMS
-    for instance in INSTANCES:
+def trial_plan(limits, *, instances=INSTANCES, arms=ARMS, reverse=False):
+    arms = arms[::-1] if reverse else arms
+    for instance in instances:
         for run in ("short", "long"):
             for order, (arm, solver) in enumerate(arms, 1):
                 yield dict(instance=instance, run=run, budget_s=limits[run], order=order,
@@ -71,18 +71,18 @@ def stage_metrics(budget):
     return metrics
 
 
-def run_stages(solver, param, limit):
-    """Measure a diagnostic run with stage recording disabled inside the solver."""
+def run_stages(solver, param, limit, *, record=None):
+    """Measure a diagnostic run using the requested recorder."""
     started = perf_counter()
     try:
-        x, budget = solver.run(param, limit)
+        x, budget = solver.run(param, limit, record=record)
     except Exception as error:
         return dict(x=None, time=perf_counter() - started, status="error", error=str(error)), None
     elapsed = perf_counter() - started
     return dict(x=x, time=elapsed, status="ok" if elapsed <= limit else "late", error=""), budget
 
 
-def benchmark(plan, mode, output, checkout):
+def benchmark(plan, mode, output, checkout, *, stage_runner=None):
     sys.path.insert(0, str(COURSE))
     from common import runner
     os.environ.update(runner.SINGLE_THREAD_ENV)
@@ -107,7 +107,10 @@ def benchmark(plan, mode, output, checkout):
         else:
             module = import_module(solver)
             np.random.seed(seed)
-            result, budget = run_stages(module, param, limit)
+            if stage_runner is None:
+                result, budget = run_stages(module, param, limit)
+            else:
+                result, budget = stage_runner(trial, module, param, limit)
 
         objective = runner.value(problem, param, result)
         status = "invalid" if result["status"] == "ok" and objective is None else result["status"]
