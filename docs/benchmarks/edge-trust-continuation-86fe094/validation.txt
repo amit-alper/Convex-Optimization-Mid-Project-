@@ -1,0 +1,9 @@
+Source 86fe0948ac31111e714b09652456b3e107b6bda1 with a clean checkout in all 54 rows
+Reviewed order reproduced in 18 matched groups
+Exact course rescoring and zero raw violation for 18 incumbents and 54 returns
+Eligible arms 54/54
+escape_slack_s on time 54/54, minimum 0.018123321 s
+internal_slack_s on time 54/54, minimum 0.022798429 s
+course_slack_s on time 54/54, minimum 0.772798429 s
+Arm statuses {'improved': 36, 'kept-incumbent': 18}
+Trust stages by alpha and status {(0.0, 'validated'): 18, (0.5, 'validated'): 18, (1.0, 'validated'): 18}

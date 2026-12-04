@@ -1,0 +1,20 @@
+Started 2026-12-04 18:54:56 UTC
+B_1 short repeat 1: upstream 2.744s, escape cap 1.500s
+B_1 short repeat 2: upstream 2.746s, escape cap 1.500s
+B_1 short repeat 3: upstream 2.746s, escape cap 1.500s
+B_1 long repeat 1: upstream 4.714s, escape cap 10.000s
+B_1 long repeat 2: upstream 4.903s, escape cap 10.000s
+B_1 long repeat 3: upstream 4.818s, escape cap 10.000s
+C_1 short repeat 1: upstream 2.744s, escape cap 1.500s
+C_1 short repeat 2: upstream 2.745s, escape cap 1.500s
+C_1 short repeat 3: upstream 2.745s, escape cap 1.500s
+C_1 long repeat 1: upstream 6.248s, escape cap 10.000s
+C_1 long repeat 2: upstream 6.266s, escape cap 10.000s
+C_1 long repeat 3: upstream 6.449s, escape cap 10.000s
+D_1 short repeat 1: upstream 2.580s, escape cap 1.500s
+D_1 short repeat 2: upstream 2.611s, escape cap 1.500s
+D_1 short repeat 3: upstream 2.594s, escape cap 1.500s
+D_1 long repeat 1: upstream 3.765s, escape cap 10.000s
+D_1 long repeat 2: upstream 3.720s, escape cap 10.000s
+D_1 long repeat 3: upstream 3.790s, escape cap 10.000s
+Finished 2026-12-04 18:58:25 UTC
