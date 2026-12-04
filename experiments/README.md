@@ -63,4 +63,5 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 - [L-BFGS-B polishing](lbfgsb_polish/README.md), [optimization profiling](optimization_performance/README.md), and [fused edge evaluation](fused_edge_evaluation/README.md)
 - [Dimension lifting](dimension_lifting/README.md), [height continuation](lifting_continuation/README.md), and [lifting integration](lifting_integration/README.md)
 - [Short lifting](short_lifting/README.md), [repeated lifting](repeated_lifting/README.md), and [combined lifting and trajectory viewers](combined_lifting/README.md)
+- [Trust-guided height proposals](trust_guided_lifting/README.md)
 - [Archived course benchmark](../docs/benchmarks/final-4944b15/REPORT.md)

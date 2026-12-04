@@ -15,6 +15,7 @@ HEIGHT_LIMIT = 0.25
 RETURN_RESERVE_S = 0.005
 CURVATURE_CAP_S = 2.0
 LIFT_SHARE = 0.65
+MODE_COUNT = 3
 
 
 class DeadlineReached(Exception):
@@ -37,8 +38,8 @@ class HeightHessian:
     cusp_edges: np.ndarray
 
 
-def grounded_height_hessian(model, x):
-    """Return the height Hessian on free nodes for the mean course objective."""
+def grounded_height_hessian(model, x, *, edge_weights=None):
+    """Build the grounded height Hessian, optionally weighting each edge coefficient."""
     param = model.param
     length = np.linalg.norm(model.incidence @ x, axis=1)
     slope = model.loss_slope(length - param.dist)
@@ -47,6 +48,11 @@ def grounded_height_hessian(model, x):
     # A zero target at zero distance has quadratic loss near the origin.
     coefficients[coincident & (param.dist == 0)] = 1.0
     cusp_edges = param.edges[coincident & (slope != 0)]
+    if edge_weights is not None:
+        weights = np.asarray(edge_weights, dtype=float)
+        if weights.shape != coefficients.shape or not np.all(np.isfinite(weights) & (weights > 0)):
+            raise ValueError("Expected one finite positive height-curvature weight per edge")
+        coefficients *= weights
     grounded = model.incidence[:, param.free].tocsr()
     weighted = grounded.multiply((coefficients / len(param.dist))[:, None]).tocsr()
     return HeightHessian((grounded.T @ weighted).tocsr(), int(coincident.sum()), cusp_edges)
@@ -69,7 +75,7 @@ class Mode:
     verified: bool = False
 
 
-def smallest_modes(hessian, deadline, count=3):
+def smallest_modes(hessian, deadline, count=MODE_COUNT):
     matrix = hessian.matrix
     n = matrix.shape[0]
     if n == 0:
@@ -145,10 +151,17 @@ def verify_modes(param, x, start_score, hessian, modes, deadline):
                          and mode.finite_difference < 0 and best_error <= 0.10 * abs(mode.rayleigh))
 
 
+def seed_peak(param):
+    return min(0.01, 0.2 * float(np.median(param.dist)))
+
+
+def unit_peak_direction(vector):
+    return vector / vector[np.argmax(np.abs(vector))]
+
+
 def seed_height(param, x, mode, start_score, deadline):
-    vector = mode.vector
-    direction = vector / vector[np.argmax(np.abs(vector))]
-    peak = min(0.01, 0.2 * float(np.median(param.dist)))
+    direction = unit_peak_direction(mode.vector)
+    peak = seed_peak(param)
     for _ in range(16):
         if perf_counter() >= deadline:
             break
@@ -246,8 +259,12 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
 
 
 def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
-                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE, snapshot=None):
-    """Probe curvature, then use a share of the remaining window to seed and optimize the lift."""
+                 curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE, snapshot=None, propose_seed=None):
+    """Probe curvature, then seed and optimize the lift on the remaining clock.
+
+    A seed proposer receives the original Hessian and screened modes. It can supply
+    a seed and its course score validated by the curvature deadline.
+    """
     param = model.param
     started = perf_counter()
     curvature_deadline = min(started + curvature_cap_s, deadline)
@@ -257,11 +274,14 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
     hessian = grounded_height_hessian(model, x)
     modes, status = smallest_modes(hessian, curvature_deadline)
     verify_modes(param, x, start_score, hessian, modes, curvature_deadline)
+    proposal = None
+    if propose_seed is not None:
+        proposal = propose_seed(model, x, start_score, hessian, modes, curvature_deadline, summary)
     summary.update(curvature_s=perf_counter() - started, curvature_stop=status,
                    coincident=hessian.coincident, cusp_edges=len(hessian.cusp_edges),
                    verified_modes=sum(mode.verified for mode in modes))
     mode = next((mode for mode in modes if mode.verified), None)
-    if mode is None:
+    if mode is None and proposal is None:
         summary["lift_stop"] = "no verified negative mode"
         return modes, None
 
@@ -270,11 +290,13 @@ def prepare_lift(model, x, start_score, deadline, summary, *, optimize=None,
         summary["lift_stop"] = "work deadline"
         return modes, None
     lift_deadline = started + lift_share * (deadline - started)
-    seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline)
+    seed, seed_score = seed_height(param, x, mode, start_score, lift_deadline) if proposal is None else proposal
     summary["lift_seed_objective"] = seed_score
     if seed is None:
         summary.update(lift_s=perf_counter() - started, lift_stop="no downhill finite seed")
         return modes, None
+    if propose_seed is not None:
+        summary["seed_source"] = "original" if proposal is None else "trust"
     optimize = optimize_lifted if optimize is None else optimize
     if snapshot is not None:
         lifted, value, evaluations, stop = optimize(model, seed, seed_score, lift_deadline,

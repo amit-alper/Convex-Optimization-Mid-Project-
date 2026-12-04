@@ -20,8 +20,9 @@ def polish_planar(model, x, budget):
     return lbfgsb(model, x, budget, fused=True)
 
 
-def finish_short_lifting(model, budget, report, *, polish=None):
-    prepare = partial(prepare_lift, curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE)
+def finish_short_lifting(model, budget, report, *, polish=None, prepare=None):
+    prepare = partial(prepare_lift if prepare is None else prepare,
+                      curvature_cap_s=CURVATURE_CAP_S, lift_share=LIFT_SHARE)
     finish_lifting(model, budget, report, polish=polish_planar if polish is None else polish, prepare=prepare,
                    cap_s=ESCAPE_BUDGET_S, min_remaining_s=FINAL_RESERVE_S)
 
