@@ -1,4 +1,6 @@
 /.venv/
 /references/
-/results/
+/results/*
+# Experiment outputs are tracked: results/NN-name/ (see experiments/README.md)
+!/results/[0-9][0-9]-*/
 __pycache__/
