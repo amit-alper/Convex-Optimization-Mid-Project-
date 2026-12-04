@@ -11,8 +11,10 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path[:0] = [str(SOLVERS), str(COURSE)]
 import gnc_v5
+import gnc_v5_lbfgsb_huber_warmup as huber_warmup
 import gnc_v5_lbfgsb_short_lifting as short
 import gnc_v5_lbfgsb_trust_early as early
+import gnc_v5_lbfgsb_trusted_warmup as trusted_warmup
 import problem
 from core import budget as clock_budget, pipeline
 from core.derivatives import Model
@@ -120,11 +122,49 @@ class EarlyTrustRecipeTests(unittest.TestCase):
         param.loss = "squared"
         model = Model(param)
         with patch.object(trust_early, "edge_scores") as scores:
-            for selected in (False, True):
-                initialize, steps = trust_early.with_early_trust(self.build, trust_initializer=selected)(model, 5.)
+            recipes = (
+                trust_early.with_early_trust(self.build),
+                trust_early.with_early_trust(self.build, trust_initializer=True),
+                trust_early.with_early_trust(self.build, fade_gnc=False),
+                huber_warmup.with_huber_warmup(self.build),
+            )
+            for recipe in recipes:
+                initialize, steps = recipe(model, 5.)
                 self.assertIs(initialize, self.initialize)
                 self.assertIs(steps, self.steps)
         scores.assert_not_called()
+
+    def test_warmup_controls_change_only_the_five_iteration_weight_rule(self):
+        model = Model(make_instance())
+        residuals = np.linspace(-2 * model.delta, 2 * model.delta, model.n_edges)
+        scores = np.linspace(0., 1., model.n_edges)
+        huber_weights = np.ones_like(residuals)
+        outliers = np.abs(residuals) > model.delta
+        huber_weights[outliers] = model.delta / np.abs(residuals[outliers])
+
+        for trusted, expected in ((True, trust_from_scores(scores)), (False, huber_weights)):
+            with self.subTest(trusted=trusted):
+                budget = clock_budget.Budget(model, 5.)
+                x = model.param.x0
+                with (
+                    patch.object(trust_early, "edge_scores", return_value=scores) as analysis,
+                    patch.object(gnc_v5, "weighted_lm", return_value=x) as local,
+                ):
+                    recipe = (trust_early.with_early_trust(self.build, fade_gnc=False) if trusted
+                              else huber_warmup.with_huber_warmup(self.build))
+                    initialize, steps = recipe(model, 5.)
+                    self.assertIs(initialize, self.initialize)
+                    self.assertEqual(steps[1:], self.steps[1:])
+                    analysis.assert_not_called()
+                    self.assertIs(steps[0][1](model, x, budget), x)
+                self.assertEqual(analysis.call_count, int(trusted))
+                local.assert_called_once()
+                m, initial, rule, b = local.call_args.args
+                self.assertIs(m, model)
+                self.assertIs(initial, x)
+                self.assertIs(b, budget)
+                self.assertEqual(local.call_args.kwargs, dict(max_iters=5, linear="cg", tag="warmup"))
+                np.testing.assert_array_equal(rule(residuals), expected)
 
     def test_graph_scores_are_reused_for_each_initializer_and_both_early_steps(self):
         for trusted_init, noncollinear in ((False, False), (True, False), (True, True)):
@@ -227,7 +267,7 @@ class EarlyTrustRecipeTests(unittest.TestCase):
                 np.testing.assert_array_equal(x, model.param.x0)
                 self.assertEqual(budget.deadline, 2.75)
 
-    def test_short_solver_keeps_the_on_time_start_and_original_lift_reserve(self):
+    def test_short_trust_solvers_keep_the_on_time_start_and_original_lift_reserve(self):
         param = make_instance()
         start = problem.project(np.full_like(param.x0, .4), param)
 
@@ -242,18 +282,21 @@ class EarlyTrustRecipeTests(unittest.TestCase):
             self.assertAlmostEqual(budget.best_f, problem.objective(start, param))
             report["status"] = "checked"
 
-        with (
-            patch.object(pipeline, "perf_counter", lambda: self.now),
-            patch.object(gnc_v5, "choose_start", return_value=start),
-            patch.object(trust_early, "edge_scores", side_effect=score) as analysis,
-            patch.object(gnc_v5, "weighted_lm") as local,
-            patch.object(short, "finish_short_lifting", side_effect=finish),
-        ):
-            x, budget = early.run(param, 5.)
-        analysis.assert_called_once_with(param)
-        local.assert_not_called()
-        np.testing.assert_array_equal(x, start)
-        self.assertEqual(budget.lifting_report["status"], "checked")
+        for solver in (early, trusted_warmup):
+            with self.subTest(solver=solver.__name__):
+                self.now = 0.
+                with (
+                    patch.object(pipeline, "perf_counter", lambda: self.now),
+                    patch.object(gnc_v5, "choose_start", return_value=start),
+                    patch.object(trust_early, "edge_scores", side_effect=score) as analysis,
+                    patch.object(gnc_v5, "weighted_lm") as local,
+                    patch.object(short, "finish_short_lifting", side_effect=finish),
+                ):
+                    x, budget = solver.run(param, 5.)
+                analysis.assert_called_once_with(param)
+                local.assert_not_called()
+                np.testing.assert_array_equal(x, start)
+                self.assertEqual(budget.lifting_report["status"], "checked")
 
 
 if __name__ == "__main__":

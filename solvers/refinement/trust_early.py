@@ -15,7 +15,7 @@ def trust_exponent(mu, initial_mu):
     return log(mu) / log(initial_mu) if mu > 1.0 and initial_mu > 1.0 else 0.0
 
 
-def with_early_trust(build, *, trust_initializer=False):
+def with_early_trust(build, *, trust_initializer=False, fade_gnc=True):
     """Wrap the Huber recipe and share its graph analysis within this invocation."""
     def recipe(model, max_time):
         initialize, steps = build(model, max_time)
@@ -52,10 +52,9 @@ def with_early_trust(build, *, trust_initializer=False):
                 return rule
             return trusted_rule(rule, trust ** trust_exponent(mu, initial_mu))
 
-        replacements = {
-            gnc_v5.WARMUP_STAGE: warmup,
-            gnc_v5.GNC_STAGE: gnc_v5.gnc_step(model, local, cfg, wrap_rule=fade),
-        }
+        replacements = {gnc_v5.WARMUP_STAGE: warmup}
+        if fade_gnc:
+            replacements[gnc_v5.GNC_STAGE] = gnc_v5.gnc_step(model, local, cfg, wrap_rule=fade)
         has_trusted_start = trust_initializer and model.param.q == 2
         return (start if has_trusted_start else initialize,
                 [(name, replacements.get(name, step)) for name, step in steps])

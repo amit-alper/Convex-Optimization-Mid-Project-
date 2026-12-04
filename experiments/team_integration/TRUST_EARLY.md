@@ -61,3 +61,5 @@ taskset -c "$trial_cpu" "$trial_python" -B -m experiments.team_integration.bench
 The official scores, runtimes, and feasibility are in `course.csv`. The separate diagnostic pass writes `stages.csv` and one JSON and NPZ pair per arm, instance, and budget in `geometry/`. It captures coordinates at initialization, warm-up, each GNC round, each polish, the upstream handoff, lifting and recovery, and the returned solution. GNC frames include the actual `mu` and scheduled alpha. The harness scores snapshots after each solver call, using the full graph and a distinct label for lifted-distance objectives. Reading the JSON by `positions_key` locates the exact coordinates in the NPZ.
 
 Compare arms 1 and 2 to isolate early trust with the reviewed start. Compare arms 2 and 3 through warm-up and GNC to see whether the trust-aware start's gains survive when both arms use the same trust schedule.
+
+The [fixed-work warm-up controls](WARMUP_CONTROLS.md) isolate the warm-up weight rule with a common GNC ladder and lifting caps.
