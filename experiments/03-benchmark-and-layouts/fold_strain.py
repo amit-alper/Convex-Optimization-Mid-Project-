@@ -21,7 +21,8 @@ import numpy as np  # noqa: E402
 
 from outliers.context import EdgeContext  # noqa: E402
 from outliers.ensemble import score_edges  # noqa: E402
-from refinement.recycle import GRAPH_DETECTORS  # noqa: E402
+from core.trust import GRAPH_DETECTORS  # noqa: E402
+from graph.agreement import node_strain as graph_node_strain  # noqa: E402
 
 INSTANCES = ("B_1", "C_1", "D_1")
 SOLVER = "trusted_mds_lm"
@@ -30,10 +31,8 @@ FIELDS = ("instance", "objective", "trusted_edges", "trusted_unfit", "mean_strai
 
 def strain(param, x):
     trusted = score_edges(EdgeContext(param), list(GRAPH_DETECTORS)).combined < 0.3
-    unfit = trusted & (np.abs(param.residuals(x)) > param.delta)
-    incident = np.bincount(param.edges[trusted].ravel(), minlength=param.n)
-    bad = np.bincount(param.edges[unfit].ravel(), minlength=param.n)
-    return trusted, unfit, bad / np.maximum(incident, 1)
+    unfit, node_strain = graph_node_strain(param, x, trusted)
+    return trusted, unfit, node_strain
 
 
 def measure(tables):
