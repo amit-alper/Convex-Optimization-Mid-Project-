@@ -27,9 +27,9 @@ def finish_repeated_lifting(model, budget, report, *, polish=None):
             snapshot(budget.best_x, f"Attempt skipped ({second['status']})")
 
 
-def run(param, max_time, *, record=None, verbose=False, polish=None):
+def run(param, max_time, *, record=None, verbose=False, polish=None, wrap_recipe=None):
     return run_integrated(param, max_time, record=record, verbose=verbose, polish=polish,
-                          lift_finish=finish_repeated_lifting)
+                          wrap_recipe=wrap_recipe, lift_finish=finish_repeated_lifting)
 
 
 def solve(param, max_time, *, record=None):

@@ -3,6 +3,7 @@
 import argparse
 from contextlib import ExitStack
 from hashlib import sha256
+from importlib import import_module
 from itertools import count
 import json
 from pathlib import Path
@@ -26,13 +27,19 @@ CASES = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
-    checkout = parser.parse_args().checkout.resolve()
+    parser.add_argument("--solver-module", default="gnc_v5_lbfgsb_combined_lifting")
+    parser.add_argument("--pass-through", action="store_true", help="disable trust in the experimental entry point")
+    parser.add_argument("--only", nargs="+", choices=sorted({name for name, _, _ in CASES}))
+    args = parser.parse_args()
+    checkout = args.checkout.resolve()
     course = checkout / "course_package"
     solvers = checkout / "solvers"
     sys.path[:0] = [str(solvers), str(course)]
-    import gnc_v5_lbfgsb_combined_lifting as combined
+    solver = import_module(args.solver_module)
     import problem
 
+    assert Path(solver.__file__).resolve().parent == solvers
+    assert Path(problem.__file__).resolve().parent == course
     # Give the real numerical routines the same work allowance in both processes.
     clock_modules = [
         module for module in sys.modules.values()
@@ -41,7 +48,10 @@ def main():
         and getattr(module, "perf_counter", None) is perf_counter
     ]
     assert clock_modules
+    options = {"trust_initializer": False} if args.pass_through else {}
     for name, limit, repeat in CASES:
+        if args.only and name not in args.only:
+            continue
         param = problem.load(course / "public" / f"{name}.npz")
         np.random.seed(0)
         ticks = count()
@@ -53,7 +63,7 @@ def main():
         with ExitStack() as stack:
             for module in clock_modules:
                 stack.enter_context(patch.object(module, "perf_counter", clock))
-            positions, budget = combined.run(param, limit, repeat_lift=repeat)
+            positions, budget = solver.run(param, limit, repeat_lift=repeat, **options)
         assert budget.recipe_error is None, budget.recipe_error
         assert positions.shape == (param.n, param.q) and np.isfinite(positions).all()
         assert param.violation(positions) == 0 and budget.best_x is not None
