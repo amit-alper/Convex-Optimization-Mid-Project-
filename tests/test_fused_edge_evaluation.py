@@ -19,6 +19,7 @@ import gnc_v5_lbfgsb_short_lifting as short
 from core import budget as budget_module
 from core.budget import Budget
 from core.derivatives import Model
+from core.weighted import WeightedModel
 from experiments.fused_edge_evaluation import fused_solver
 from experiments.short_lifting import benchmark as matched
 from initialization.baseline_initialization import mds_start
@@ -37,7 +38,8 @@ class FusedEdgeTests(unittest.TestCase):
                      anchor=np.array([0, 4]), anchor_pos=x[[0, 4]]),
                 dict(kind="test", n=len(x), q=2, loss=loss, delta=.15),
             )
-            for model in (Model(param), PlanarModel(param)):
+            weights = np.array([2., .25, 0., .5, .8, 1., 1.5, .1])
+            for model in (Model(param), PlanarModel(param), WeightedModel(param, weights)):
                 with self.subTest(loss=loss, model=type(model).__name__):
                     def check(function, initial, **_):
                         value, gradient = function(initial)
@@ -132,6 +134,139 @@ class FusedEdgeTests(unittest.TestCase):
         gradient.assert_called_once()
         np.testing.assert_array_equal(result, x)
         self.assertEqual(budget.best_f, problem.objective(x, param))
+
+
+class WeightedFusedEdgeTests(unittest.TestCase):
+    def setUp(self):
+        self.now = 0.
+        for module in (budget_module, optimizer):
+            self.enterContext(patch.object(module, "perf_counter", lambda: self.now))
+
+    @staticmethod
+    def model(loss):
+        x = np.array([[.1, .1], [.3, .7], [.65, .35], [.9, .75]])
+        param = problem.Instance(
+            dict(x0=x, edges=np.array([(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]),
+                 dist=np.array([.48, .58, .95, .2, .7, .3]), anchor=np.array([0, 3]), anchor_pos=x[[0, 3]]),
+            dict(kind="test", n=len(x), q=2, loss=loss, delta=.125),
+        )
+        return WeightedModel(param, [.25, 2., .5, 1.25, .8, 0.])
+
+    def test_weighted_evaluations_match_finite_differences(self):
+        for loss in ("squared", "huber"):
+            with self.subTest(loss=loss):
+                model = self.model(loss)
+                x = model.param.x0
+                initial = model.to_vector(x)
+
+                def reference(vector):
+                    residuals = model.param.residuals(model.to_positions(vector, x))
+                    losses = problem.huber(residuals, model.delta) if model.huber else .5 * residuals * residuals
+                    return float(np.mean(model.edge_weights * losses))
+
+                step = 1e-6
+                differences = [(reference(initial + dx) - reference(initial - dx)) / (2 * step)
+                               for dx in step * np.eye(initial.size)]
+                evaluations = []
+
+                def evaluate_once(function, vector, **_):
+                    evaluations.append(function(vector))
+
+                for fused in (False, True):
+                    budget = Budget(model, 1.)
+                    with (
+                        patch.object(model, "edge_geometry", wraps=model.edge_geometry) as geometry,
+                        patch.object(model, "residuals", wraps=model.residuals) as residuals,
+                    ):
+                        optimizer.lbfgsb(model, x, budget, fused=fused, minimizer=evaluate_once)
+                    geometry.assert_called_once()
+                    self.assertEqual(residuals.call_count, 0 if fused else 1)
+                    self.assertEqual(budget.best_f, reference(initial))
+
+                (separate_value, separate_gradient), (fused_value, fused_gradient) = evaluations
+                self.assertEqual(fused_value, separate_value)
+                np.testing.assert_array_equal(fused_gradient, separate_gradient)
+                np.testing.assert_allclose(fused_gradient, differences, rtol=1e-7, atol=1e-9)
+
+    def test_weighted_optimizer_trajectories_match_at_fixed_work(self):
+        for loss in ("squared", "huber"):
+            with self.subTest(loss=loss):
+                model = self.model(loss)
+                x = model.param.x0
+
+                def run(fused):
+                    points, scores, gradients, iterates = [], [], [], []
+
+                    def traced_minimize(evaluate, initial, *, callback, options, **kwargs):
+                        def evaluate_and_record(vector):
+                            value, gradient = evaluate(vector)
+                            points.append(vector.copy())
+                            scores.append(value)
+                            gradients.append(gradient.copy())
+                            return value, gradient
+
+                        def record_iteration(vector):
+                            iterates.append(vector.copy())
+                            return callback(vector)
+
+                        return optimizer.minimize(evaluate_and_record, initial, callback=record_iteration,
+                                                  options={**options, "maxiter": 8}, **kwargs)
+
+                    budget = Budget(model, 1.)
+                    result = optimizer.lbfgsb(model, x, budget, fused=fused, minimizer=traced_minimize)
+                    self.assertGreater(len(iterates), 1)
+                    self.assertEqual(model.param.violation(result), 0.)
+                    self.assertLess(budget.best_f, model.objective(x))
+                    self.assertEqual(budget.best_f, model.objective(result))
+                    self.assertEqual(budget.log[-1][2], budget.best_f)
+                    np.testing.assert_array_equal(result, budget.best_x)
+                    return (points, scores, gradients, iterates, result), budget.log
+
+                separate, separate_log = run(False)
+                fused, fused_log = run(True)
+                for actual, expected in zip(fused, separate, strict=True):
+                    np.testing.assert_array_equal(actual, expected)
+                self.assertEqual(fused_log, separate_log)
+
+    def test_weighted_incumbent_uses_the_on_time_weighted_score(self):
+        start = np.array([[0., .5], [1., .5], [.5, .5]])
+        better = start.copy()
+        better[2, 0] = .25
+        for loss in ("squared", "huber"):
+            param = problem.Instance(
+                dict(x0=start, edges=np.array([(0, 2), (1, 2)]), dist=np.full(2, .25),
+                     anchor=np.array([0, 1]), anchor_pos=start[:2]),
+                dict(kind="test", n=3, q=2, loss=loss, delta=.125),
+            )
+            model = WeightedModel(param, [1., .125])
+            self.assertGreater(problem.objective(better, param), problem.objective(start, param))
+            self.assertLess(model.objective(better), model.objective(start))
+
+            def delayed_gradient(*args):
+                self.now += .025 if self.now >= .030 else .001
+                return gradient(*args)
+
+            def evaluate(function, initial, **_):
+                function(initial)
+                self.now = .030
+                function(model.to_vector(better))
+                self.fail("The gradient overrun must stop the line search")
+
+            for fused in (False, True):
+                with self.subTest(loss=loss, fused=fused):
+                    self.now = 0.
+                    budget = Budget(model, .050, frac=1.)
+                    budget.offer(start, "incumbent")
+                    gradient_method = "gradient_from_edge_terms" if fused else "gradient"
+                    gradient = getattr(model, gradient_method)
+                    with patch.object(model, gradient_method, delayed_gradient):
+                        result = optimizer.lbfgsb(model, start, budget, fused=fused, minimizer=evaluate)
+                    self.assertGreater(self.now, budget.deadline)
+                    self.assertEqual(budget.best_tag, "polish lbfgsb")
+                    self.assertEqual(budget.best_f, model.objective(better))
+                    self.assertEqual(budget.log[-1], (.030, budget.best_tag, budget.best_f))
+                    np.testing.assert_array_equal(result, better)
+                    np.testing.assert_array_equal(budget.best_x, better)
 
 
 class EvaluatorScopeTests(unittest.TestCase):

@@ -17,7 +17,7 @@ Use Git and Python 3.12. In PowerShell, `python --version` should show Python 3.
 ### WSL or Linux
 
 ```sh
-git clone --branch feature/localization-solver https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
+git clone --branch feature/team-integration https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
 cd Convex-Optimization-Mid-Project-
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
@@ -34,7 +34,7 @@ cp solvers/example_initialized_pgd.py solvers/my_algorithm.py
 ### Windows PowerShell
 
 ```powershell
-git clone --branch feature/localization-solver https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
+git clone --branch feature/team-integration https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
 cd Convex-Optimization-Mid-Project-
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -50,7 +50,7 @@ Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
 
 The course smoke test should show `ok` for `A_1.npz` and `B_1.npz`. Open `results/my-algorithm.html` in a browser, and look in `results/` for the CSV, PNG, NPZ, and diagnostic report. Edit `solvers/my_algorithm.py` on your task branch to develop your solver. Use fresh output names on repeat runs. The `-B` flag keeps Python bytecode caches out of the course package.
 
-For another localization task in an existing checkout, switch to `feature/localization-solver` and run `git pull --ff-only origin feature/localization-solver`, then create a fresh task branch and solver file.
+For another localization task in an existing checkout, switch to `feature/team-integration` and run `git pull --ff-only origin feature/team-integration`, then create a fresh task branch and solver file.
 
 ## Repository layout
 

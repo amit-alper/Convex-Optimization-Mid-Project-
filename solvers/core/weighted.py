@@ -1,6 +1,6 @@
 """The localization objective with a fixed weight per edge, for solves guided by edge trust.
 
-    f_w(x) = (1/|E|) sum_k w_k rho(r_k),   w_k in (0, 1]
+    f_w(x) = (1/|E|) sum_k w_k rho(r_k),   w_k >= 0
 
 With all weights 1 this is the official objective. Weights come from the outlier ensemble
 (solvers/outliers/): suspect edges get small weights, so they pull less on the positions. The
@@ -31,11 +31,10 @@ class WeightedModel(Model):
             return np.where(a <= self.delta, 0.5 * r * r, self.delta * a - 0.5 * self.delta ** 2)
         return 0.5 * r * r
 
-    def objective(self, x):
-        return float(np.mean(self.edge_weights * self.losses(self.residuals(x))))
+    def loss_from_residuals(self, r):
+        return float(np.mean(self.edge_weights * self.losses(r)))
 
-    def gradient(self, x):
-        r, u = self.edge_terms(x)
+    def gradient_from_edge_terms(self, r, u):
         contribution = u * (self.edge_weights * self.loss_slope(r) / self.n_edges)[:, None]
         result = self.incidence.T @ contribution
         result[self.anchor] = 0
