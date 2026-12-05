@@ -8,7 +8,7 @@ The combined solver uses geometric initialization, graduated non-convexity for r
 
 **[Read the algorithm overview](docs/ALGORITHM_OVERVIEW.md)** · **[See the final benchmark](docs/benchmarks/final-4944b15/REPORT.md)** · **[Open the interactive viewers](docs/viewers/README.md)** · **[Developer quick start](#quick-start)**
 
-The team integration branch includes the graph and outlier analysis and the standalone trust-based solver controls. [Experiment index](experiments/README.md) · [Phase 1 checks and proposed algorithm experiment](docs/team-integration.md)
+The team integration branch includes the graph and outlier analysis and the standalone trust-based solver controls. [Team research index and branch workflow](docs/research/team-integration.md) · [Experiment catalog](experiments/README.md) · [Integration checks](docs/team-integration.md)
 
 ## Quick Start
 
@@ -50,7 +50,7 @@ Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
 
 The course smoke test should show `ok` for `A_1.npz` and `B_1.npz`. Open `results/my-algorithm.html` in a browser, and look in `results/` for the CSV, PNG, NPZ, and diagnostic report. Edit `solvers/my_algorithm.py` on your task branch to develop your solver. Use fresh output names on repeat runs. The `-B` flag keeps Python bytecode caches out of the course package.
 
-For another localization task in an existing checkout, switch to `feature/team-integration` and run `git pull --ff-only origin feature/team-integration`, then create a fresh task branch and solver file.
+For another localization task in an existing checkout, use a fresh task branch and solver file. The team research guide explains how to start from your experiment branch or reproduce a tagged study. [Research workflow](docs/research/team-integration.md#start-independent-work)
 
 ## Repository layout
 
@@ -445,4 +445,4 @@ git commit -m "Add my localization solver"
 git push -u origin feature/my-algorithm
 ```
 
-Open the pull request link printed by `git push`. If there is no link, open the repository on GitHub and choose **Pull requests** and then **New pull request**. Set the base branch to `main` and the compare branch to `feature/my-algorithm`. Include the exact benchmark command, the results you observed, and any failed trials, then choose **Create pull request**. Ask another teammate to reproduce the checks and review the change. Merging requires explicit approval. [Team workflow](AGENTS.md)
+Open the pull request link printed by `git push`. If there is no link, open the repository on GitHub and choose **Pull requests** and then **New pull request**. For a team integration proposal, set the base branch to `feature/team-integration` and the compare branch to your task branch. Include the exact benchmark command, the results you observed, and any failed trials. Ask another teammate to reproduce the checks and review the change. Merging requires explicit approval. [Team workflow](AGENTS.md)

@@ -1,5 +1,7 @@
 # Experiments
 
+The team research index covers work since the team merge, with tagged reports, saved results, and separate branches for new experiments. [Team integration research](../docs/research/team-integration.md)
+
 The numbered graph and trust experiments keep code and write-ups here and outputs in
 `results/` under the same folder name:
 

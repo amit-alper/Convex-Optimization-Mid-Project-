@@ -1,5 +1,7 @@
 # Team integration phase 1
 
+The research index links the completed studies to their frozen implementations and results. [Team integration research](research/team-integration.md)
+
 `feature/team-integration` brings together the reviewed localization solver at `9e97beb` and the graph and refinement research at `4ace00b`, which includes `refine/fit-gnc-pipeline` at `698090f`. The course entry point for the reviewed solver is `solvers/gnc_v5_lbfgsb_combined_lifting.py`. The teammate controls can be run separately as `mds_lm.py`, `trusted_mds_lm.py`, and `trust_recycle.py`.
 
 - The README and initialization package docstring had merge conflicts. Both now list the reviewed GNC and lifting route and the standalone research tools. Both package indexes contain documentation only.
