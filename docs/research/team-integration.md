@@ -1,6 +1,6 @@
 # Team integration research
 
-`feature/team-integration` is the shared base. The course entry point is [the reviewed combined solver](../../solvers/gnc_v5_lbfgsb_combined_lifting.py). The checkpoint includes the initialization pilot archive at `8d3c605`, where its initializer is opt-in. The combined solver, course package, and pinned dependencies have the same contents as at the reviewed `5a6102d` checkpoint.
+`main` contains the stable, reviewed release. `feature/team-integration` is the shared development base. The course entry point is [the reviewed combined solver](../../solvers/gnc_v5_lbfgsb_combined_lifting.py). The checkpoint includes the initialization pilot archive at `8d3c605`, where its initializer is opt-in. The combined solver, course package, and pinned dependencies have the same contents as at the reviewed `5a6102d` checkpoint.
 
 ## Experiment index
 
@@ -18,7 +18,7 @@ Each annotated tag identifies a permanent snapshot with the implementation, test
 | Trust-guided lifting | `research/trust-guided-lifting` | `c2b8f39` | [Fixed-work direction screen][guided-screen] · [Matched candidate-count lifting benchmark][guided] |
 | Trust and height continuation | `research/trust-height-continuation-fixed-work` | `037a8d4` | [Six matched fixed-work trials and the prepared equal-time plan][height] |
 
-The stable branch also carries the [numbered teammate studies](../../experiments/README.md), the [original integration plan](../integration-plan.md), and the [reviewed solver benchmark](../benchmarks/final-4944b15/REPORT.md).
+The shared development base also carries the [numbered teammate studies](../../experiments/README.md), the [original integration plan](../integration-plan.md), and the [reviewed solver benchmark](../benchmarks/final-4944b15/REPORT.md).
 
 ## Reproduce a past experiment
 
@@ -39,16 +39,19 @@ The 72 large warmup NPZ frame archives are backed up locally in Liam's `/home/li
 
 ## Start independent work
 
-`experiments/amit` and `experiments/liam` start at the same commit as `research/team-integration-checkpoint`. Use your own branch as a starting point and create a fresh task branch for each experiment. For example, from an existing clone, Amit can use the following commands.
+Every teammate creates one branch per experiment, named `experiments/<experiment-name>`. Start from the latest remote integration commit. For example, choose an unused experiment name and run the following from an existing clone.
 
 ```sh
 git fetch origin
-git switch -c research/amit/outlier-detector origin/experiments/amit
-# Commit your experiment code, tests, and reproduction notes on this task branch.
-git push -u origin research/amit/outlier-detector
+git switch --no-track -c experiments/outlier-detector origin/feature/team-integration
+git rev-parse HEAD
+# Commit the experiment code, tests, and reproduction notes here.
+git push -u origin experiments/outlier-detector
 ```
 
-For Liam, use `origin/experiments/liam` and a `research/liam/…` task branch. Keep experimental solver entry points explicit, and record the stable checkpoint as the control. Ask a teammate to reproduce the checks and review the results before proposing any change to the shared solver. [Project workflow](../../AGENTS.md)
+Record the starting commit and the control solver in the experiment report. Target `feature/team-integration` for the experiment PR. Ask a teammate to reproduce the checks and review the change before seeking merge approval. Promote reviewed releases to `main` through a separate PR. [Project workflow](../../AGENTS.md)
+
+For historical replays, `research/team-integration-checkpoint` identifies the original shared checkpoint. Older copies of the integration proposal refer to the localization solver by its former branch name. Use the tag `archive/localization-solver-9e97beb` to check out that exact baseline. [Archived localization solver](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/tree/9e97beb)
 
 [merge]: https://github.com/amit-alper/Convex-Optimization-Mid-Project-/blob/c24dd24/docs/team-integration.md
 [pilot]: ../benchmarks/trust-initializer-5a6102d/REPORT.md

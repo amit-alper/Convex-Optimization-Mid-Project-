@@ -14,6 +14,8 @@ The team integration branch includes the graph and outlier analysis and the stan
 
 Use Git and Python 3.12. In PowerShell, `python --version` should show Python 3.12. A clone contains the supplied runner and public instances under `course_package/`. [Course package README](course_package/README.md) · [Project handout](Project_handout.pdf)
 
+The reviewed course entry point is [`solvers/gnc_v5_lbfgsb_combined_lifting.py`](solvers/gnc_v5_lbfgsb_combined_lifting.py). Use `main` to run the stable solver. Every teammate starts each new experiment on an `experiments/<experiment-name>` branch from the latest `origin/feature/team-integration`. The example below uses `experiments/my-algorithm`.
+
 ### WSL or Linux
 
 ```sh
@@ -21,9 +23,10 @@ git clone --branch feature/team-integration https://github.com/amit-alper/Convex
 cd Convex-Optimization-Mid-Project-
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-git switch -c feature/my-algorithm
+.venv/bin/python -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only A_1.npz B_1.npz --run short
+git fetch origin
+git switch --no-track -c experiments/my-algorithm origin/feature/team-integration
 cp solvers/example_initialized_pgd.py solvers/my_algorithm.py
-.venv/bin/python -B course_package/test_solver.py course_package/example_solver.py --only A_1.npz B_1.npz --run short
 .venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/my_algorithm.py --only A_1.npz --run short --output results/my-algorithm.csv
 .venv/bin/python -B -m visualization.visualize A_1.npz solvers/my_algorithm.py --run short --output my-algorithm.png
 .venv/bin/python -B -m pipelines.record_trace A_1.npz solvers/my_algorithm.py --run short --output results/my-algorithm.npz
@@ -38,9 +41,10 @@ git clone --branch feature/team-integration https://github.com/amit-alper/Convex
 cd Convex-Optimization-Mid-Project-
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-git switch -c feature/my-algorithm
+.\.venv\Scripts\python.exe -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only A_1.npz B_1.npz --run short
+git fetch origin
+git switch --no-track -c experiments/my-algorithm origin/feature/team-integration
 Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
-.\.venv\Scripts\python.exe -B course_package/test_solver.py course_package/example_solver.py --only A_1.npz B_1.npz --run short
 .\.venv\Scripts\python.exe -B -m pipelines.benchmark solvers/solver.py solvers/my_algorithm.py --only A_1.npz --run short --output results/my-algorithm.csv
 .\.venv\Scripts\python.exe -B -m visualization.visualize A_1.npz solvers/my_algorithm.py --run short --output my-algorithm.png
 .\.venv\Scripts\python.exe -B -m pipelines.record_trace A_1.npz solvers/my_algorithm.py --run short --output results/my-algorithm.npz
@@ -50,7 +54,7 @@ Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
 
 The course smoke test should show `ok` for `A_1.npz` and `B_1.npz`. Open `results/my-algorithm.html` in a browser, and look in `results/` for the CSV, PNG, NPZ, and diagnostic report. Edit `solvers/my_algorithm.py` on your task branch to develop your solver. Use fresh output names on repeat runs. The `-B` flag keeps Python bytecode caches out of the course package.
 
-For another localization task in an existing checkout, use a fresh task branch and solver file. The team research guide explains how to start from your experiment branch or reproduce a tagged study. [Research workflow](docs/research/team-integration.md#start-independent-work)
+For each new experiment, fetch the shared development base and choose a fresh experiment name. Open the experiment PR against `feature/team-integration`. Reviewed releases are promoted to `main` through a separate PR. [Team research guide](docs/research/team-integration.md#start-independent-work)
 
 ## Repository layout
 
@@ -442,7 +446,7 @@ For the example algorithm branch above, commit and push your solver file.
 ```sh
 git add -- solvers/my_algorithm.py
 git commit -m "Add my localization solver"
-git push -u origin feature/my-algorithm
+git push -u origin experiments/my-algorithm
 ```
 
 Open the pull request link printed by `git push`. If there is no link, open the repository on GitHub and choose **Pull requests** and then **New pull request**. For a team integration proposal, set the base branch to `feature/team-integration` and the compare branch to your task branch. Include the exact benchmark command, the results you observed, and any failed trials. Ask another teammate to reproduce the checks and review the change. Merging requires explicit approval. [Team workflow](AGENTS.md)
