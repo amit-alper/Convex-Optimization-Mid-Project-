@@ -1,0 +1,1816 @@
+{
+  "instance": "B_1.npz",
+  "run": "short",
+  "budget_s": 5.0,
+  "order": 1,
+  "arm": "trusted_squared",
+  "solver": "gnc_v5_lbfgsb_trusted_warmup",
+  "seed": 0,
+  "repeat": 2,
+  "git_commit": "2dbfa5c843dea23bd25db383ec305d3db5d564f6",
+  "git_dirty": true,
+  "work": {
+    "lm": [
+      {
+        "tag": "warmup",
+        "cap": 5,
+        "offers": 5,
+        "linear_solves": 5,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=317",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=226",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=162",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 9,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=115",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 9,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=82.4",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 7,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=58.9",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 7,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=42",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 5,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=30",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=21.5",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=15.3",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 5,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=10.9",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=7.82",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=5.58",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=3.99",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=2.85",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 3,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=2.04",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 6,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=1.45",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 7,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=1.04",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 6,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=1",
+        "cap": 3,
+        "offers": 3,
+        "linear_solves": 5,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "gnc mu=1",
+        "cap": 10,
+        "offers": 10,
+        "linear_solves": 10,
+        "solve_cap_reached": false
+      },
+      {
+        "tag": "polish lm",
+        "cap": 38,
+        "offers": 38,
+        "linear_solves": 51,
+        "solve_cap_reached": false
+      }
+    ],
+    "planar": [
+      {
+        "evaluations": 80,
+        "cap_reached": true
+      },
+      {
+        "evaluations": 80,
+        "cap_reached": true
+      }
+    ],
+    "bounded_lift": [
+      {
+        "evaluations": 346,
+        "cap_reached": true
+      }
+    ],
+    "positive_height": [
+      {
+        "evaluations": 75,
+        "cap_reached": true
+      },
+      {
+        "evaluations": 75,
+        "cap_reached": true
+      }
+    ]
+  },
+  "best_tag": "lift recovery",
+  "budget_log": [
+    [
+      0.0,
+      "init",
+      1.2828135958874792e-05
+    ],
+    [
+      0.0,
+      "warmup",
+      6.1004831057680305e-06
+    ],
+    [
+      0.0,
+      "warmup",
+      5.061830226005007e-06
+    ],
+    [
+      0.0,
+      "warmup",
+      4.691341727388735e-06
+    ],
+    [
+      0.0,
+      "warmup",
+      4.476650425110263e-06
+    ],
+    [
+      0.0,
+      "warmup",
+      4.354989310883817e-06
+    ],
+    [
+      0.0,
+      "warmup (squared)",
+      4.354989310883817e-06
+    ],
+    [
+      0.0,
+      "gnc mu=317",
+      4.522080677808974e-06
+    ],
+    [
+      0.0,
+      "gnc mu=317",
+      4.486328565187387e-06
+    ],
+    [
+      0.0,
+      "gnc mu=317",
+      4.46257143875279e-06
+    ],
+    [
+      0.0,
+      "gnc mu=226",
+      4.406440253322479e-06
+    ],
+    [
+      0.0,
+      "gnc mu=226",
+      4.384360771332227e-06
+    ],
+    [
+      0.0,
+      "gnc mu=226",
+      4.369282159533055e-06
+    ],
+    [
+      0.0,
+      "gnc mu=162",
+      4.356230916552221e-06
+    ],
+    [
+      0.0,
+      "gnc mu=162",
+      4.323185848036652e-06
+    ],
+    [
+      0.0,
+      "gnc mu=162",
+      4.293550188627859e-06
+    ],
+    [
+      0.0,
+      "gnc mu=115",
+      4.232773638051039e-06
+    ],
+    [
+      0.0,
+      "gnc mu=115",
+      4.212495525075215e-06
+    ],
+    [
+      0.0,
+      "gnc mu=115",
+      4.20283347013457e-06
+    ],
+    [
+      0.0,
+      "gnc mu=82.4",
+      4.144075766019066e-06
+    ],
+    [
+      0.0,
+      "gnc mu=82.4",
+      4.124466013851629e-06
+    ],
+    [
+      0.0,
+      "gnc mu=82.4",
+      4.109816614938168e-06
+    ],
+    [
+      0.0,
+      "gnc mu=58.9",
+      4.063331935724118e-06
+    ],
+    [
+      0.0,
+      "gnc mu=58.9",
+      4.0481250479561445e-06
+    ],
+    [
+      0.0,
+      "gnc mu=58.9",
+      4.035086111863004e-06
+    ],
+    [
+      0.0,
+      "gnc mu=42",
+      3.996391151633745e-06
+    ],
+    [
+      0.0,
+      "gnc mu=42",
+      3.9848521372856755e-06
+    ],
+    [
+      0.0,
+      "gnc mu=42",
+      3.977192168011676e-06
+    ],
+    [
+      0.0,
+      "gnc mu=30",
+      3.945366831060893e-06
+    ],
+    [
+      0.0,
+      "gnc mu=30",
+      3.933501862286288e-06
+    ],
+    [
+      0.0,
+      "gnc mu=30",
+      3.925213001943593e-06
+    ],
+    [
+      0.0,
+      "gnc mu=21.5",
+      3.903537459626396e-06
+    ],
+    [
+      0.0,
+      "gnc mu=21.5",
+      3.891035115500199e-06
+    ],
+    [
+      0.0,
+      "gnc mu=21.5",
+      3.8887025720520656e-06
+    ],
+    [
+      0.0,
+      "gnc mu=15.3",
+      3.867624853917464e-06
+    ],
+    [
+      0.0,
+      "gnc mu=15.3",
+      3.865544312037708e-06
+    ],
+    [
+      0.0,
+      "gnc mu=15.3",
+      3.85692788905836e-06
+    ],
+    [
+      0.0,
+      "gnc mu=10.9",
+      3.8527648135088575e-06
+    ],
+    [
+      0.0,
+      "gnc mu=10.9",
+      3.840835720873645e-06
+    ],
+    [
+      0.0,
+      "gnc mu=10.9",
+      3.833460906106066e-06
+    ],
+    [
+      0.0,
+      "gnc mu=7.82",
+      3.828920026681513e-06
+    ],
+    [
+      0.0,
+      "gnc mu=7.82",
+      3.830359631494382e-06
+    ],
+    [
+      0.0,
+      "gnc mu=7.82",
+      3.8231448004227564e-06
+    ],
+    [
+      0.0,
+      "gnc mu=5.58",
+      3.822730590516008e-06
+    ],
+    [
+      0.0,
+      "gnc mu=5.58",
+      3.823173280661259e-06
+    ],
+    [
+      0.0,
+      "gnc mu=5.58",
+      3.826545019649403e-06
+    ],
+    [
+      0.0,
+      "gnc mu=3.99",
+      3.8297154640186094e-06
+    ],
+    [
+      0.0,
+      "gnc mu=3.99",
+      3.831800401670228e-06
+    ],
+    [
+      0.0,
+      "gnc mu=3.99",
+      3.834509373346657e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.85",
+      3.843338576556204e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.85",
+      3.84753245447431e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.85",
+      3.850042472245463e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.04",
+      3.859253156844626e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.04",
+      3.862924790206139e-06
+    ],
+    [
+      0.0,
+      "gnc mu=2.04",
+      3.866292100336045e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.45",
+      3.8745689635973966e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.45",
+      3.877988452462134e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.45",
+      3.880548369823373e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.04",
+      3.888388218026992e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.04",
+      3.89245450782996e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1.04",
+      3.894611865567046e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.897070805801008e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.898511261666201e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.900058990407926e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.901292391128889e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.902519784857461e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.903853500575463e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.9050015822158425e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.906067815223603e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.9068923052650436e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.907732067455047e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.908422036181303e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.909157355843807e-06
+    ],
+    [
+      0.0,
+      "gnc mu=1",
+      3.909720872245792e-06
+    ],
+    [
+      0.0,
+      "gnc",
+      3.909720872245792e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7967602092088717e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7714873818921185e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.759202344774167e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7514916139709894e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7479169765151073e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7411457672215586e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7392477725830617e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.737055561243983e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.735945341284139e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7339297649404555e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7323027617297866e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7307400011787107e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7289230774832896e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.727720289998485e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7263166720918575e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.725290214549867e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7242250092351192e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7233753778532546e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7226040193338165e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7220087940862293e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7215031967942264e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7210304709281357e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7206554873798466e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7202438385865313e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7199428648680726e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7196202602091915e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7193827280141543e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7191068537096813e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7189190618446355e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7187110581223215e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.718569018782393e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.71838894180599e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.718260943019566e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.718083995155609e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7179541818523535e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7177549933151605e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.7175925342229094e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.717350297417256e-06
+    ],
+    [
+      0.0,
+      "polish lm",
+      3.717350297417256e-06
+    ],
+    [
+      0.0,
+      "polish lbfgsb",
+      3.7173501064879636e-06
+    ],
+    [
+      0.0,
+      "polish lbfgsb",
+      3.714577612874376e-06
+    ],
+    [
+      0.0,
+      "polish lbfgsb",
+      3.713054696795557e-06
+    ],
+    [
+      0.0,
+      "polish lbfgsb",
+      3.7121547149552643e-06
+    ],
+    [
+      0.0,
+      "polish lbfgsb",
+      3.7104452296145556e-06
+    ],
+    [
+      0.0,
+      "lift incumbent",
+      3.7104452296145556e-06
+    ],
+    [
+      0.0,
+      "lift recovery",
+      3.618990808197306e-06
+    ]
+  ],
+  "lifting": {
+    "status": "improved",
+    "entry_s": 0.0,
+    "remaining_s": 4.25,
+    "cap_s": 1.5,
+    "incumbent_objective": 3.7104452296145556e-06,
+    "retained_objective": 3.618990808197306e-06,
+    "setup_s": 0.0,
+    "curvature_s": 0.0,
+    "curvature_stop": "converged",
+    "coincident": 0,
+    "cusp_edges": 0,
+    "verified_modes": 3,
+    "lift_seed_objective": 3.7097111621090206e-06,
+    "lift_s": 0.0,
+    "lift_objective": 3.239350581572354e-06,
+    "lift_stop": "fixed evaluation cap",
+    "lift_evaluations": 346,
+    "seed_peak_height": 0.0027683692082701434,
+    "peak_height": 0.02322022665094934,
+    "rms_height": 0.006864996991731308,
+    "recovery": [
+      {
+        "stage": "h/2",
+        "height_bound": 0.01161011332547467,
+        "incoming_peak_height": 0.02322022665094934,
+        "seed_peak_height": 0.01161011332547467,
+        "final_peak_height": 0.01161011332547467,
+        "seed_objective": 3.943484577915609e-06,
+        "objective": 3.242760220056367e-06,
+        "runtime_s": 0.0,
+        "evaluations": 75,
+        "stop": "fixed evaluation cap"
+      },
+      {
+        "stage": "h/8",
+        "height_bound": 0.0029025283313686675,
+        "incoming_peak_height": 0.01161011332547467,
+        "seed_peak_height": 0.0029025283313686675,
+        "final_peak_height": 0.0029025283313686675,
+        "seed_objective": 4.251601208841273e-06,
+        "objective": 3.4649359267256787e-06,
+        "runtime_s": 0.0,
+        "evaluations": 75,
+        "stop": "fixed evaluation cap"
+      },
+      {
+        "stage": "zero",
+        "height_bound": 0.0,
+        "incoming_peak_height": 0.0029025283313686675,
+        "seed_peak_height": 0.0,
+        "final_peak_height": 0.0,
+        "seed_objective": 3.7293362992784033e-06,
+        "objective": 3.618990808197306e-06,
+        "runtime_s": 0.0,
+        "evaluations": null,
+        "stop": "planar L-BFGS-B returned"
+      }
+    ],
+    "validation_s": 0.0,
+    "elapsed_s": 0.0
+  },
+  "positions_file": "B_1-short-trusted_squared-repeat2.npz",
+  "frames": [
+    {
+      "positions_key": "frame_0",
+      "stage": "course start",
+      "elapsed_s": 0.0,
+      "dimension": 2,
+      "objective": 0.0005966885430155108,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_1",
+      "stage": "init",
+      "elapsed_s": 0.0,
+      "runtime_s": 0.0,
+      "dimension": 2,
+      "objective": 1.2828135958874792e-05,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_2",
+      "stage": "warmup (squared)",
+      "elapsed_s": 0.0,
+      "runtime_s": 0.0,
+      "dimension": 2,
+      "objective": 4.354989310883817e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_3",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 317.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.46257143875279e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_4",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 226.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.369282159533055e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_5",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 162.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.293550188627859e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_6",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 115.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.20283347013457e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_7",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 82.4,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.109816614938168e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_8",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 58.9,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 4.035086111863004e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_9",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 42.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.977192168011676e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_10",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 30.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.925213001943593e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_11",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 21.5,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.8887025720520656e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_12",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 15.3,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.85692788905836e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_13",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 10.9,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.833460906106066e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_14",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 7.82,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.8231448004227564e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_15",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 5.58,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.826545019649403e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_16",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 3.99,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.834509373346657e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_17",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 2.85,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.850042472245463e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_18",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 2.04,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.866292100336045e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_19",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 1.45,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.880548369823373e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_20",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 1.04,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.894611865567046e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_21",
+      "stage": "GNC round",
+      "elapsed_s": 0.0,
+      "mu": 1.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.900058990407926e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_22",
+      "stage": "GNC final pass",
+      "elapsed_s": 0.0,
+      "mu": 1.0,
+      "initial_mu": 317.0,
+      "scheduled_alpha": 0.0,
+      "dimension": 2,
+      "objective": 3.909720872245792e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_23",
+      "stage": "gnc",
+      "elapsed_s": 0.0,
+      "runtime_s": 0.0,
+      "dimension": 2,
+      "objective": 3.909720872245792e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_24",
+      "stage": "polish lm",
+      "elapsed_s": 0.0,
+      "runtime_s": 0.0,
+      "dimension": 2,
+      "objective": 3.717350297417256e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_25",
+      "stage": "polish lbfgsb",
+      "elapsed_s": 0.0,
+      "runtime_s": 0.0,
+      "dimension": 2,
+      "objective": 3.7104452296145556e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_26",
+      "stage": "upstream incumbent",
+      "elapsed_s": 0.0,
+      "dimension": 2,
+      "objective": 3.7104452296145556e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_27",
+      "stage": "Curvature analysis",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.7104452296145556e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_28",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.7097111621090206e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_29",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.7097111621090206e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_30",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.709710855473246e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_31",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.70888484359515e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_32",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.708362498508009e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_33",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.708322482925559e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_34",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.70750331643989e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_35",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.7066771682973808e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_36",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.70515794238246e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_37",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.7029137945533654e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_38",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.699024358232879e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_39",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.6957555072519583e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_40",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.682691160880651e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_41",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.657763762813459e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_42",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.6301508979669284e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_43",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.596333147452834e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_44",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.5037539118122733e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_45",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.3898696582105857e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_46",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.309951762899596e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_47",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.270809417296945e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_48",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2542633687495365e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_49",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2487842901112905e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_50",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2430736863273354e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_51",
+      "stage": "Bounded 3D lift",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.239350581572354e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_52",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.943484577915609e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_53",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.943484577915609e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_54",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.943294353526259e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_55",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.943294353526259e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_56",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.500056229356213e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_57",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.396246968370284e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_58",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.304752011579012e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_59",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2769417817064146e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_60",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2605348211936e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_61",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.254114450168608e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_62",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2502437463056217e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_63",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.247962293985415e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_64",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.246509993276351e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_65",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2453667309571084e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_66",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.244370697238745e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_67",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.2436655023842217e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_68",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.242760220056367e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_69",
+      "stage": "Height reduction h/2",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.242760220056367e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_70",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 4.251601208841273e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_71",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 4.251601208841273e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_72",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 4.251428271863394e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_73",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.952054769298088e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_74",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.7947256664909047e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_75",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.733786460621074e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_76",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.650169038816519e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_77",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.611650988937476e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_78",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.5725596514649107e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_79",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.5470238051112878e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_80",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.527647157854166e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_81",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.5122190097434034e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_82",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.4991714808999752e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_83",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.487413116816473e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_84",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.476796961936098e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_85",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.4688306485207054e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_86",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.4649359267256787e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_87",
+      "stage": "Height reduction h/8",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 3,
+      "objective": 3.4649359267256787e-06,
+      "objective_kind": "lifted-distance"
+    },
+    {
+      "positions_key": "frame_88",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.7293362992784033e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_89",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.729287588202519e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_90",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.629569795251795e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_91",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.6236573639699816e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_92",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.6202955765235828e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_93",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.618990808197306e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_94",
+      "stage": "Planar recovery candidate",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.618990808197306e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_95",
+      "stage": "Retained planar point (improved)",
+      "elapsed_s": 0.0,
+      "attempt": 1,
+      "dimension": 2,
+      "objective": 3.618990808197306e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    },
+    {
+      "positions_key": "frame_96",
+      "stage": "Returned solution",
+      "elapsed_s": 0.0,
+      "dimension": 2,
+      "objective": 3.618990808197306e-06,
+      "objective_kind": "course",
+      "violation": 0.0
+    }
+  ]
+}

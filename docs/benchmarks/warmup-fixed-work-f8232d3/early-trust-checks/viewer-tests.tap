@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: the lifted chart follows playback through planar stages and both lifting attempts
+ok 1 - the lifted chart follows playback through planar stages and both lifting attempts
+  ---
+  duration_ms: 16.690622
+  type: 'test'
+  ...
+# Subtest: the same stage can be chosen again after scrubbing
+ok 2 - the same stage can be chosen again after scrubbing
+  ---
+  duration_ms: 2.51615
+  type: 'test'
+  ...
+# Subtest: offline playback of B_1-20s-comparison.html
+ok 3 - offline playback of B_1-20s-comparison.html
+  ---
+  duration_ms: 490.225271
+  type: 'test'
+  ...
+# Subtest: offline playback of B_1-5s-comparison.html
+ok 4 - offline playback of B_1-5s-comparison.html
+  ---
+  duration_ms: 241.074543
+  type: 'test'
+  ...
+# Subtest: offline playback of B_1-combined-5s-vs-20s.html
+ok 5 - offline playback of B_1-combined-5s-vs-20s.html
+  ---
+  duration_ms: 502.701865
+  type: 'test'
+  ...
+# Subtest: offline playback of B_3-combined-5s-vs-20s.html
+ok 6 - offline playback of B_3-combined-5s-vs-20s.html
+  ---
+  duration_ms: 588.708076
+  type: 'test'
+  ...
+# Subtest: offline playback of B_3-second-lift.html
+ok 7 - offline playback of B_3-second-lift.html
+  ---
+  duration_ms: 284.144969
+  type: 'test'
+  ...
+# Subtest: offline playback of C_1-20s-comparison.html
+ok 8 - offline playback of C_1-20s-comparison.html
+  ---
+  duration_ms: 614.051088
+  type: 'test'
+  ...
+# Subtest: offline playback of C_1-5s-comparison.html
+ok 9 - offline playback of C_1-5s-comparison.html
+  ---
+  duration_ms: 342.17272
+  type: 'test'
+  ...
+# Subtest: offline playback of C_1-combined-5s-vs-20s.html
+ok 10 - offline playback of C_1-combined-5s-vs-20s.html
+  ---
+  duration_ms: 958.169848
+  type: 'test'
+  ...
+# Subtest: offline playback of D_1-20s-comparison.html
+ok 11 - offline playback of D_1-20s-comparison.html
+  ---
+  duration_ms: 361.215581
+  type: 'test'
+  ...
+# Subtest: offline playback of D_1-5s-comparison.html
+ok 12 - offline playback of D_1-5s-comparison.html
+  ---
+  duration_ms: 195.426459
+  type: 'test'
+  ...
+# Subtest: offline playback of D_1-combined-5s-vs-20s.html
+ok 13 - offline playback of D_1-combined-5s-vs-20s.html
+  ---
+  duration_ms: 426.09444
+  type: 'test'
+  ...
+# Subtest: offline playback of D_1-second-lift.html
+ok 14 - offline playback of D_1-second-lift.html
+  ---
+  duration_ms: 290.640309
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5330.526783
