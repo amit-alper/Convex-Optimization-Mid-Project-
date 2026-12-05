@@ -350,6 +350,43 @@ def part_08(c):
     c.loop(["k2", "r2"], "x 3 rounds")
 
 
+def part_09(c):
+    c.box("inst", 0, 2.0, "12 public instances", "measured distances d,\nanchors, n", "data")
+    c.box("hist", 1, 3.0, "Distance histogram", "R_hat = max(d) / 2;\ndelta / R_hat; tail share", "measure")
+    c.box("reg", 1, 1.0, "Region calibration", "disk graph of radius R_hat\nin candidate regions", "measure")
+    c.box("cmp", 2, 1.0, "Degree vs public", "simulated mean degree\nagainst the public one", "measure")
+    c.box("f1", 3, 3.0, "distances.csv", "distance-histograms.png", "file")
+    c.box("f2", 3, 1.0, "regions.csv", "", "file")
+    c.arrow("inst", "hist"); c.arrow("hist", "f1"); c.arrow("hist", "reg")
+    c.arrow("reg", "cmp"); c.arrow("cmp", "f2")
+
+
+def part_10(c):
+    c.box("inst", 0, 2.0, "12 public instances", "family, n, mean degree", "data")
+    c.box("twin", 1, 2.0, "Synthetic twins", "4 noise models x 2 seeds\n(pipelines.synthetic)", "data")
+    c.box("stat", 2, 2.0, "Truth-free statistics", "degrees, d quantiles, triangles,\nanchor hops, KS to public",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "fingerprint.csv", "fingerprint.png", "file")
+    c.arrow("inst", "twin"); c.arrow("twin", "stat"); c.arrow("stat", "f")
+
+
+def part_11(c):
+    c.box("inst", 0, 2.0, "Public + twins", "2 noise models, seed 0", "data")
+    c.box("solve", 1, 2.0, "Reviewed solver, 5 s", "combined lifting,\nin-process, 1 thread", "solve")
+    c.box("cmp", 2, 2.0, "Objective level", "objective / R_hat^2, |r| > delta;\ntwins: error vs x_true",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "objective-level.csv", "objective-level.png", "file")
+    c.arrow("inst", "solve"); c.arrow("solve", "cmp"); c.arrow("cmp", "f")
+
+
+def part_12(c):
+    c.box("spec", 0, 2.0, "Suite settings", "A, B, C, D, H0-H5;\nn up to 5000; 3 seeds", "data")
+    c.box("gen", 1, 2.0, "Generate", "region, disk graph, repair,\nanchors, noise, x0", "data")
+    c.box("f1", 2, 3.0, "instances/*.npz", "not tracked by Git", "file")
+    c.box("f2", 2, 1.0, "manifest.csv", "suite-layouts.png", "file")
+    c.arrow("spec", "gen"); c.arrow("gen", "f1"); c.arrow("gen", "f2")
+
+
 CHARTS = {
     "01-graph-and-outliers": ("01  Graph structure and outliers: process", [
         ("graph_structure.py: triangle flags, connectivity, trilateration, baseline fit (no ground truth)", part_01),
@@ -363,6 +400,11 @@ CHARTS = {
         ("fold_strain.py: where trusted edges stay unfit", part_06)]),
     "04-a-optimality": ("04  Type A optimality: process", [
         ("run.py: squared loss, as the handout specifies for A", part_07)]),
+    "07-synthetic-data": ("07  Synthetic data: process", [
+        ("measurement_model.py: how the public instances were made (no solver)", part_09),
+        ("fingerprint.py: public against twins under four noise models (no solver)", part_10),
+        ("objective_level.py: reviewed solver at 5 s on public and twins, in-process", part_11),
+        ("generate.py: the instance suite for the next milestones", part_12)]),
 }
 
 

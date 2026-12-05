@@ -59,6 +59,7 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 | [02-refinement-ablations](02-refinement-ablations/README.md) | weight_sweep, recycling, edge_pruning | Do weights, recycling, or pruning during the optimization help? | Only a few percent; the trusted start is the gain |
 | [03-benchmark-and-layouts](03-benchmark-and-layouts/README.md) | benchmark, fold_strain | As graded, do we beat both baselines, and where are the errors? | trusted_mds_lm never loses at 20 s; errors are regional on B and C |
 | [04-a-optimality](04-a-optimality/README.md) | (one) | Can type A still improve? | No: we already reach the best of 300 restarts |
+| [07-synthetic-data](07-synthetic-data/README.md) | measurement_model, fingerprint, objective_level, generate | Can we generate networks like the hidden ones, with true positions? | Yes: disk graph, wrong distances uniform on [0, 2R], delta = R/16; twins are as hard as the public instances (within 4%) |
 
 ## Localization solver experiments
 
