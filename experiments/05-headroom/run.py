@@ -4,7 +4,7 @@ Nothing graded changes. Parts (run in this order; depth reuses breadth's best po
   breadth   4 start/warm-up variants x 5 seeds of the reviewed combined solver at 20 s each
   depth     one 300 s run lifting until 3 lifts in a row fail, alone and from breadth's best point
 
-    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py   # about 70 minutes
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py   # about 25 minutes
     python -B experiments/05-headroom/run.py --only depth --instances C_1 --budget 120
     python -B experiments/05-headroom/run.py --plot-only
 """
