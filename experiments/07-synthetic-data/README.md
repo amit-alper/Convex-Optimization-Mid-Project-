@@ -254,7 +254,8 @@ Run of 2026-12-05 in PyCharm's terminal (not a quiet machine; 5 s results may sh
 1. **B and C: solver failures on all 12 instances.**
    - The reviewed objective is above the truth's local minimum: B by a median of +2.9% (range +1.1 to +6.4%), C by +0.8% (+0.7 to +2.8%).
    - Started near the truth, the same recipe keeps 4-8% of nodes off by more than R (against 19-51% from its own start) and ends 0.1-0.6% *below* `truth_local`.
-   - So the start is what fails on B and C. A better start would gain about 1-3% in the graded objective, far more than any speed-up measured in experiment 06 or M1.
+   - So on the synthetic networks the start is what fails on B and C, and a better start could lower the objective by about 1-3%. That is more than any speed-up measured in experiment 06 or M1.
+   - This sets targets, not solver changes. The noise type of the public instances is not identifiable (M0), so the result must first hold under the additive noise model too. Any change must then win on the public instances through the course runner.
 2. **D: a data failure.**
    - The reviewed objective is 1.0-1.3% *below* the truth's local minimum.
    - Started near the truth, the recipe still drifts to layouts with 24-51% of nodes off by more than R, and lower objectives.
