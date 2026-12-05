@@ -35,6 +35,7 @@ INSTANCES = ("B_1", "B_2", "B_3", "C_1", "C_2", "C_3", "D_1", "D_2", "D_3")
 FACTORS = (1.0, 1.25, 1.5, 2.0, 4.0)
 COLORS = {"B": BLUE, "C": ORANGE, "D": AQUA}
 HEADROOM = ROOT / "results" / "05-headroom" / "tables" / "breadth.csv"
+MIN_GAP_PCT = 0.1     # below this the 5 s -> 20 s gap is noise, and a share of it closed means nothing
 
 
 def run_scaled(param, factor):
@@ -99,7 +100,7 @@ def summarize(tables, rows):
         cells = []
         for f in factors:
             gain = 100 * (base - median[f]) / base
-            closed = 100 * (base - median[f]) / (base - long_) if long_ and base > long_ else np.nan
+            closed = 100 * (base - median[f]) / (base - long_) if long_ and gap >= MIN_GAP_PCT else np.nan
             out.append({"instance": name, "factor": f, "median_objective": median[f], "gain_pct": round(gain, 3),
                         "gap_closed_pct": round(closed, 1), "gap_5s_to_20s_pct": round(gap, 3)})
             if f != 1.0:
@@ -109,7 +110,7 @@ def summarize(tables, rows):
               ("instance", "factor", "median_objective", "gain_pct", "gap_closed_pct", "gap_5s_to_20s_pct"))
     lines.append("")
     lines.append("Cells: median gain over the reviewed 5 s solver (share of the 5 s → 20 s gap closed; "
-                 "left out where 5 s already matches 20 s).")
+                 f"left out where the gap is below {MIN_GAP_PCT:g}%).")
     (tables / "speedup.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return out
