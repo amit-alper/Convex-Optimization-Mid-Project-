@@ -135,7 +135,8 @@ deadline in those 2 runs (replays had shown the end of GNC drifting between 1.4 
 1. **Do not pursue speed-ups (sparse reuse, LU, JAX) for the objective.** At the realistic ×1.25
    they gain nothing beyond noise, and at 5 s the solver already matches the 20 s result. Only B_3
    gains (+0.6–0.8%), and only at ×2–4, which needs compiled kernels and their JIT cost in a fresh
-   5 s process. Speed work is worth it only to make room for a new stage that needs time.
+   5 s process. On these instances, speed work pays only by making room for a new stage (see
+   "When speed would help" below).
 2. **Speed is not needed as insurance against a slower grading machine.** A 25% slower machine costs at
    most 0.3%. Only a 2× slower one costs up to 1.9%.
 3. **The extra 15 s at 20 s buy about 0.2% on average.** Improvements have to come from what the
@@ -144,5 +145,28 @@ deadline in those 2 runs (replays had shown the end of GNC drifting between 1.4 
 4. **The C_3 outliers are closed.** None in 20 course-runner probes or any other run on a quiet
    machine. Timing runs should be started from Windows Terminal on a quiet machine
    (`confirmation.cmd`).
+
+**When speed would help.** On the 9 public instances the current solver gains nothing from speed.
+It would gain under any of these circumstances:
+
+- **A new stage needs time.** The 5 s recipe already finishes what it does. A stage that does not fit
+  in 5 s (the B trusted warm-up, a second B start, more lift attempts) would need the room. The stage
+  is what pays then; speed only makes it fit.
+- **Hidden instances are larger or harder.** Ours converge early: at ×4 the 5 s recipe returns at a
+  median 11.9 s of 20 s. A larger problem acts like a slower machine, and at ×0.5 the 5 s solver
+  loses up to 1.9% (C_1) and 1.0% (C_3).
+- **The grading machine is about 2× slower.** 25% slower costs at most 0.3%; 2× slower costs up to
+  1.9%. The grader's hardware is unknown.
+- **Hidden B instances behave like B_3.** B_3 is the only instance that gains steadily with speed
+  (+0.6–0.8% at ×2–4) and has the largest 5 s → 20 s gap (1.2–1.7%). Only a large speed-up (×2 or
+  more) helps there; ×1.25 does not.
+- **Runs are cut off by their deadline under load.** In the first run GNC ended at 1.4–2.1 s against
+  its 2.75 s deadline, and 2 C_3 runs under background load ended 35–58% worse. A faster GNC adds
+  margin. On a quiet machine this did not happen in 60 C_3 runs.
+
+**Next.** The next branch builds synthetic data to test the second and third circumstances: run the
+reviewed 5 s solver on larger synthetic instances (and at ×0.5) and measure its 5 s → 20 s gap. If
+the gap stays under about 0.5%, speed work stays shelved. If it grows with size, a speed-up becomes
+worth its cost, starting with sparse-structure reuse in weighted LM.
 
 Limits: one machine; in-process emulation speeds every stage up equally, while a real speed-up is uneven.
