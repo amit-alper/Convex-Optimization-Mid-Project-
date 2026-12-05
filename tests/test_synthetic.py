@@ -11,7 +11,8 @@ from scipy.sparse.csgraph import connected_components
 
 from pipelines.paths import COURSE
 from pipelines.synthetic import (
-    DELTA_PER_R, FAMILIES, generate, place_holes, to_instance, twin, u_region,
+    DELTA_PER_R, FAMILIES, generate, mirror_across_anchor_line, place_holes, position_error, to_instance, twin,
+    u_region,
 )
 
 sys.path.insert(0, str(COURSE))
@@ -109,6 +110,21 @@ class SyntheticTests(unittest.TestCase):
         param = to_instance(twin(public, 0))
         self.assertEqual((param.kind, param.n), ("B", public.n))
         self.assertAlmostEqual(len(param.edges) / len(public.edges), 1.0, delta=0.05)
+
+    def test_position_error_forgives_the_mirror_image_only_for_collinear_anchors(self):
+        strip = to_instance(generate("B", 400, seed=0))
+        radius = strip.meta["synthetic"]["radius"]
+        mirrored = mirror_across_anchor_line(strip.x_true, strip.anchor_pos)
+        self.assertGreater(np.abs(mirrored - strip.x_true).max(), 0.01)
+        np.testing.assert_allclose(mirrored[strip.anchor], strip.anchor_pos, atol=0.05)   # anchors near the line
+        self.assertEqual(position_error(strip, strip.x_true, radius), (0.0, 0.0, False))
+        rmse, off, flag = position_error(strip, mirrored, radius)
+        self.assertTrue(flag)
+        self.assertAlmostEqual(rmse, 0.0, places=9)
+        square = to_instance(generate("D", 400, seed=0))
+        moved = square.x_true + np.array([2 * square.meta["synthetic"]["radius"], 0.0])
+        rmse, off, flag = position_error(square, moved, square.meta["synthetic"]["radius"])
+        self.assertEqual((round(rmse, 9), off, flag), (2.0, 1.0, False))
 
     def test_saved_file_loads_with_the_course_loader(self):
         made = generate("B", 300, seed=1)

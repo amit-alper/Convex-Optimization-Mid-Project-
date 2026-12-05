@@ -296,6 +296,35 @@ def to_instance(synthetic):
     return problem.Instance(synthetic.arrays, synthetic.meta)
 
 
+# ---- position errors (need x_true) -------------------------------------------------------------
+
+COLLINEAR_SPREAD = 0.1        # anchor_spread below this: the mirror image fits equally (core/features.py)
+
+
+def mirror_across_anchor_line(x, anchor_pos):
+    """Reflection of x across the least-squares line through the anchors."""
+    center = anchor_pos.mean(axis=0)
+    direction = np.linalg.svd(anchor_pos - center)[2][0]
+    offset = x - center
+    return center + 2 * (offset @ direction)[:, None] * direction - offset
+
+
+def position_error(param, x, radius):
+    """(RMS error / radius, share of nodes off by more than radius, mirrored) against param.x_true.
+
+    With collinear anchors the mirror image across the anchor line fits every distance equally, so
+    it is also compared and the smaller error counts (mirrored = True then).
+    """
+    singular = np.linalg.svd(param.anchor_pos - param.anchor_pos.mean(axis=0), compute_uv=False)
+    candidates = {False: x}
+    if len(singular) < 2 or singular[1] < COLLINEAR_SPREAD * singular[0]:
+        candidates[True] = mirror_across_anchor_line(x, param.anchor_pos)
+    errors = {k: np.linalg.norm(c - param.x_true, axis=1) / radius for k, c in candidates.items()}
+    mirrored = min(errors, key=lambda k: np.mean(errors[k] ** 2))
+    error = errors[mirrored]
+    return float(np.sqrt(np.mean(error ** 2))), float(np.mean(error > 1)), mirrored
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--family", choices=sorted(FAMILIES), default="C")

@@ -30,8 +30,7 @@ import numpy as np  # noqa: E402
 
 import gnc_v5_lbfgsb_combined_lifting as reviewed  # noqa: E402
 import problem  # noqa: E402
-from core.features import anchor_spread  # noqa: E402
-from pipelines.synthetic import to_instance, twin  # noqa: E402
+from pipelines.synthetic import position_error, to_instance, twin  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("measurement_model", Path(__file__).with_name("measurement_model.py"))
 _model = importlib.util.module_from_spec(_spec)
@@ -45,15 +44,6 @@ SOURCES = ("public",) + NOISE_KINDS
 COLORS = dict(zip(SOURCES, (BLUE, ORANGE, AQUA)))
 FIELDS = ("instance", "family", "source", "runtime_s", "objective", "normalized_objective", "share_beyond_delta",
           "objective_at_truth", "objective_over_truth", "rmse_over_R", "nodes_off_by_R", "mirrored")
-
-
-def mirror_across_anchor_line(x, param):
-    """Reflection of x across the least-squares line through the anchors."""
-    center = param.anchor_pos.mean(axis=0)
-    direction = np.linalg.svd(param.anchor_pos - center)[2][0]
-    offset = x - center
-    along = offset @ direction
-    return center + 2 * along[:, None] * direction - offset
 
 
 def solve(param):
@@ -74,14 +64,9 @@ def row_for(name, source, param):
            "mirrored": ""}
     if param.x_true is not None:
         truth = param.objective(param.x_true)
-        candidates = {False: x}
-        if anchor_spread(param) < 0.1:
-            candidates[True] = mirror_across_anchor_line(x, param)
-        errors = {k: np.linalg.norm(c - param.x_true, axis=1) / r_hat for k, c in candidates.items()}
-        mirrored = min(errors, key=lambda k: np.mean(errors[k] ** 2))
-        error = errors[mirrored]
+        rmse, off, mirrored = position_error(param, x, r_hat)
         row.update(objective_at_truth=truth, objective_over_truth=objective / truth,
-                   rmse_over_R=float(np.sqrt(np.mean(error ** 2))), nodes_off_by_R=float(np.mean(error > 1)),
+                   rmse_over_R=rmse, nodes_off_by_R=off,
                    mirrored=int(mirrored))
     return row
 

@@ -387,6 +387,32 @@ def part_12(c):
     c.arrow("spec", "gen"); c.arrow("gen", "f1"); c.arrow("gen", "f2")
 
 
+def part_13(c):
+    c.box("inst", 0, 2.0, "57 suite instances", "A, B, C, D, H0-H5;\nn up to 5000", "data")
+    c.box("run", 1, 2.0, "Course runner", "reviewed solver, 5 s and 20 s;\nfresh process, one thread", "solve",
+          width=3.3)
+    c.box("cmp", 2, 2.0, "Safety and gap", "status, time / budget, memory;\n5 s -> 20 s gap; error vs x_true",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "scaling.csv", "scaling.md, scaling.png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
+def part_14(c):
+    c.box("inst", 0, 2.0, "Seed 0 of 19 configs", "", "data")
+    c.box("run", 1, 2.0, "probe.py", "reviewed solver, 5 s and 20 s;\nfresh process, budget log", "solve")
+    c.box("cmp", 2, 2.0, "Stage end times", "init, warm-up, GNC (mu = 1?),\npolish, lift status", "measure")
+    c.box("f", 3, 2.0, "stages.csv", "stages.md, stages.png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
+def part_15(c):
+    c.box("inst", 0, 2.0, "10 configs x 3 seeds", "n = 5000 and public sizes", "data")
+    c.box("run", 1, 2.0, "probe.py --factor N", "5 s recipe, time settings x N;\nN = 0.5, 1, 2", "solve")
+    c.box("cmp", 2, 2.0, "Gain over N = 1", "2x slower machine,\n2x faster solver", "measure")
+    c.box("f", 3, 2.0, "slow-machine.csv", "slow-machine.md, .png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
 CHARTS = {
     "01-graph-and-outliers": ("01  Graph structure and outliers: process", [
         ("graph_structure.py: triangle flags, connectivity, trilateration, baseline fit (no ground truth)", part_01),
@@ -404,7 +430,10 @@ CHARTS = {
         ("measurement_model.py: how the public instances were made (no solver)", part_09),
         ("fingerprint.py: public against twins under four noise models (no solver)", part_10),
         ("objective_level.py: reviewed solver at 5 s on public and twins, in-process", part_11),
-        ("generate.py: the instance suite for the next milestones", part_12)]),
+        ("generate.py: the instance suite for the next milestones", part_12),
+        ("M1 scaling.py: safety and the 5 s -> 20 s gap as graded (course runner)", part_13),
+        ("M1 stages.py: where the time goes, fresh process", part_14),
+        ("M1 slow_machine.py: the 5 s solver emulated 2x slower and 2x faster", part_15)]),
 }
 
 
