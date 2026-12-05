@@ -1,0 +1,6 @@
+8d3c60576073960deaac7330c95b1d54091d2a65
+Fixed-work replay on logical CPU [2]
+Python 3.12.3 NumPy 2.5.5 SciPy 1.18.1
+9b005f474fe683abdde9658ab385e872ddf422f23de8f152fb20d730e854fb84  experiments/trust_lift_continuation/incumbents/B_1.npz
+ea18a32d61bd5f3bd78dafaf4247d229d9ebcab1a15607bd50dfd4119157ae19  experiments/trust_lift_continuation/incumbents/C_1.npz
+b16bac5132ff5aff216b9c95e6288e693f6f9d99f3836707cf8a41c6d3b752dd  experiments/trust_lift_continuation/incumbents/D_1.npz

@@ -1,0 +1,13 @@
+instance,repeat,order,arm,escape_budget_s
+B_1,1,1,restart-control,10.0
+B_1,1,2,trust-then-unweighted,10.0
+C_1,1,1,trust-then-unweighted,10.0
+C_1,1,2,restart-control,10.0
+D_1,1,1,restart-control,10.0
+D_1,1,2,trust-then-unweighted,10.0
+B_1,2,1,trust-then-unweighted,10.0
+B_1,2,2,restart-control,10.0
+C_1,2,1,restart-control,10.0
+C_1,2,2,trust-then-unweighted,10.0
+D_1,2,1,trust-then-unweighted,10.0
+D_1,2,2,restart-control,10.0
