@@ -24,3 +24,5 @@ run_python -m experiments.dimension_lifting_4d.recovery_benchmark verify docs/be
 ```
 
 The run requires a fresh output directory. It saves every reduced seed, optimized stage endpoint and retained planar layout plus full-precision JSON records and environment metadata.
+
+The [recovery report](../../docs/benchmarks/sequential-height-recovery/REPORT.md) includes the objectives at every dimension change and the limitations of this comparison.

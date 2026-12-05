@@ -27,3 +27,5 @@ Use a fresh output directory. The fixed order is B_1 (3D, 4D), C_1 (4D, 3D), D_1
 The output contains the environment and input hashes, one JSON record per arm with stage scores, runtimes and stopping reasons, and the seed, bounded solution and retained planar coordinates for every successful lift. Unavailable seeds are explicitly recorded and the retained coordinates are always saved.
 
 The six measured trials, including the per-stage scores and saved coordinates, are in the [pilot report](../../docs/benchmarks/dimension-lifting-4d/REPORT.md).
+
+The recovery-only follow-up starts from those archived bounded layouts and tests sequential removal of the two height coordinates. [Protocol and reproduction](SEQUENTIAL_RECOVERY.md) · [Results and stage traces](../../docs/benchmarks/sequential-height-recovery/REPORT.md)
