@@ -2,7 +2,7 @@
 
 **Optimization 67731 · Team algorithm overview**
 
-This document describes the combined solver reviewed at commit [`4944b15`](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/commit/4944b15) and the experiments that led to it. It explains the ideas behind the algorithm. The [developer guide](../README.md#quick-start) covers the shared tools, and the [final benchmark report](benchmarks/final-4944b15/REPORT.md) provides the complete results. The final team submission remains subject to coordination among the team members.
+This document describes the combined solver reviewed at commit [`4944b15`](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/commit/4944b15) and the experiments that led to it. It explains the ideas behind the algorithm. The [developer guide](DEVELOPMENT.md) covers the shared tools, and the [final benchmark report](benchmarks/final-4944b15/REPORT.md) provides the complete results. The final team submission remains subject to coordination among the team members.
 
 **Start with the [interactive visualization guide](viewers/README.md).** The guide lists 12 offline viewers, explains playback, and shows where each stage begins in the recordings. The guide links to the published viewer bundle.
 

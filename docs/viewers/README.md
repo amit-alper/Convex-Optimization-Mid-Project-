@@ -53,4 +53,4 @@ To regenerate the overview’s two illustrations, run `python -B docs/figures/pl
 
 The `optimization-viewers-v1` tag points to the independently reviewed documentation at `9176d68`. The release includes both the ZIP and the same checksum tracked in this guide. [GitHub release](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/releases/tag/optimization-viewers-v1) · [Download SHA256SUMS](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/releases/download/optimization-viewers-v1/SHA256SUMS)
 
-[Algorithm overview](../ALGORITHM_OVERVIEW.md) · [Developer guide](../../README.md#quick-start)
+[Algorithm overview](../ALGORITHM_OVERVIEW.md) · [Developer guide](../DEVELOPMENT.md)
