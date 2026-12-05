@@ -5,7 +5,7 @@ This is the original teammate proposal. The [Phase 1 integration notes](team-int
 Status: this branch (`refine/fit-gnc-pipeline`, from `refinemnt_and_graph_sturtcure`) is shaped to
 fit that pipeline. **No merge yet.** The teammates' branches were only inspected, never changed.
 
-## The other pipeline (branch `feature/localization-solver`, built on `adi_master`)
+## The reviewed localization pipeline at `9e97beb`
 
 ```
 start (model, budget) -> x       rubber band + spread | hop-count MDS | MDS, picked by anchor_spread
@@ -66,9 +66,9 @@ at most 15 ms (C_1, single thread).
 **Dropped:** regional reflect/rotate repair. Their `docs/research/graph-patch-escape.md` found it
 no better than random perturbations.
 
-## Merge-day checklist (later, needs approval)
+## Original merge-day checklist
 
-1. Branch from `origin/feature/localization-solver`.
+1. The original baseline is archived at `archive/localization-solver-9e97beb`. For new experiments, follow the [shared development workflow](research/team-integration.md#start-independent-work).
 2. Bring over these files and folders:
    `solvers/graph/`, `solvers/outliers/`, `solvers/core/trust.py`,
    `solvers/initialization/trusted_mds.py`, `solvers/initialization/trusted_starts.py`,
