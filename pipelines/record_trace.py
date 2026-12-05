@@ -17,7 +17,9 @@ def main(default_solver=None, *, render=True):
         parser.add_argument("solver", type=Path, help="Python file providing solve(param, max_time, record=...)")
     parser.add_argument("--run", choices=("short", "long"), default="short")
     parser.add_argument("--output", type=Path, help="new NPZ path (defaults to results/)")
+    parser.add_argument("--record-only", action="store_true", help="save the trace for later rendering")
     args = parser.parse_args()
+    render = render and not args.record_only
 
     public = {path.name: path for path in (COURSE / "public").glob("*.npz")}
     if args.instance not in public:
@@ -54,10 +56,12 @@ def main(default_solver=None, *, render=True):
     trace = Trace(instance.name, f"{solver_file.stem} ({budget:g} s diagnostic)")
     param = problem.load(instance)
     np.random.seed(0)
-    solve(param, budget, record=trace.record)
+    solve(param, budget, record=trace)
     try:
         trace.save(output)
         print(f"Saved {len(trace.positions)} snapshots to {output}")
+        if trace.lifting:
+            print(f"Included {len(trace.lifting)} lifting and recovery snapshots")
         if render:
             render_trace(trace, problem, param, viewer)
     except (OSError, ValueError) as error:

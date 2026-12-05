@@ -1,0 +1,20 @@
+{
+  "start_utc": "2026-12-01T18:45:40.495958+00:00",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "executable": "/home/liam0/Convex-Optimization-Mid-Project-/.venv/bin/python",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.10.8",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "affinity": [
+    2
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  }
+}

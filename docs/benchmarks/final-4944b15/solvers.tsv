@@ -1,0 +1,6 @@
+arm	solver	commit
+mds_pgd	/tmp/localization-final.cwgHt4Ly/release/solvers/mds_pgd.py	4944b15162ebdd36893270133fed2ee494632435
+lm	/tmp/localization-final.cwgHt4Ly/release/solvers/levenberg_marquardt.py	4944b15162ebdd36893270133fed2ee494632435
+gnc_v5	/tmp/localization-final.cwgHt4Ly/original/solvers/gnc_v5.py	3153ccd49b693709d816eba9da4a37263cedfd8c
+lbfgsb	/tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb.py	4944b15162ebdd36893270133fed2ee494632435
+combined	/tmp/localization-final.cwgHt4Ly/release/solvers/gnc_v5_lbfgsb_combined_lifting.py	4944b15162ebdd36893270133fed2ee494632435

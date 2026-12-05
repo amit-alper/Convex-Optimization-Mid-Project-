@@ -1,0 +1,15 @@
+# Prior experiments
+
+These snapshots accompany the final benchmark. Each measurement retains its original protocol and provenance.
+
+| Evidence | Provenance | Files |
+|---|---|---|
+| Course baselines and original GNC-v5 | `docs/gnc_v5-results.md` at `3153ccd`, retained in `4944b15`. The historical GNC-v5 cohort used concurrent jobs. | [Report](course-baselines.md) |
+| L-BFGS-B vs BB-PGD and weighted LM | Original shared saved planar handoffs, corrected cutoff scoring reviewed at `e0e83fe`. Review copy from `/tmp/lbfgsb-fix-review.rvCeO4gP/isolated/polish-trials.csv`. | [Protocol](lbfgsb-polish.md) · [Independent recheck](polish-independent-recheck.csv) |
+| Dimension lifting and gradual recovery | Independent cutoff-fixed review of `4e2ebe2`. The recovery-only arms share the saved 3D point. The complete arms share and are both charged for the lift. Review copy from `/tmp/lifting-fix-review.v692P3R2`. | [Dimension report](dimension-lifting.md) · [Dimension recheck](dimension-independent-recheck.csv) · [Continuation report](height-continuation.md) · [Recovery only](recovery-only-independent-recheck.csv) · [Complete matched trials](complete-lift-independent-recheck.csv) |
+| Historical single-lift integration | Independent solver runs from the earlier integration. The original archive is `results/lifting-integration-4e2ebe2/official.csv`. Its integrated arm has dirty-worktree metadata. | [Report](lifting-integration.md) · [Original CSV](legacy-integration-official.csv) |
+| Short lifting | Fused study archived in `7b1266e`, with adapter at `8041449`. Shared-incumbent trials and separate timed solver calls appear in different CSVs. | [Report](short-lifting-fused.md) · [Matched](short-lifting-matched.csv) · [Live](short-lifting-live.csv) · [Provenance](short-lifting-provenance.json) |
+| Short escape allocation | Independent runs under rotating orders at `74530a4`, archived in `01684ee`. | [Report](short-allocation.md) · [Official CSV](short-allocation-official.csv) |
+| Repeated lifting | Same live first lift, continued into the optional repeat. Pilot and extension archives from the repeated-lifting worktree, documented in `eec46b8` and inherited in `4944b15`. | [Report](repeated-lifting.md) · [Pilot](repeated-lifting-pilot.csv) · [Extension](repeated-lifting-extension.csv) |
+| Fused callback | Invocation-local fix independently reviewed at `33d13e4`. CSVs copied from `/tmp/fused-edge-fix-review.1SzwRtlp/fixed-work`. Sparse reuse is an exploratory sibling at `0cb96a5`. | [Fusion report](fused-edge.md) · [Evaluation work](fusion-evaluation-independent-recheck.csv) · [Optimization work](fusion-optimization-independent-recheck.csv) · [Sparse reuse](sparse-reuse-exploratory.md) |
+| Pipeline hardening | Earlier `4944b15` versus `4f3fc51` review. Stage traces used probes and the extra D_2 checks used the public entry point. Copied from `/tmp/pipeline-hardening-review.7Epwy60X`. | [Stage summary](hardening-stage-summary.txt) · [D_2 direct measurements](hardening-D2-direct.csv) |

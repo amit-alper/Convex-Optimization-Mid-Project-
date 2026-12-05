@@ -2,9 +2,17 @@
 
 Mid-semester project for Optimization 67731, Topic 4.
 
+## Algorithm overview
+
+The combined solver uses geometric initialization, graduated non-convexity for robustness, and weighted Levenberg–Marquardt, then polishes with L-BFGS-B. For Huber instances it can escape a planar local minimum by lifting into 3D along a verified negative-curvature direction and gradually reducing the allowed height back to zero. It retains the best feasible planar result.
+
+**[Read the algorithm overview](docs/ALGORITHM_OVERVIEW.md)** · **[See the final benchmark](docs/benchmarks/final-4944b15/REPORT.md)** · **[Open the interactive viewers](docs/viewers/README.md)** · **[Developer quick start](#quick-start)**
+
 ## Quick Start
 
 Use Git and Python 3.12. In PowerShell, `python --version` should show Python 3.12. A clone contains the supplied runner and public instances under `course_package/`. [Course package README](course_package/README.md) · [Project handout](Project_handout.pdf)
+
+The reviewed course entry point is [`solvers/gnc_v5_lbfgsb_combined_lifting.py`](solvers/gnc_v5_lbfgsb_combined_lifting.py). The Quick Start checks it with the supplied runner and sets up a separate example solver for local development.
 
 ### WSL or Linux
 
@@ -15,7 +23,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 git switch -c feature/my-algorithm
 cp solvers/example_initialized_pgd.py solvers/my_algorithm.py
-.venv/bin/python -B course_package/test_solver.py course_package/example_solver.py --only A_1.npz B_1.npz --run short
+.venv/bin/python -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only A_1.npz B_1.npz --run short
 .venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/my_algorithm.py --only A_1.npz --run short --output results/my-algorithm.csv
 .venv/bin/python -B -m visualization.visualize A_1.npz solvers/my_algorithm.py --run short --output my-algorithm.png
 .venv/bin/python -B -m pipelines.record_trace A_1.npz solvers/my_algorithm.py --run short --output results/my-algorithm.npz
@@ -32,7 +40,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 git switch -c feature/my-algorithm
 Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
-.\.venv\Scripts\python.exe -B course_package/test_solver.py course_package/example_solver.py --only A_1.npz B_1.npz --run short
+.\.venv\Scripts\python.exe -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only A_1.npz B_1.npz --run short
 .\.venv\Scripts\python.exe -B -m pipelines.benchmark solvers/solver.py solvers/my_algorithm.py --only A_1.npz --run short --output results/my-algorithm.csv
 .\.venv\Scripts\python.exe -B -m visualization.visualize A_1.npz solvers/my_algorithm.py --run short --output my-algorithm.png
 .\.venv\Scripts\python.exe -B -m pipelines.record_trace A_1.npz solvers/my_algorithm.py --run short --output results/my-algorithm.npz
@@ -42,7 +50,7 @@ Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py
 
 The course smoke test should show `ok` for `A_1.npz` and `B_1.npz`. Open `results/my-algorithm.html` in a browser, and look in `results/` for the CSV, PNG, NPZ, and diagnostic report. Edit `solvers/my_algorithm.py` on your task branch to develop your solver. Use fresh output names on repeat runs. The `-B` flag keeps Python bytecode caches out of the course package.
 
-For another task in an existing checkout, run `git switch main` and `git pull --ff-only origin main`, then create a fresh task branch and solver file.
+For another localization task in an existing checkout, switch to `main` and run `git pull --ff-only origin main`, then create a fresh task branch and solver file. The shared team integration base and isolated experiment branches have their own workflow. [Team research index](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/blob/ee3aa9201539c913a8d5439262397b075e695c6a/docs/research/team-integration.md)
 
 ## Repository layout
 
@@ -52,25 +60,38 @@ solvers/                       solver files: each defines solver(param, max_time
   pgd.py                       PGD from x0
   mds_pgd.py                   baseline 1: MDS-MAP start + PGD
   levenberg_marquardt.py       baseline 2: Levenberg–Marquardt from x0
+  gnc_v5.py                    robust start + LM warm-up + GNC + polish (Adi's solver, see "gnc_v5" below)
   example_initialized_pgd.py   template: an initializer and an optimizer under one budget
   optimizers/                  algorithms, one file per method: run_<method>(param, max_time, *, x0=None, record=None)
     pgd.py                     run_pgd: projected gradient descent with Armijo backtracking
     levenberg_marquardt.py     run_lm: damped Gauss-Newton with Huber IRLS weights
+    weighted_lm.py             LM with any IRLS weight rule, sparse LU or preconditioned CG steps
+    gnc.py                     graduated non-convexity (Geman–McClure) around weighted_lm
+    bb_pgd.py                  projected gradient with Barzilai–Borwein steps
   initialization/              starting points, one file per family; each takes param and returns a projected array
     baseline_initialization.py from_x0, random_start, collapsed_start, mds_start
     mds.py                     MDS-MAP steps behind mds_start
+    hop_mds.py                 MDS-MAP on hop counts, with landmarks
+    rubber_band.py             anchored harmonic embedding, then spread
   core/
     derivatives.py             Model: residuals, gradient, sparse Jacobian, Huber weights
+    weights.py                 IRLS weight rules (squared, Huber, Geman–McClure)
+    budget.py                  Budget: internal deadline, best projected point so far, sub-budgets
+    pipeline.py                run a start and a list of steps under one Budget
+    features.py                anchor_spread (collinear anchors), anchor_detour (holes)
 pipelines/                     command-line tools that run and analyze solver files
   benchmark.py                 compare solver files on the public instances (CSV)
   record_trace.py              record a solver's convergence trace (NPZ) and render its HTML viewer
   trace_diagnostics.py         report trace scores and edge losses against the collapsed reference
+  values.py                    run solvers in parallel; keep and score values in a JSON file
+  inspect_run.py               per-step objectives and residual histogram of a budget-based solver
   convergence_trace.py         the shared Trace format
   paths.py                     repository locations (ROOT, COURSE, RESULTS, SOLVERS)
 visualization/
   visualize.py                 static PNG of an instance and solver results
   render_trace.py              redraw a saved trace as an HTML viewer or GIF
   trace_viewer.html            viewer template
+  trajectory_viewer.html       elapsed-time comparison and 3D playback template
 examples/                      artificial_trace.py and pgd_trace.py demonstrations
 tests/                         unittest suite
 course_package/                supplied runner, official objective, projection, and public instances (use as supplied)
@@ -184,7 +205,7 @@ To record from Python, pass a recorder and save the trace after the algorithm re
 from pipelines.convergence_trace import Trace
 
 trace = Trace("A_1.npz", "My diagnostic run")
-solve(param, 20, record=trace.record)
+solve(param, 20, record=trace)
 trace.save("results/my-trace.npz")
 ```
 
@@ -200,6 +221,33 @@ The artificial example below uses prescribed positions and synthetic timing. The
 Open `results/artificial-trace.html` directly in a modern browser. The file embeds the frames and controls and works offline. Use **Play/Pause**, **Previous/Next**, the left and right arrow keys, or the **Frame** slider. The **Speed** menu ranges from 0.25× to 4×. Playback holds the final frame for 1.5 seconds at normal speed before looping.
 
 In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. Use the Matplotlib environment above. For repeat runs, choose a fresh trace or viewer path with `--output`. An explicit `.gif` output path still exports a GIF.
+
+### Compare trajectories and inspect lifting
+
+Pass saved NPZs of the same instance to `visualization.render_trace` for an offline comparison. Each 2D panel shows its last recorded planar snapshot on the shared elapsed-time cursor. The objective plot uses course-projected planar scores. Play, pause, seek, or step between recorded samples. Elapsed time follows each recording and the viewer holds a position until another snapshot is available. It draws no interpolated layouts. Use `--interactive` to open this viewer for a single trace.
+
+When a trace includes lifting samples, the viewer adds a rotatable 3D view with a stage selector. Fixed anchors stay at height zero. Bounded lifted trials and the `h/2` and `h/8` stages use the lifted distance loss computed with 3D edges. Their values appear in the lifted chart. Zero-height recovery candidates have a planar course objective, and the retained point is labeled after validation. The second attempt appears when it runs and a skipped attempt is labeled with its reason. The 2D comparison uses the main planar track throughout. Older saved traces load with their original times and a generic stage label.
+
+Recording `Trace` directly enables stage labels and the auxiliary lifting track. Solver calls without a recorder use the standard path. Diagnostic sampling copies coordinates inside the time budget and can change how much work completes. Use official runs for timing or ranking. The same viewer accepts further planar traces and lifting tracks with different recovery stage labels.
+
+After concurrent timing work is complete, capture all three actual solver paths at the same instance and budget. The long budget is the route that can execute the second lifting attempt.
+
+```bash
+source experiments/lbfgsb_polish/environment.sh
+out=results/optimization-visualizations
+for solver in gnc_v5 gnc_v5_lbfgsb gnc_v5_lbfgsb_combined_lifting; do
+  run_python -m pipelines.record_trace D_1.npz "solvers/$solver.py" --run long --record-only \
+    --output "$out/$solver.npz"
+done
+run_python -m visualization.render_trace "$out/gnc_v5.npz" "$out/gnc_v5_lbfgsb.npz" \
+  "$out/gnc_v5_lbfgsb_combined_lifting.npz" --output "$out/comparison.html"
+run_python -m visualization.render_trace "$out/gnc_v5_lbfgsb_combined_lifting.npz" --interactive \
+  --output "$out/combined-lift.html"
+```
+
+If the virtual environment is in another checkout, substitute `taskset -c "${POLISH_CPU:-2}" /path/to/.venv/bin/python -B` for `run_python` after sourcing the environment here.
+
+To re-render the archived C_1 2D comparison without solving, use the original `gnc_v5-C_1-20s.npz` and the earlier `C_1-lifting-long.npz` as the two inputs. The archived 3D preview uses saved profile stage endpoints and approximate elapsed times summed from the recorded stage durations. Its `c1-profile-stages.npz` can be opened with the single-trace interactive command. These archives cover the earlier single lift. The published bundle includes the L-BFGS-B-only and combined comparisons and full second-attempt playback. [Viewer guide](docs/viewers/README.md)
 
 ## Projected gradient descent experiment
 
@@ -258,6 +306,33 @@ The reserves are timing estimates based on public instance sizes. They may skip 
 ```
 
 In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To build on a baseline, import `run_lm` from `optimizers.levenberg_marquardt` or an initializer from `initialization.baseline_initialization` in your own file in `solvers/`.
+
+## gnc_v5
+
+`solvers/gnc_v5.py` was developed outside this repository and ported here. Its tunable values are in `CONFIG` at the top of the file.
+
+- **Start.** Squared-loss instances (no wrong distances) use MDS-MAP (`mds_start`). Huber instances use the rubber band plus spread (`initialization/rubber_band.py`). When `core.features.anchor_spread` is below 0.1, meaning the anchors are collinear as in type B, they use hop-count MDS (`initialization/hop_mds.py`) instead.
+- **Steps.**
+  - On Huber instances only:
+    - five LM iterations on the squared loss;
+    - GNC with Geman–McClure weights and cutoff 2δ (`optimizers/gnc.py`), using at most 60% of the remaining time.
+  - On all instances:
+    - LM on the graded loss until it stalls;
+    - Barzilai–Borwein projected gradient until the deadline.
+- **Solves and deadline.** LM steps use preconditioned CG (`optimizers/weighted_lm.py`). Every step offers its points to one `core.budget.Budget` with an internal deadline at 85% of `max_time`, and the solver returns the best projected point offered.
+
+`docs/values.json` holds values recorded with the course runner: the standalone versions of both baselines (`baseline_lm`, `baseline_pgd_mds`) and `gnc_v1`–`gnc_v5`. Reproduce and score `gnc_v5` against them, inspect one run, and run its tests:
+
+```sh
+.venv/bin/python -B -m pipelines.values solvers/gnc_v5.py --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m pipelines.inspect_run solvers/gnc_v5.py C_1 --time 5
+.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/gnc_v5.py --run short --output results/gnc_v5-C_1-short.npz
+.venv/bin/python -B -m unittest discover -s tests -p test_gnc_v5.py -v
+```
+
+Results against the team baselines, with layout plots for each instance type, are in [docs/gnc_v5-results.md](docs/gnc_v5-results.md).
+
+`pipelines.values` runs 4 trials at once by default (`--jobs`). Keep it well below the number of cores so the timings stay honest. The `points` column applies the course rule (`common/points.py`) against the other solvers in the `--compare` file. `inspect_run` runs in-process, so its timing is not the official one.
 
 ## Compare saved traces with a collapsed reference
 
