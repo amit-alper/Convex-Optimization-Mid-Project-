@@ -60,6 +60,7 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 | [03-benchmark-and-layouts](03-benchmark-and-layouts/README.md) | benchmark, fold_strain | As graded, do we beat both baselines, and where are the errors? | trusted_mds_lm never loses at 20 s; errors are regional on B and C |
 | [04-a-optimality](04-a-optimality/README.md) | (one) | Can type A still improve? | No: we already reach the best of 300 restarts |
 | [05-headroom](05-headroom/README.md) | breadth, depth | With unlimited time, how much lower can B, C and D go, and from depth or breadth? | Little: 1.3–1.7% on B (from the start; trusted warm-up wins on all 3), ≤0.4% on C and D |
+| [06-speed-at-5s](06-speed-at-5s/README.md) | speedup | Would an N× faster 5 s solver (sparse reuse, LU, JAX) score better? | No: 5 s already matches 20 s, and even ×4 gains nothing beyond noise |
 
 ## Localization solver experiments
 
