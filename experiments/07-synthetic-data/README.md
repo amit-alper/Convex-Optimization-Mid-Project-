@@ -270,3 +270,24 @@ Run of 2026-12-05 in PyCharm's terminal (not a quiet machine; 5 s results may sh
    - Failure here is global (a bad start), not local.
 
 **Caveats.** `truth_local` itself leaves 1-16% of D's nodes off by more than R (0-1% on B and C), so part of D's error is the noise floor. The synthetic measurement model was fitted to the public instances (M0), but it is a model.
+
+### Noise-model check
+
+**Process.** The same accuracy part on twins of the same 18 instances with additive noise (`--noise additive`). With the same seed, the geometry, the edges and the set of wrong distances are identical; only the noise scale changes. Twins and positions are written to `instances-additive/` and `positions-additive/` (gitignored). Tables: `tables/accuracy-additive*.csv`, `tables/accuracy-additive.md`; figure `figures/accuracy-additive.png`.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/07-synthetic-data/run.py --only accuracy --noise additive   # about 6 minutes
+```
+
+**Result (2026-12-05, PyCharm's terminal).** Every verdict holds; only the sizes shift a little.
+
+| config | reviewed above truth-local, multiplicative | additive |
+|---|---:|---:|
+| B-1500 | +2.92% | +2.49% |
+| B-5000 | +2.88% | +3.00% |
+| C-2500 | +0.86% | +1.08% (one seed only +0.14%) |
+| C-5000 | +0.79% | +1.21% |
+| D-1500 | −0.99% | −0.87% |
+| D-5000 | −1.29% | −1.21% |
+
+**Targets for the next experiments (synthetic, both noise models):** shrink the B gap (about 2.5-3%) and the C gap (about 1%) to the truth's local minimum, without worsening D or A. Whether an idea is adopted is decided on the public instances through the course runner, not here.

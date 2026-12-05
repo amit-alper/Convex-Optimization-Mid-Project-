@@ -17,6 +17,7 @@ and the per-node error is compared with hops to the nearest anchor, degree, and 
 
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/07-synthetic-data/run.py --only accuracy   # about 5 minutes
     python -B experiments/07-synthetic-data/run.py --only accuracy --plot-only
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/07-synthetic-data/run.py --only accuracy --noise additive
 """
 
 import argparse
@@ -46,7 +47,33 @@ _spec.loader.exec_module(suite)
 
 CONFIGS = ("B-1500", "B-5000", "C-2500", "C-5000", "D-1500", "D-5000")
 VARIANTS = ("reviewed", "truth_full", "truth_local")
-POSITIONS = suite.INSTANCES.parent / "positions"          # returned positions (gitignored, regenerated)
+NOISE = {"kind": "multiplicative"}                        # set by --noise
+
+
+def suffix():
+    """'' for the suite's multiplicative noise, '-additive' for the sensitivity check."""
+    return "" if NOISE["kind"] == "multiplicative" else f"-{NOISE['kind']}"
+
+
+def instances_dir():
+    return suite.INSTANCES.parent / f"instances{suffix()}"
+
+
+def positions_dir():
+    """Returned positions (gitignored, regenerated)."""
+    return suite.INSTANCES.parent / f"positions{suffix()}"
+
+
+def instance_path(name):
+    """The suite instance, or its twin with the same geometry and wrong edges under another noise kind
+    (same seed: only the noise scale differs). Twins are generated on first use."""
+    path = instances_dir() / f"{name}.npz"
+    if not path.exists():
+        from pipelines.synthetic import generate
+        config, family, n, seed = suite.config_of(name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        generate(family, n, seed, noise_kind=NOISE["kind"]).save(path)
+    return path
 LOCAL_OK = 0.5                                            # 2-hop residual below this (in R): locally right
 CLASSES = ("shifted", "flipped", "distorted")
 CLASS_COLORS = dict(zip(CLASSES, (AQUA, MAGENTA, ORANGE)))
@@ -59,10 +86,10 @@ NODE_FIELDS = ("name", "config", "misplaced", "shifted", "flipped", "distorted",
 
 
 def run_variant(name, variant):
-    POSITIONS.mkdir(parents=True, exist_ok=True)
-    out = POSITIONS / f"{name}-{variant}.npy"
+    positions_dir().mkdir(parents=True, exist_ok=True)
+    out = positions_dir() / f"{name}-{variant}.npy"
     command = [sys.executable, "-B", str(Path(__file__).with_name("start_probe.py")),
-               str(suite.INSTANCES / f"{name}.npz"), variant, str(out)]
+               str(instance_path(name)), variant, str(out)]
     done = subprocess.run(command, capture_output=True, text=True, cwd=suite.ROOT)
     if done.returncode != 0:
         raise RuntimeError(f"start_probe failed on {name} {variant}:\n{done.stderr[-2000:]}")
@@ -125,7 +152,7 @@ def measure(tables, prefixes):
     runs, nodes = [], []
     names = [n for n in suite.suite_names(prefixes or CONFIGS) if suite.config_of(n)[0] in CONFIGS]
     for name in names:
-        path = suite.INSTANCES / f"{name}.npz"
+        path = instance_path(name)
         param = problem.load(path)
         radius = param.meta["synthetic"]["radius"]
         wrong = np.load(path, allow_pickle=True)["wrong"]
@@ -136,12 +163,12 @@ def measure(tables, prefixes):
                          "seconds": seconds, "objective": param.objective(x),
                          "objective_at_truth": param.objective(param.x_true), "rmse_over_R": rmse,
                          "nodes_off_by_R": off, "mirrored": int(mirrored)})
-            write_csv(tables / "accuracy.csv", runs, RUN_FIELDS)
+            write_csv(tables / f"accuracy{suffix()}.csv", runs, RUN_FIELDS)
             print(f"  {name:<12} {variant:<12} {seconds:5.2f} s  {param.objective(x):.4e}  "
                   f"rmse {rmse:.2f} R  off {off:.2f}", flush=True)
             if variant == "reviewed":
                 nodes.append(node_analysis(name, param, x, radius, wrong))
-                write_csv(tables / "accuracy-nodes.csv", nodes, NODE_FIELDS)
+                write_csv(tables / f"accuracy{suffix()}-nodes.csv", nodes, NODE_FIELDS)
 
 
 def by_name(runs):
@@ -198,10 +225,10 @@ def markdown(summary):
 
 
 def error_map(ax, name, title):
-    path = suite.INSTANCES / f"{name}.npz"
+    path = instance_path(name)
     param = problem.load(path)
     radius = param.meta["synthetic"]["radius"]
-    x, *_ = oriented(param, np.load(POSITIONS / f"{name}-reviewed.npy"), radius)
+    x, *_ = oriented(param, np.load(positions_dir() / f"{name}-reviewed.npy"), radius)
     error = np.linalg.norm(x - param.x_true, axis=1) / radius
     neighborhoods = two_hop_lists(param.n, param.edges)
     colors = np.full(param.n, "#c9ced6", dtype=object)
@@ -262,28 +289,31 @@ def plot(summary, figures):
     ax.legend(frameon=False, fontsize=8.5)
     style(ax)
     for ax, config in zip(axes[1], ("B-5000", "C-5000", "D-5000")):
-        if (POSITIONS / f"{config}-s0-reviewed.npy").exists():
+        if (positions_dir() / f"{config}-s0-reviewed.npy").exists():
             error_map(ax, f"{config}-s0", f"{config}-s0, reviewed solution")
         else:
             ax.set_axis_off()
     handles = [Patch(color="#c9ced6", label="within R")] + [Patch(color=CLASS_COLORS[c], label=c) for c in CLASSES]
     axes[1][0].legend(handles=handles, frameon=False, fontsize=8.5, ncols=4, loc="upper left",
                       bbox_to_anchor=(0, -0.05))
-    save(fig, figures / "accuracy.png", top=0.88)
+    save(fig, figures / f"accuracy{suffix()}.png", top=0.88)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plot-only", action="store_true")
     parser.add_argument("--instances", nargs="+", help="only suite names starting with these prefixes")
+    parser.add_argument("--noise", choices=("multiplicative", "additive"), default="multiplicative",
+                        help="noise model of the instances (additive: the M2 sensitivity check)")
     args, _ = parser.parse_known_args(argv)
+    NOISE["kind"] = args.noise
     _, tables, figures = folder(__file__)
     if not args.plot_only:
         measure(tables, args.instances)
-    summary = summarize(read_csv(tables / "accuracy.csv"), read_csv(tables / "accuracy-nodes.csv"))
-    write_csv(tables / "accuracy-summary.csv", summary, list(summary[0]))
+    summary = summarize(read_csv(tables / f"accuracy{suffix()}.csv"), read_csv(tables / f"accuracy{suffix()}-nodes.csv"))
+    write_csv(tables / f"accuracy{suffix()}-summary.csv", summary, list(summary[0]))
     text = markdown(summary)
-    (tables / "accuracy.md").write_text(text, encoding="utf-8")
+    (tables / f"accuracy{suffix()}.md").write_text(text, encoding="utf-8")
     print(text)
     plot(summary, figures)
 

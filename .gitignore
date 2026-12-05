@@ -6,3 +6,5 @@
 __pycache__/
 /results/07-synthetic-data/instances/
 /results/07-synthetic-data/positions/
+/results/07-synthetic-data/instances-additive/
+/results/07-synthetic-data/positions-additive/
