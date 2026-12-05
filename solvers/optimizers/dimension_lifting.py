@@ -169,8 +169,10 @@ class LiftedObjective:
         self.template = np.zeros((self.param.n, dimensions))
         self.template[self.param.anchor, :2] = self.param.anchor_pos
         count = len(self.param.free)
-        lower = [0., 0.] + [-height_limit] * (dimensions - 2)
-        upper = [1., 1.] + [height_limit] * (dimensions - 2)
+        # A scalar gives the reviewed symmetric box. A vector bounds each height separately.
+        caps = np.broadcast_to(height_limit, (dimensions - 2,))
+        lower = [0., 0., *(-caps)]
+        upper = [1., 1., *caps]
         self.bounds = Bounds(np.tile(lower, count), np.tile(upper, count))
 
     def vector(self, positions):
