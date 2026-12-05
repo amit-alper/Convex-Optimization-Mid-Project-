@@ -10,8 +10,8 @@ warm-ups, keeping the best)? The answer says where to spend effort under the rea
 **Setup.** Branch `experiments/headroom-extended-time`, started from `origin/feature/team-integration`
 at `5c7c86e`. Nothing graded changes. Every arm wraps the reviewed combined solver
 (`solvers/gnc_v5_lbfgsb_combined_lifting.py`) through its `wrap_recipe` / `lift_finish` hooks
-(`headroom_arms.py`). Runs are in-process with one BLAS thread. Development instances are B_1, C_1
-and D_1. The `_2` and `_3` instances come afterwards, to confirm.
+(`headroom_arms.py`). Runs are in-process with one BLAS thread. Breadth ran on all 9
+Huber instances (B, C, D × `_1` to `_3`). Depth ran on the development instances B_1, C_1 and D_1.
 
 **Run-to-run noise.** Stage and lift caps are wall-clock deadlines, so the same arm can land in a
 different basin on a repeat. In the smoke test (B_1, 40 s), two identical depth runs ended at
@@ -19,7 +19,9 @@ different basin on a repeat. In the smoke test (B_1, 40 s), two identical depth 
 about 0.5% between single runs as noise. The seeds in breadth give a spread, not one sample.
 
 There is no ground truth, so success means a lower **official objective** than the reviewed solver
-at 20 s (the "reviewed, seed 0" breadth call). Gain = % lower than that value.
+at 20 s. Gain = % lower than the reference. In breadth, the reference is the **median of the reviewed
+solver's 5 seeds**, because one seed alone can be lucky or unlucky (the reviewed seeds span up to 2.8% on B).
+The depth tables use the single "reviewed, seed 0" call, as the generated `headroom.md` does.
 
 ## Part breadth: variants and seeds at the normal 20 s
 
@@ -40,7 +42,8 @@ The seed changes the random choices inside the start (hop-MDS landmarks, spread 
 |---|---|
 | `tables/breadth.csv` | one row per call: objective, seconds, lift statuses |
 | `tables/breadth-best-<instance>.npy` | the best point over all calls (the start of breadth+depth) |
-| `figures/breadth.png` | gain of every call against the reviewed 20 s result, per variant |
+| `tables/breadth-summary.csv` | per instance and variant: median, best and worst gain over seeds, median seconds |
+| `figures/breadth.png` | gain of every call against the reviewed median, per variant (rows B, C, D) |
 
 ## Part depth: lifting until it stalls
 
@@ -65,7 +68,7 @@ The seed changes the random choices inside the start (hop-MDS landmarks, spread 
 
 ```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py   # about 25 minutes
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py --only breadth --instances B_2 C_2 D_2
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py --only breadth --instances B_2 C_2 D_2 B_3 C_3 D_3
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/05-headroom/run.py --only depth --instances C_1 --budget 120
 python -B experiments/05-headroom/run.py --plot-only
 ```
@@ -74,12 +77,36 @@ Run breadth before depth: `breadth+depth` reads `breadth-best-<instance>.npy`.
 
 ## Result
 
-Full run on 2026-12-05 (Windows, Intel Core 5 320, one BLAS thread). It took about 25 minutes,
-not 70, because every depth arm stalled long before 300 s.
+Runs on 2026-12-05 (Windows, Intel Core 5 320, one BLAS thread): breadth on all 9 instances
+(180 calls, every one finished within 17 s, every seed a distinct result), depth on B_1, C_1, D_1.
+The full run took about 25 minutes, because every depth arm stalled long before 300 s.
 
-**Headroom** (`tables/headroom.md`; reviewed 20 s = the breadth call "reviewed, seed 0"):
+### Breadth: start and warm-up variants at 20 s
 
-| Instance | Reviewed 20 s | Best breadth (20 s calls) | Depth | Breadth+depth | Headroom |
+Median gain over 5 seeds against the reviewed median (`tables/breadth-summary.csv`). Bold marks a
+variant whose median beats the reviewed solver on all 3 instances of a family.
+
+| Variant | B_1 | B_2 | B_3 | C_1 | C_2 | C_3 | D_1 | D_2 | D_3 |
+|---|---|---|---|---|---|---|---|---|---|
+| reviewed, spread best−worst seed | 1.83% | 2.75% | 1.39% | 0.37% | 0.45% | 1.06% | 0.31% | 0.52% | 0.60% |
+| trusted_warmup | **+0.59%** | **+0.26%** | **+0.55%** | +0.16% | −0.14% | −0.16% | +0.26% | −0.22% | −0.19% |
+| trust_start | +0.13% | −2.24% | +0.76% | −0.05% | +0.12% | +0.11% | +0.18% | −0.02% | −0.20% |
+| huber_warmup | +0.47% | +0.15% | −0.36% | −0.06% | −0.05% | −0.22% | +0.21% | −0.16% | −0.09% |
+| best of all 20 calls | +1.72% | +1.36% | +1.33% | +0.36% | +0.28% | +0.19% | +0.43% | +0.10% | +0.26% |
+| median seconds of a call | 14.6 | 13.0 | 11.3 | 17.0 | 11.8 | 17.0 | 6.6 | 7.0 | 12.9 |
+
+- **Trusted warm-up on B holds on all 3 instances** (median +0.26% to +0.59%). Its worst seed is
+  −0.93% (B_2), against −1.39% for the reviewed solver's worst seed on B_2.
+- **On C and D, no variant wins consistently.** The trusted warm-up's gain on C_1 and D_1 did not
+  repeat on `_2` and `_3` (−0.14% to −0.22%). The earlier reading of "neutral on C and D" stands.
+- The trust start is unstable on B: best variant on B_3, worst by far on B_2 (all 5 seeds −0.9% to −2.9%).
+- The 20 s solver returns early on several instances: D_1 and D_2 at about 7 s, C_2 at 12 s, B_3 at 11 s.
+
+### Depth: lifting until it stalls (B_1, C_1, D_1)
+
+Against the single "reviewed, seed 0" call (`tables/headroom.md`):
+
+| Instance | Reviewed 20 s | Best breadth | Depth | Breadth+depth | Headroom |
 |---|---|---|---|---|---|
 | B_1 | 3.6070e-06 | 3.5706e-06 | 3.6064e-06 | 3.5694e-06 | 1.04% |
 | C_1 | 1.2672e-05 | 1.2630e-05 | 1.2595e-05 | 1.2630e-05 | 0.61% |
@@ -89,48 +116,35 @@ D_1 correction: the "reviewed, seed 0" call ran slowly in this run (17.0 s, as d
 Two reruns on a quiet machine both returned 4.2661e-05 in 6.2 s, which equals the depth arm. Against
 that value, D_1's headroom is **0.13%**.
 
-**Breadth** (`figures/breadth.png`, gain over 5 seeds vs the reviewed seed-0 call; median, best):
+Lifts from the same point stall fast. The 20 s and 40 s caps never rescued a failed 10 s lift
+(`tables/depth-attempts.csv`):
 
-| Variant | B_1 | C_1 | D_1 |
-|---|---|---|---|
-| reviewed (other seeds) | −0.72%, +0.00% | −0.03%, +0.07% | +0.07%, +0.30% |
-| trusted_warmup | **−0.13%, +1.01%** | **+0.13%, +0.33%** | **+0.32%, +0.50%** |
-| trust_start | −0.59%, −0.00% | −0.08%, +0.18% | +0.25%, +0.40% |
-| huber_warmup | −0.25%, +0.19% | −0.09%, +0.15% | +0.27%, +0.31% |
-
-On B, seed 0 is the luckiest of the 5 reviewed seeds (they span −1.84% to 0%). So a negative median
-on B does not mean worse than the reviewed solver on average. Compare variant medians with the reviewed median instead.
-D calls normally return in 6–7 s of the 20 s budget (18 of 20 calls). B returns in 11–17 s, and C
-uses its full 17 s.
-
-**Depth** (`tables/depth-attempts.csv`): lifts from the same point stall fast. The 20 s and 40 s
-caps never rescued a failed 10 s lift.
-
-| Instance | Improving lifts, then stall | Where the last improvement happened |
+| Instance | Improving lifts, then stall | Last improvement at |
 |---|---|---|
 | B_1 | 2 | 19 s (the reviewed 20 s solver already does 2) |
-| C_1 | 4 | 30 s (the reviewed 20 s solver gets 1–2: the second is "insufficient-time" in 4 of 5 calls) |
+| C_1 | 4 | 30 s (the reviewed 20 s solver runs out of time for its second lift in 14 of 20 calls) |
 | D_1 | 2 | 6 s (inside the reviewed run) |
 
-Breadth+depth adds at most 0.03% over the best breadth point: breadth's winners are already lift-stalled.
+Breadth+depth adds at most 0.03% over the best breadth point: breadth's winners are already
+lift-stalled. The second lift runs out of time on C_1 in 14 of 20 breadth calls, but on C_3 in only 5,
+and on C_2 never. C_1's depth gain is therefore specific to C_1, not to family C.
 
 ## Conclusion
 
-1. **The headroom is small.** With unlimited time and 23 extra runs per instance, the best values are
-   1.0% (B_1), 0.6% (C_1) and 0.1% (D_1) below today's 20 s result. These are best-of-many values, so
-   the reachable gain for one run is lower. Large gains will not come from more time on these
-   instances; consistency matters as much as the mean.
-2. **The source differs by family:**
-   - **B: breadth.** Lifting stalls after 2 lifts, but the start decides the basin (the reviewed
-     seeds alone span 1.8%). The trusted warm-up has the best median and the best single result.
-   - **C: depth.** More lifts keep paying until about 30 s, and the 20 s solver usually runs out of
-     time before its second lift. A faster pipeline (JAX, sparse LU) turns directly into objective here.
-   - **D: nothing left.** It finishes in 6 s and is within 0.13% of the best found.
-3. **The trusted warm-up has the best median gain of the four variants on all three families.** This
-   contradicts the earlier "C and D neutral" reading (2 repeats, in-process), so confirm it on the `_2`
-   and `_3` instances before switching it on for C and D.
-4. **D leaves about 13 s of its 20 s budget unused.** A second start (another seed or the trusted
-   warm-up) fits in the budget at no risk, and the solver would keep the better result. This is the cheapest in-budget ensemble.
+1. **More time buys little.** The best of 20 calls is 1.3–1.7% below the reviewed median on B and
+   at most 0.4% on C and D. A best-of-many value is an upper bound for one run, and on C and D it is
+   inside the 0.5% run-to-run noise. These instances are close to what this pipeline can reach.
+2. **B is where the gain is, and it comes from the start, not from more lifting.** The reviewed
+   seeds alone span 1.4–2.8% on B, and lifting stalls after 2 lifts. The trusted warm-up beats the
+   reviewed median on all 3 B instances, which agrees with the earlier course-runner recheck. **Switch it
+   on for B** (the planned M1 branch).
+3. **Keep the reviewed recipe on C and D.** No variant wins on all 3 instances of either family, and
+   the trusted warm-up's C_1/D_1 gain did not repeat.
+4. **Unused time is real but worth little on C and D.** D_1, D_2 and C_2 return 5–10 s early. A
+   second start in that time could gain at most what the seed spread offers there (about 0.1–0.4%).
+   On B the spread is larger, but B has less spare time (2–6 s).
+5. **Depth helps only where the second lift runs out of time** (C_1, partly C_3). A speed-up would
+   pay there, but it is not a family-wide gain.
 
-Limits: one instance per family; depth is one run per arm; differences under about 0.5% between
-single runs are noise (see Setup). Next: breadth on `B_2 C_2 D_2 B_3 C_3 D_3` to confirm points 2–4.
+Limits: in-process runs on one machine; depth is one run per arm on the `_1` instances only;
+differences under about 0.5% between single runs are noise (see Setup).
