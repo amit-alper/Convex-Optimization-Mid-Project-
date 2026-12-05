@@ -1,0 +1,47 @@
+{
+  "revision": "9666098c3367bf788324ca94ea723173e5d714a2",
+  "python": "3.12.3",
+  "scipy": "1.18.1",
+  "numpy": "2.5.5",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": [
+    2
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "inputs_sha256": {
+    "B_1": "9b005f474fe683abdde9658ab385e872ddf422f23de8f152fb20d730e854fb84",
+    "C_1": "ea18a32d61bd5f3bd78dafaf4247d229d9ebcab1a15607bd50dfd4119157ae19",
+    "D_1": "b16bac5132ff5aff216b9c95e6288e693f6f9d99f3836707cf8a41c6d3b752dd"
+  },
+  "budget_s": 10.0,
+  "plan": [
+    [
+      "B_1",
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      "C_1",
+      [
+        4,
+        3
+      ]
+    ],
+    [
+      "D_1",
+      [
+        3,
+        4
+      ]
+    ]
+  ]
+}

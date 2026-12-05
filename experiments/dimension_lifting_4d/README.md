@@ -25,3 +25,5 @@ run_python -m experiments.dimension_lifting_4d.benchmark results/dimension-lifti
 Use a fresh output directory. The fixed order is B_1 (3D, 4D), C_1 (4D, 3D), D_1 (3D, 4D), with one 10-second wall-clock allowance per escape. The shared deadline includes setup and validation, a curvature cap of 2 seconds, 65% of the post-curvature work window for initial seeding and bounded optimization, and the reviewed recovery and return reserves. Problem loading, checking archived inputs, and writing results are outside the clock. Elapsed wall time and calling-thread CPU time cover the whole escape. Wall-clock cutoffs can change evaluation counts across machines.
 
 The output contains the environment and input hashes, one JSON record per arm with stage scores, runtimes and stopping reasons, and the seed, bounded solution and retained planar coordinates for every successful lift. Unavailable seeds are explicitly recorded and the retained coordinates are always saved.
+
+The six measured trials, including the per-stage scores and saved coordinates, are in the [pilot report](../../docs/benchmarks/dimension-lifting-4d/REPORT.md).
