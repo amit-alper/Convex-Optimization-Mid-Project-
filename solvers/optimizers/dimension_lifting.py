@@ -1,4 +1,4 @@
-"""Height curvature at a planar point and bounded optimization in 3D."""
+"""Grounded planar height curvature and bounded optimization in lifted coordinates."""
 
 from dataclasses import dataclass
 from math import ceil
@@ -163,20 +163,22 @@ def seed_height(param, x, mode, start_score, deadline):
 
 
 class LiftedObjective:
-    def __init__(self, model, *, height_limit=HEIGHT_LIMIT):
+    def __init__(self, model, *, height_limit=HEIGHT_LIMIT, dimensions=3):
         self.model = model
         self.param = model.param
-        self.template = np.zeros((self.param.n, 3))
+        self.template = np.zeros((self.param.n, dimensions))
         self.template[self.param.anchor, :2] = self.param.anchor_pos
         count = len(self.param.free)
-        self.bounds = Bounds(np.tile([0., 0., -height_limit], count), np.tile([1., 1., height_limit], count))
+        lower = [0., 0.] + [-height_limit] * (dimensions - 2)
+        upper = [1., 1.] + [height_limit] * (dimensions - 2)
+        self.bounds = Bounds(np.tile(lower, count), np.tile(upper, count))
 
     def vector(self, positions):
         return positions[self.param.free].ravel()
 
     def positions(self, vector):
         positions = self.template.copy()
-        positions[self.param.free] = vector.reshape(-1, 3)
+        positions[self.param.free] = vector.reshape(-1, self.template.shape[1])
         return positions
 
     def value_gradient(self, positions):
@@ -198,7 +200,7 @@ def optimize_lifted(model, seed, seed_value, deadline, *, height_limit=HEIGHT_LI
         record(seed)
     if perf_counter() + RETURN_RESERVE_S >= deadline:
         return seed, seed_value, 0, "lifting deadline"
-    lifted = LiftedObjective(model, height_limit=height_limit)
+    lifted = LiftedObjective(model, height_limit=height_limit, dimensions=seed.shape[1])
     best, best_value = seed, seed_value
     longest = 0.0
     evaluations = 0

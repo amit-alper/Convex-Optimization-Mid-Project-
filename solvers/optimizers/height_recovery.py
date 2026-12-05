@@ -31,7 +31,7 @@ class PlanarStageBudget(Budget):
 
 
 def peak_height(positions):
-    return float(np.max(np.abs(positions[:, 2]), initial=0.0))
+    return float(np.max(np.abs(positions[:, 2:]), initial=0.0))
 
 
 def rescale_heights(positions, bound):
@@ -39,9 +39,9 @@ def rescale_heights(positions, bound):
     scaled = positions.copy()
     peak = peak_height(scaled)
     if peak > bound:
-        scaled[:, 2] *= bound / peak
+        scaled[:, 2:] *= bound / peak
         # Guard against multiplication rounding one ulp past the new height bounds.
-        np.clip(scaled[:, 2], -bound, bound, out=scaled[:, 2])
+        np.clip(scaled[:, 2:], -bound, bound, out=scaled[:, 2:])
     return scaled
 
 
