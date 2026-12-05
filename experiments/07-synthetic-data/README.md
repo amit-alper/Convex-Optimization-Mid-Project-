@@ -6,7 +6,7 @@
 
 Branch `experiments/synthetic-data-check`, started from `feature/team-integration` at `5c7c86e`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, Windows 11, one machine.
 
-Parts: `measurement_model.py`, `fingerprint.py`, `objective_level.py`, `generate.py`. The generator itself is `pipelines/synthetic.py`, tested in `tests/test_synthetic.py`. Flow chart of every part: `results/07-synthetic-data/figures/process.png` (made by `experiments/flowcharts.py`).
+Milestone M0 (the generator): parts `measurement_model.py`, `fingerprint.py`, `objective_level.py`, `generate.py`. Milestone M1 (runtime and scaling): parts `scaling.py`, `stages.py`, `slow_machine.py`, with the helpers `probe.py` and `suite.py` and the launcher `M1.cmd`. The generator itself is `pipelines/synthetic.py`, tested in `tests/test_synthetic.py`. Flow chart of every part: `results/07-synthetic-data/figures/process.png` (made by `experiments/flowcharts.py`).
 
 ```sh
 python -B experiments/07-synthetic-data/run.py                    # all parts, about 5 minutes
@@ -130,7 +130,7 @@ B has collinear anchors, so the mirror image across the anchor line fits every d
 
 **Result.** All 57 are connected with minimum free degree 3. Mean degree is 12.0-17.0 and the wrong share is within 0.005 of the target. The largest has 42,383 edges, against 19,830 on C_3. Generating one takes at most 0.25 s. The manifest's `content_sha256` identifies each instance. Regenerating gives the same hashes on the same NumPy version.
 
-## Conclusion
+## M0 conclusion
 
 1. **The public instances follow a simple, identifiable model:** a uniform disk graph in the region, wrong distances uniform on [0, 2R], δ = R / 16, and the regions above. The data alone shows every part of it except the kind of noise on correct distances.
 2. **The noise kind is the one open choice.** Multiplicative 3% (1% on A) fits the solver-level fingerprint better and is the default. An M2 conclusion counts as reproduced only if it also holds with additive noise.
@@ -140,3 +140,132 @@ B has collinear anchors, so the mirror image across the anchor line fits every d
 **Limits.** One machine, one solver run per instance in part 3, in-process timing. The hidden instances could use a different region (several holes) or noise, which only the handout describes. The generator does not check rigidity directly. It enforces minimum degree 3 and connectivity, like the public B-D instances.
 
 **Next.** M1 runs the reviewed solver through the course runner on the suite at 5 s and 20 s, from a Windows Terminal launcher on a quiet machine. It measures deadline margin, stage times, memory and the 5 s → 20 s gap. The decision rule comes from experiment 06: if the gap stays under about 0.5% at 5,000 nodes, speed work stays shelved.
+
+## M1: runtime and scaling
+
+**Question.** Does the reviewed solver stay safe and effective on networks of up to 5,000 nodes? Do we need speed work (sparse-structure reuse, LU, JAX)?
+
+**Decision rules, fixed before the runs.**
+1. **Safety.** Every course-runner run must have status `ok` and return within 0.9 × budget. Any failure, or a return above 0.9 × budget, is a bug to fix before any speed work.
+2. **Speed.** For each family, compare the median 5 s → 20 s gap at 5,000 nodes with the gap at public size (B-1500, C-2500, D-1500).
+   - If the gap stays under about 0.5% at 5,000 nodes, speed work stays shelved, as concluded in experiment 06.
+   - If it grows above 0.5% *and* the emulated 2× faster solver gains at least 0.5% there, speed work pays on large networks. The stage table then says which stage to speed up first: initialization, GNC, or lifting.
+3. **Slower grader.** The loss of the emulated 2× slower machine at 5,000 nodes is reported as a risk, next to experiment 06's public-size figure (up to 1.9%).
+
+**How to run.** All three parts depend on wall-clock deadlines. Close PyCharm, browsers and other programs, then run the launcher from Windows Terminal (about 55 minutes):
+
+```bat
+cd C:\Users\Lenovo\PycharmProjects\Convex-Optimization-Mid-Project-
+experiments\07-synthetic-data\M1.cmd
+```
+
+It regenerates the suite (same content hashes), then runs `scaling --fresh`, `stages` and `slow_machine` with one numerical thread, logging to `%TEMP%\exp07-m1.log`. One part alone: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/07-synthetic-data/run.py --only scaling --instances C-5000` (name prefixes). `scaling` saves after every run and skips saved runs when restarted without `--fresh`.
+
+### Scaling (`scaling.py`)
+
+**Process.** The reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`) through the course runner (fresh process, one CPU thread, exactly as graded). It runs on all 57 suite instances at 5 s and 20 s, one run each, with the budget order alternating by seed. Recorded per run: status, solver seconds, peak memory, objective, and position error against `x_true` (mirror-aware on B).
+
+| File | Made by |
+|---|---|
+| `tables/scaling.csv` | one row per instance and budget |
+| `tables/scaling-summary.csv`, `tables/scaling.md` | per configuration: statuses, slowest return as a share of the budget, peak memory, 5 s → 20 s gap (median and range over seeds), position errors |
+| `figures/scaling.png` | gap, slowest return and memory against n, one line per family |
+
+### Stages (`stages.py`)
+
+**Process.** `probe.py` (the reviewed solver in a fresh process, one thread) on seed 0 of all 19 configurations at 5 s and 20 s. From the budget log it records when initialization, the squared warm-up, GNC and polishing ended, how many GNC rounds ran and whether GNC reached μ = 1, the lift status, and when the solver returned.
+
+| File | Made by |
+|---|---|
+| `tables/stages.csv`, `tables/stages.md` | one row per configuration and budget |
+| `figures/stages.png` | stage end times as bars, one per configuration |
+
+### Slow machine (`slow_machine.py`)
+
+**Process.** Experiment 06's emulation (`probe.py --factor N`): the reviewed 5 s recipe with its budget, lift escape and curvature cap all × N. It runs at N = 0.5 (a 2× slower machine), 1 and 2 (a 2× faster solver), in a fresh process with one thread. Configurations: every family at 5,000 nodes and B-1500, C-2500, D-1500 for comparison, 3 seeds each, with the factor order alternating by seed. Gain is the % lower objective than N = 1 on the same instance.
+
+| File | Made by |
+|---|---|
+| `tables/slow-machine.csv` | one row per run |
+| `tables/slow-machine-summary.csv`, `tables/slow-machine.md` | median and range of the gain at ×0.5 and ×2 per configuration; position errors |
+| `figures/slow-machine.png` | gain against N, one line per configuration |
+
+### Found while preparing M1
+
+An in-process smoke test on seed 0, before the launcher run:
+- **Squared loss at 5,000 nodes skips its start at 5 s.** `mds_start` estimates about 12 s for the dense n × n shortest paths and embedding on A-5000, so its deadline guard falls back to the random `x0`. The result is 230× the objective at the true positions (4.5e-6 against 1.9e-8). At 20 s the MDS start runs (3.8 s) and the solver comes within 1.6× of the truth objective. By the guard's own estimate (5e-7 n² s at mean degree 12, against the 4.25 s internal deadline), the cut-off at 5 s is about 2,900 nodes. The handout describes A as 64 nodes, so this is a risk only if a hidden squared-loss network is large. The fix would be landmark MDS on that route, as `hop_mds_start` already does.
+- **Huber networks at 5,000 nodes finish every stage at 5 s.** C-5000 and H5-5000: initialization ends at 1.15-1.25 s, GNC reaches μ = 1, polishing ends at 2.74 s, the lift runs and improves, and the solver returns at 4.22-4.23 s.
+
+### M1 result
+
+Launcher run of 2026-12-05, 19:41-20:11, on a quiet machine; the log had no errors. Tables: `tables/scaling.md`, `tables/stages.md`, `tables/slow-machine.md`.
+
+1. **Safety: passed.** All 114 course-runner runs returned `ok`. The slowest return was 0.85 × budget at both 5 s and 20 s, under the 0.9 limit. Peak memory was 315 MB (A-5000 at 20 s), and 149 MB or less on Huber networks.
+2. **Speed: met only on B-5000, and only just. Speed work stays shelved.**
+   - C-5000 (+0.10%), D-5000 (+0.13%) and every H configuration (0.00 to +0.28%) stay under 0.5%.
+   - B-5000 has a gap of +0.57% and a ×2 gain of +0.65%, so it meets both thresholds. But it does so on 2 of 3 seeds only: seed 2 is worse at 20 s (−0.48%) and at ×2 (−0.59%). Position error does not improve (RMS 1.61 R at 5 s, 1.63 R at 20 s).
+   - The extra time goes to polishing (ending at 2.7 s at 5 s and 12.1 s at 20 s), a stage the rule did not list. GNC reaches μ = 1 on every Huber run at both budgets.
+   - We treat the B-5000 result as too weak and too inconsistent to act on.
+3. **Slower grader.** A 2× slower machine loses 0.6 to 2.1% at 5,000 nodes (median per family; worst B-5000 −2.14%, C-5000 −1.72%). At public size the loss is about 0.1%. Experiment 06 measured up to 1.9% at public size.
+
+**Also seen.**
+- **A-5000 at 5 s fails, as predicted.** The squared-loss start is skipped, leaving 98% of nodes off by more than R and an objective 99.6% above the 20 s result. The handout's sizes are examples, not limits, but type A is called "small". A cheap safeguard is landmark MDS on the squared-loss route, as `hop_mds_start` already does.
+- **Accuracy, not speed, is the open problem at size.** The share of nodes off by more than R grows from public size to 5,000 nodes (B 42% → 52%, C 13% → 36%, D 30% → 56%), and 20 s does not change it. M2 asks why.
+
+## M2: accuracy against the true positions
+
+**Question.** When the reviewed solver misplaces nodes on B, C and D, is the solver at fault (a better, correct layout exists and it misses it) or the data (the wrong layout fits the measurements better)? And what kind of error is it?
+
+### Accuracy (`accuracy.py`)
+
+**Process.** `start_probe.py` (fresh process, one thread, 5 s) on B-1500, B-5000, C-2500, C-5000, D-1500 and D-5000, 3 seeds each, in three variants of the reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`). The start is swapped through the solver's `wrap_recipe` hook; no solver file changes.
+
+| Variant | What runs |
+|---|---|
+| `reviewed` | the solver as graded |
+| `truth_full` | the same recipe started from `x_true` + Gaussian noise of 0.1 R per coordinate |
+| `truth_local` | only the final L-BFGS-B polish from `x_true`: the local minimum next to the truth |
+
+- **Solver failure:** the reviewed objective is more than 0.5% above `truth_local`. This threshold was set after a smoke test on C-2500-s0 and D-1500-s0, before the full run.
+- **Error classes:** each misplaced node of the reviewed solution (error > R) is classed by aligning its 2-hop neighborhood rigidly to the truth:
+  - *shifted*: residual < 0.5 R with a rotation;
+  - *flipped*: residual < 0.5 R only with a reflection;
+  - *distorted*: no rigid fit.
+- **Predictors:** Spearman correlation of the per-node error with hops to the nearest anchor, degree and the share of wrong edges.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/07-synthetic-data/run.py --only accuracy   # about 6 minutes
+python -B experiments/07-synthetic-data/run.py --only accuracy --plot-only
+```
+
+| File | Made by |
+|---|---|
+| `tables/accuracy.csv` | one row per instance and variant: objective, objective at the truth, RMS error / R, share off by > R |
+| `tables/accuracy-nodes.csv` | per reviewed solution: error classes, correlations, share off by > R per hop band |
+| `tables/accuracy-summary.csv`, `tables/accuracy.md` | per configuration, medians over seeds |
+| `figures/accuracy.png` | objective gap, error classes, share off; error maps of seed 0 at 5,000 nodes |
+
+Returned positions are saved to `results/07-synthetic-data/positions/` (gitignored, regenerated by the part).
+
+### M2 result
+
+Run of 2026-12-05 in PyCharm's terminal (not a quiet machine; 5 s results may shift by a few tenths of a percent).
+
+1. **B and C: solver failures on all 12 instances.**
+   - The reviewed objective is above the truth's local minimum: B by a median of +2.9% (range +1.1 to +6.4%), C by +0.8% (+0.7 to +2.8%).
+   - Started near the truth, the same recipe keeps 4-8% of nodes off by more than R (against 19-51% from its own start) and ends 0.1-0.6% *below* `truth_local`.
+   - So the start is what fails on B and C. A better start would gain about 1-3% in the graded objective, far more than any speed-up measured in experiment 06 or M1.
+2. **D: a data failure.**
+   - The reviewed objective is 1.0-1.3% *below* the truth's local minimum.
+   - Started near the truth, the recipe still drifts to layouts with 24-51% of nodes off by more than R, and lower objectives.
+   - With 40% wrong distances, wrong layouts fit the data better than the truth. No method that minimizes the objective will be more accurate on D, and for the grade D is fine.
+3. **Kind of error.**
+   - Most misplaced nodes are *distorted* (B and C 52-69%) or *shifted* (20-46%). Folds detected locally are few (2-13%).
+   - At 5,000 nodes the shifted share grows (B 20 → 46%, C 25 → 39%, D 43 → 69%): large patches are right locally but misplaced as a whole.
+   - On B-5000-s0 the misplaced nodes cover the strip's lower half, below the anchors' line, along its whole length: one side of the strip is folded across the anchor line.
+4. **Local predictors are weak.**
+   - Error grows with hops to the nearest anchor on C and D (Spearman +0.10 to +0.47) but not on B (−0.23 to +0.12).
+   - It falls with degree (−0.04 to −0.34) and does not depend on the node's share of wrong edges (about 0).
+   - Failure here is global (a bad start), not local.
+
+**Caveats.** `truth_local` itself leaves 1-16% of D's nodes off by more than R (0-1% on B and C), so part of D's error is the noise floor. The synthetic measurement model was fitted to the public instances (M0), but it is a model.
