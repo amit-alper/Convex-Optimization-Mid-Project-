@@ -78,7 +78,7 @@ def measure(tables, only_configs):
                       f"gap {gap:+6.2f}%  off {result['nodes_off_by_R']:.2f}", flush=True)
 
 
-def summarize(rows):
+def summarize(rows, starts=STARTS):
     """Per config and start, over seeds and both noise models: median gap, and wins against reviewed."""
     gaps = {}
     for r in rows:
@@ -86,7 +86,7 @@ def summarize(rows):
     summary = []
     for config in CONFIGS:
         reviewed = gaps.get((config, "reviewed"), {})
-        for start in STARTS:
+        for start in starts:
             mine = gaps.get((config, start), {})
             if not mine:
                 continue

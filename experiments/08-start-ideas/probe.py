@@ -14,6 +14,9 @@ Starts (all exist in solvers/initialization/ except affine):
   trusted_mds  MDS-MAP with shortest paths over d / trust
   affine       the reviewed start, then the 2-D affine map of the free nodes (6 numbers) that
                minimizes the graded objective (Powell, at most 600 evaluations)
+
+Added after the start scan (landmark_scan.py):
+  trusted_lmds trusted_mds with shortest paths from 400 landmarks only (landmark_trusted_mds.py)
 """
 
 import argparse
@@ -39,9 +42,11 @@ from initialization.rubber_band import spread_rubber_band_start  # noqa: E402
 from initialization.trust_aware import trust_aware_start  # noqa: E402
 from initialization.trusted_starts import trusted_mds_init  # noqa: E402
 from pipelines.synthetic import position_error  # noqa: E402
+from landmark_trusted_mds import landmark_trusted_mds  # noqa: E402  (this folder)
 
 BUDGET = 5.0
 STARTS = ("reviewed", "hop_mds", "rubber_band", "trust_aware", "trusted_mds", "affine")
+NEW_STARTS = ("trusted_lmds",)
 
 
 def affine_fit(param, x, max_evals=600):
@@ -72,6 +77,8 @@ def start_function(name, reviewed):
         return lambda m, b: trust_aware_start(m, b, fallback=reviewed, spread_min=CONFIG["spread_min"])
     if name == "trusted_mds":
         return trusted_mds_init
+    if name == "trusted_lmds":
+        return lambda m, b: landmark_trusted_mds(m.param, deadline=b.deadline)
     if name == "affine":
         return lambda m, b: affine_fit(m.param, reviewed(m, b))
     raise ValueError(f"unknown start {name!r}")
@@ -111,6 +118,6 @@ def probe(path, start):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("instance")
-    parser.add_argument("start", choices=STARTS)
+    parser.add_argument("start", choices=STARTS + NEW_STARTS)
     args = parser.parse_args()
     print(json.dumps(probe(args.instance, args.start)))

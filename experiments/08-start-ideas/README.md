@@ -73,3 +73,41 @@ Run of 2026-12-06 in PyCharm's terminal, 216 runs with no errors. Table: `tables
 **Leads for the next parts.**
 1. **A landmark version of `trusted_mds`.** It would compute shortest paths over d / trust from a few hundred landmarks only, as `hop_mds` already does. That would test whether the B-1500 gain carries to 5,000 nodes, and it is small, built from existing pieces.
 2. **Patch starts** (MDS-MAP(P), then ASAP). They target what M2 measured: locally right, globally misplaced pieces, and B's crushed side.
+
+## Landmark scan (`landmark_scan.py`)
+
+**Question.** Does `trusted_mds`'s gain on B-1500 carry to 5,000 nodes, once its time guard no longer skips it?
+
+**Start.** `trusted_lmds` (`landmark_trusted_mds.py`) is `trusted_mds` with shortest paths from 400 landmarks only (all anchors plus random sensors), each node placed by landmark MDS. It is the same scheme as `hop_mds`, but with edge lengths d / trust instead of hop counts. It is built from existing pieces (`core/trust.edge_trust`, `hop_mds.landmark_mds`, `mds.align_to_anchors`), with no solver file changes. It takes about 0.5 s at 5,000 nodes: 0.05 s trust, 0.4-0.5 s paths, 0.03 s embedding. With 1,000 or 1,500 landmarks the start's objective is within 0.5%, so 400 is enough.
+
+**Process.** The same 18 instances × 2 noise models and the same probe (fresh process, one thread, 5 s) as the start scan. `reviewed` and `trusted_lmds` run everywhere. The full `trusted_mds` also runs where it fits (n ≤ 2,000), to check that landmarks lose nothing. Everything runs fresh in rotating order (84 runs), so each change is paired under the same machine load. The decision rules are the start scan's.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/08-start-ideas/run.py --only landmark_scan   # about 9 minutes
+python -B experiments/08-start-ideas/run.py --only landmark_scan --plot-only
+```
+
+| File | Made by |
+|---|---|
+| `tables/landmark-scan.csv` | one row per run, same columns as `start-scan.csv` |
+| `tables/landmark-scan-summary.csv`, `tables/landmark-scan.md` | per configuration and start: median gap, paired change against `reviewed`, better / worse counts |
+| `figures/landmark-scan.png` | median gap per configuration and start |
+| `figures/process.png` | process flowchart of both parts (`experiments/flowcharts.py`) |
+
+### Result
+
+Run of 2026-12-06 in PyCharm's terminal, 84 runs, no errors, longest 4.23 s. Table: `tables/landmark-scan.md`.
+
+**`trusted_lmds` does not qualify. The B-1500 gain is real, but it does not carry to 5,000 nodes.**
+
+| change vs reviewed (median gap points; better / worse of 6) | B-1500 | B-5000 | C-2500 | C-5000 | D-1500 | D-5000 |
+|---|---:|---:|---:|---:|---:|---:|
+| `trusted_lmds` | −0.80 (5/1) | +0.28 (2/3) | +1.63 (0/6) | +5.00 (0/6) | −0.17 (4/1) | −0.00 (2/2) |
+| `trusted_mds` (full paths) | −0.79 (5/1) | skipped | skipped | skipped | −0.23 (4/2) | skipped |
+
+- **Landmarks lose nothing.** At 1,500 nodes `trusted_lmds` and the full `trusted_mds` give the same change (−0.80 and −0.79). The B-1500 gain also repeats: −0.52 in the start scan, −0.80 here.
+- **B-5000 depends on the seed.** The change is −1.4 on seed 0, about 0 on seed 1, and +2.6 / +3.0 on seed 2 (both noise models agree). So the start is not the only problem at that size, and a trusted global MDS of a long thin strip can still go wrong.
+- **C is much worse** (+1.6 at 2,500, +5.0 at 5,000, worse on every run). Global MDS of shortest paths flattens the U, as `hop_mds` did in the start scan. Trust weights do not fix that.
+- **D is unchanged** (within run noise at 5,000; −0.2 at 1,500, below the 0.3 rule).
+
+**What this tells the next part.** A single global MDS, with or without trust, is fine on small B but not on long or bent shapes. Patch starts (MDS-MAP(P), then ASAP) build the layout from small local maps that are right on their own, which is the missing piece on B-5000 and C. A B-only use of trusted MDS would still be a data-visible choice (collinear anchors), but it fails rule 1 at B-5000.

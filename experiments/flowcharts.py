@@ -413,6 +413,41 @@ def part_15(c):
     c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
 
 
+def part_16(c):
+    c.box("inst", 0, 2.0, "18 instances", "B, C, D; 2 sizes x 3 seeds;\n2 noise models", "data")
+    c.box("rev", 1, 3.9, "Reviewed, 5 s", "its own start", "solve")
+    c.box("tf", 1, 2.0, "Recipe from truth", "x_true + 0.1 R noise", "solve")
+    c.box("tl", 1, 0.1, "truth_local", "polish from x_true", "solve")
+    c.box("cmp", 2, 2.0, "Solver or data?", "objective vs truth_local;\nerrors on 2-hop patches",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "accuracy.csv", "accuracy.md, accuracy.png", "file")
+    for k in ("rev", "tf", "tl"):
+        c.arrow("inst", k); c.arrow(k, "cmp")
+    c.arrow("cmp", "f")
+
+
+def part_17(c):
+    c.box("inst", 0, 2.0, "07's instances", "B, C, D; 18 x 2 noise", "data")
+    c.box("start", 1, 2.0, "One of 6 starts", "reviewed, hop_mds, rubber,\ntrust_aware, trusted, affine",
+          "data", width=3.3)
+    c.box("rec", 2, 2.0, "Reviewed recipe", "5 s: warm-up, GNC,\npolish, lift", "solve")
+    c.box("cmp", 3, 2.0, "Gap to truth_local", "paired change\nvs reviewed", "measure")
+    c.box("f", 4, 2.0, "start-scan.csv", "start-scan.md, .png", "file")
+    c.arrow("inst", "start"); c.arrow("start", "rec"); c.arrow("rec", "cmp"); c.arrow("cmp", "f")
+
+
+def part_18(c):
+    c.box("inst", 0, 2.0, "07's instances", "B, C, D; 18 x 2 noise", "data")
+    c.box("det", 1, 2.0, "Graph detectors", "trust w per edge", "score")
+    c.box("path", 2, 2.0, "Landmark paths", "400 landmarks;\nlengths d / w", "measure")
+    c.box("lmds", 3, 2.0, "Landmark MDS", "place every node;\nfit to anchors", "solve")
+    c.box("rec", 4, 2.0, "Reviewed recipe", "5 s, fresh process", "solve")
+    c.box("cmp", 5, 2.0, "Gap to truth_local", "vs reviewed; full\ntrusted MDS if n<=2000", "measure")
+    c.box("f", 6, 2.0, "landmark-scan.csv", "landmark-scan.md, .png", "file")
+    c.arrow("inst", "det"); c.arrow("det", "path"); c.arrow("path", "lmds"); c.arrow("lmds", "rec")
+    c.arrow("rec", "cmp"); c.arrow("cmp", "f")
+
+
 CHARTS = {
     "01-graph-and-outliers": ("01  Graph structure and outliers: process", [
         ("graph_structure.py: triangle flags, connectivity, trilateration, baseline fit (no ground truth)", part_01),
@@ -433,7 +468,11 @@ CHARTS = {
         ("generate.py: the instance suite for the next milestones", part_12),
         ("M1 scaling.py: safety and the 5 s -> 20 s gap as graded (course runner)", part_13),
         ("M1 stages.py: where the time goes, fresh process", part_14),
-        ("M1 slow_machine.py: the 5 s solver emulated 2x slower and 2x faster", part_15)]),
+        ("M1 slow_machine.py: the 5 s solver emulated 2x slower and 2x faster", part_15),
+        ("M2 accuracy.py: solver or data failure, against the truth's local minimum", part_16)]),
+    "08-start-ideas": ("08  Start ideas: process", [
+        ("start_scan.py: the starts we already have, reviewed recipe after each", part_17),
+        ("landmark_scan.py: trusted MDS with landmark shortest paths", part_18)]),
 }
 
 
