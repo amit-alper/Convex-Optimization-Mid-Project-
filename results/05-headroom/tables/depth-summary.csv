@@ -1,0 +1,7 @@
+instance,arm,budget_s,start_objective,objective,seconds,lifts,improving_lifts,status
+B_1,depth,300.0,nan,3.6064024974813497e-06,37.824,5,2,stalled
+B_1,breadth+depth,300.0,3.5705600428331444e-06,3.5694236130156007e-06,19.17,4,1,stalled
+C_1,depth,300.0,nan,1.2594586506805414e-05,56.227,7,4,stalled
+C_1,breadth+depth,300.0,1.2629925678866838e-05,1.2629925678866838e-05,16.881,3,0,stalled
+D_1,depth,300.0,nan,4.266085482724532e-05,12.686,5,2,stalled
+D_1,breadth+depth,300.0,4.261074777235674e-05,4.260735511413676e-05,8.754,4,1,stalled
