@@ -111,3 +111,15 @@ Run of 2026-12-06 in PyCharm's terminal, 84 runs, no errors, longest 4.23 s. Tab
 - **D is unchanged** (within run noise at 5,000; −0.2 at 1,500, below the 0.3 rule).
 
 **What this tells the next part.** A single global MDS, with or without trust, is fine on small B but not on long or bent shapes. Patch starts (MDS-MAP(P), then ASAP) build the layout from small local maps that are right on their own, which is the missing piece on B-5000 and C. A B-only use of trusted MDS would still be a data-visible choice (collinear anchors), but it fails rule 1 at B-5000.
+
+## Conclusion
+
+1. **No start qualifies, so the reviewed solver stays as it is.** Six starts in the start scan and the landmark `trusted_mds` were each checked against the pre-registered rules on the 18 instances under both noise models. None passed. Nothing goes to the public-instance check.
+2. **B's gap comes from the start, but not from a simple error in it.** The hop-count MDS start puts the anchor line off-center, crushes one side of the strip and stretches the other, and no later stage undoes it. It is not a fold (mirroring fixes 4-13% of misplaced nodes) and not a shift or stretch (the `affine` start does not help).
+3. **A single global MDS works only on small, convex-ish shapes.** Trusted MDS lowers B-1500's gap by 0.5-0.8 points, with or without landmarks. At 5,000 nodes on B the result depends on the seed (−1.4 to +3.0). On C's U shape global MDS is clearly worse (+1.6 to +5.0), with or without trust weights, because shortest paths flatten the U.
+4. **D is unchanged by any start.** Every start that runs ends within run noise or under the 0.3-point rule. D remains a data failure (experiment 07).
+5. **All comparisons here are against the reviewed solver on the same instance.** Gaps are % above the same instance's `truth_local`, and changes are paired. None of them compares sizes with each other. Run noise is about ±0.1 points.
+
+**Untested lead.** Patch starts (MDS-MAP(P), then ASAP) build the layout from small local maps that are each right on their own. That is what B-5000 and C appear to need. They are a larger piece of work with an upper bound of about 3% on B and 1% on C, and only on synthetic data. We stop here and do not build them in this experiment.
+
+**Limits.** Synthetic networks only, one machine, PyCharm's terminal (not a quiet machine), 5 s budget, 3 seeds per configuration. Per the ground rules, none of this changes the solver without a win on the public instances.
