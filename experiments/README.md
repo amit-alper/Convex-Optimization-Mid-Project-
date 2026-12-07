@@ -59,9 +59,10 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 | [02-refinement-ablations](02-refinement-ablations/README.md) | weight_sweep, recycling, edge_pruning | Do weights, recycling, or pruning during the optimization help? | Only a few percent; the trusted start is the gain |
 | [03-benchmark-and-layouts](03-benchmark-and-layouts/README.md) | benchmark, fold_strain | As graded, do we beat both baselines, and where are the errors? | trusted_mds_lm never loses at 20 s; errors are regional on B and C |
 | [04-a-optimality](04-a-optimality/README.md) | (one) | Can type A still improve? | No: we already reach the best of 300 restarts |
-| [07-synthetic-data](07-synthetic-data/README.md) | measurement_model, fingerprint, objective_level, generate | Can we generate networks like the hidden ones, with true positions? | Yes: disk graph, wrong distances uniform on [0, 2R], delta = R/16; twins are as hard as the public instances (within 4%) |
 | [05-headroom](05-headroom/README.md) | breadth, depth | With unlimited time, how much lower can B, C and D go, and from depth or breadth? | Little: 1.3–1.7% on B (from the start; trusted warm-up wins on all 3), ≤0.4% on C and D |
-| [06-speed-at-5s](06-speed-at-5s/README.md) | speedup | Would an N× faster 5 s solver (sparse reuse, LU, JAX) score better? | No: 5 s already matches 20 s, and even ×4 gains nothing beyond noise |
+| [06-speed-at-5s](06-speed-at-5s/README.md) | speedup, speedup20, course | Would an N× faster 5 s solver (sparse reuse, LU, JAX) score better? | No: 5 s already matches 20 s, and even ×4 gains nothing beyond noise |
+| [07-synthetic-data](07-synthetic-data/README.md) | measurement_model, fingerprint, objective_level, generate, scaling, stages, slow_machine, accuracy | Can we generate networks like the hidden ones, with true positions, and how does the solver do on them? | Yes: disk graph, wrong distances uniform on [0, 2R], delta = R/16; twins are as hard as the public instances (within 4%). Safe up to 5,000 nodes; B and C end 1–3% above the truth's local minimum because of the start; D is a data failure |
+| [08-start-ideas](08-start-ideas/README.md) | start_scan, landmark_scan | Can a different start close the B and C gaps found in 07? | No: no start passes the decision rules fixed before the run; the reviewed solver stays. Patch starts (MDS-MAP(P), ASAP) are the untested lead |
 
 ## Localization solver experiments
 
