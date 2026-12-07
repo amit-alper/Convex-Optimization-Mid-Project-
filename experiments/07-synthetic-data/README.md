@@ -210,7 +210,7 @@ Launcher run of 2026-12-05, 19:41-20:11, on a quiet machine; the log had no erro
 
 **Also seen.**
 - **A-5000 at 5 s fails, as predicted.** The squared-loss start is skipped, leaving 98% of nodes off by more than R and an objective 99.6% above the 20 s result. The handout's sizes are examples, not limits, but type A is called "small". A cheap safeguard is landmark MDS on the squared-loss route, as `hop_mds_start` already does.
-- **Accuracy, not speed, is the open problem at size.** The share of nodes off by more than R grows from public size to 5,000 nodes (B 42% → 52%, C 13% → 36%, D 30% → 56%), and 20 s does not change it. M2 asks why.
+- **Accuracy, not speed, is the open problem.** Many nodes are off by more than R at every size (B 42-52%, C 13-36%, D 30-56%), and 20 s does not change it. M2 asks why. These shares cannot be compared across sizes. R is set for a fixed mean degree in a fixed region, so it shrinks like 1/√n (about 1.8× smaller at 5,000 than at 1,500), and the network is more hops across. M2 compares each size with its own baseline instead (truth start and truth-local on the same instance).
 
 ## M2: accuracy against the true positions
 
@@ -254,6 +254,7 @@ Run of 2026-12-05 in PyCharm's terminal (not a quiet machine; 5 s results may sh
 1. **B and C: solver failures on all 12 instances.**
    - The reviewed objective is above the truth's local minimum: B by a median of +2.9% (range +1.1 to +6.4%), C by +0.8% (+0.7 to +2.8%).
    - Started near the truth, the same recipe keeps 4-8% of nodes off by more than R (against 19-51% from its own start) and ends 0.1-0.6% *below* `truth_local`.
+   - Compared with the baseline at the same size, the 5,000-node networks are no worse on objective: B +2.92% at 1,500 nodes and +2.88% at 5,000, C +0.86% at 2,500 and +0.79% at 5,000. Nodes off by more than R, reviewed against truth start: B 0.50 vs 0.05 at 1,500 and 0.51 vs 0.04 at 5,000, so no change with size. C 0.19 vs 0.08 at 2,500 and 0.37 vs 0.04 at 5,000, so C's positions are worse at 5,000 even though its objective gap is not.
    - So on the synthetic networks the start is what fails on B and C, and a better start could lower the objective by about 1-3%. That is more than any speed-up measured in experiment 06 or M1.
    - This sets targets, not solver changes. The noise type of the public instances is not identifiable (M0), so the result must first hold under the additive noise model too. Any change must then win on the public instances through the course runner.
 2. **D: a data failure.**
@@ -262,7 +263,7 @@ Run of 2026-12-05 in PyCharm's terminal (not a quiet machine; 5 s results may sh
    - With 40% wrong distances, wrong layouts fit the data better than the truth. No method that minimizes the objective will be more accurate on D, and for the grade D is fine.
 3. **Kind of error.**
    - Most misplaced nodes are *distorted* (B and C 52-69%) or *shifted* (20-46%). Folds detected locally are few (2-13%).
-   - At 5,000 nodes the shifted share grows (B 20 → 46%, C 25 → 39%, D 43 → 69%): large patches are right locally but misplaced as a whole.
+   - At 5,000 nodes the shifted share grows (B 20 → 46%, C 25 → 39%, D 43 → 69%): large patches are right locally but misplaced as a whole. This is a change in the kind of error, not in how much error there is. R is smaller at 5,000 nodes, so the two sizes do not use the same threshold.
    - On B-5000-s0 the misplaced nodes cover the strip's lower half, below the anchors' line, along its whole length: one side of the strip is folded across the anchor line.
 4. **Local predictors are weak.**
    - Error grows with hops to the nearest anchor on C and D (Spearman +0.10 to +0.47) but not on B (−0.23 to +0.12).
