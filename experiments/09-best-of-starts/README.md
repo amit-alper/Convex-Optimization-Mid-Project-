@@ -84,8 +84,38 @@ python -B experiments/09-best-of-starts/best_of_two.py course_package/public/B_1
 
 ## Result
 
-Not run yet.
+Run 2026-12-08, both parts. Tables in `results/09-best-of-starts/tables/`.
+
+**Choice (one probe per instance).** At 5 s trusted MDS never fit, as expected, so the arm is the
+reviewed solver there. At 20 s it ran everywhere and was kept on B_1 (warmed −0.3%) and B_3 (warmed
+−3.9%). Everywhere else it warmed worse (B_2 +32%, C +56% to +74%, D +0.3% to +43%) and the reviewed
+start was kept. On C the second start ended at about 4.7 s instead of 1.8 s, on D at about 2.0 s
+instead of 0.8 s.
+
+**Course (20 s, 5 passes).**
+
+| Family | Pooled paired change, median | Instances with a better median | not ok | Rules |
+|---|---|---|---|---|
+| B | −0.07% | 2 of 3 | 0 | fails rule 1 |
+| C | +0.02% | 0 of 3 | 0 | fails rules 1 and 2 |
+| D | −0.02% | 2 of 3 | 0 | fails rule 1 |
+
+Per instance:
+- **B_1** −0.60%, better in 5 of 5. The trusted MDS start leads to a better final result.
+- **B_3** +0.93%, worse in 5 of 5. The trusted MDS start warmed 3.9% lower, yet ends worse.
+- **B_2** −0.07% (3 / 0 / 2). The reviewed start is kept; the difference is timing noise.
+- **C** +0.01% to +0.22%, 0 of 3 better. The reviewed start is kept, but GNC starts about 3 s later.
+- **D** −0.05% to +0.02%, within the reviewed solver's own pass-to-pass spread (about 0.2% on D_1).
+
+All 90 runs returned `ok`, the slowest at 16.98 s.
 
 ## Conclusion
 
-Not run yet.
+The best-of-two arm fails the decision rules on B, C and D. All three families keep the reviewed start, and no
+solver milestone follows from this experiment.
+
+The lower warmed objective is not a reliable way to choose the start. On B it picked trusted MDS twice, and
+the two picks went opposite ways (B_1 −0.6%, B_3 +0.9%), so they cancel. On C and D the arm almost
+always keeps the reviewed start and only pays for the second start with lost GNC time. A later attempt would
+need a choice that predicts the final result (for example a short GNC run from each start), not a
+different share of the time.
