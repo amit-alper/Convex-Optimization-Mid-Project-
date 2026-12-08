@@ -63,6 +63,7 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 | [06-speed-at-5s](06-speed-at-5s/README.md) | speedup, speedup20, course | Would an N× faster 5 s solver (sparse reuse, LU, JAX) score better? | No: 5 s already matches 20 s, and even ×4 gains nothing beyond noise |
 | [07-synthetic-data](07-synthetic-data/README.md) | measurement_model, fingerprint, objective_level, generate, scaling, stages, slow_machine, accuracy | Can we generate networks like the hidden ones, with true positions, and how does the solver do on them? | Yes: disk graph, wrong distances uniform on [0, 2R], delta = R/16; twins are as hard as the public instances (within 4%). Safe up to 5,000 nodes; B and C end 1–3% above the truth's local minimum because of the start; D is a data failure |
 | [08-start-ideas](08-start-ideas/README.md) | start_scan, landmark_scan | Can a different start close the B and C gaps found in 07? | No: no start passes the decision rules fixed before the run; the reviewed solver stays. Patch starts (MDS-MAP(P), ASAP) are the untested lead |
+| [09-best-of-starts](09-best-of-starts/README.md) | choice, course | Does keeping the better of the reviewed start and trusted MDS (after warm-up) beat the reviewed solver as graded? | Not run yet. At 5 s the second start never fits, so the test is at 20 s |
 
 ## Localization solver experiments
 
