@@ -350,6 +350,104 @@ def part_08(c):
     c.loop(["k2", "r2"], "x 3 rounds")
 
 
+def part_09(c):
+    c.box("inst", 0, 2.0, "12 public instances", "measured distances d,\nanchors, n", "data")
+    c.box("hist", 1, 3.0, "Distance histogram", "R_hat = max(d) / 2;\ndelta / R_hat; tail share", "measure")
+    c.box("reg", 1, 1.0, "Region calibration", "disk graph of radius R_hat\nin candidate regions", "measure")
+    c.box("cmp", 2, 1.0, "Degree vs public", "simulated mean degree\nagainst the public one", "measure")
+    c.box("f1", 3, 3.0, "distances.csv", "distance-histograms.png", "file")
+    c.box("f2", 3, 1.0, "regions.csv", "", "file")
+    c.arrow("inst", "hist"); c.arrow("hist", "f1"); c.arrow("hist", "reg")
+    c.arrow("reg", "cmp"); c.arrow("cmp", "f2")
+
+
+def part_10(c):
+    c.box("inst", 0, 2.0, "12 public instances", "family, n, mean degree", "data")
+    c.box("twin", 1, 2.0, "Synthetic twins", "4 noise models x 2 seeds\n(pipelines.synthetic)", "data")
+    c.box("stat", 2, 2.0, "Truth-free statistics", "degrees, d quantiles, triangles,\nanchor hops, KS to public",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "fingerprint.csv", "fingerprint.png", "file")
+    c.arrow("inst", "twin"); c.arrow("twin", "stat"); c.arrow("stat", "f")
+
+
+def part_11(c):
+    c.box("inst", 0, 2.0, "Public + twins", "2 noise models, seed 0", "data")
+    c.box("solve", 1, 2.0, "Reviewed solver, 5 s", "combined lifting,\nin-process, 1 thread", "solve")
+    c.box("cmp", 2, 2.0, "Objective level", "objective / R_hat^2, |r| > delta;\ntwins: error vs x_true",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "objective-level.csv", "objective-level.png", "file")
+    c.arrow("inst", "solve"); c.arrow("solve", "cmp"); c.arrow("cmp", "f")
+
+
+def part_12(c):
+    c.box("spec", 0, 2.0, "Suite settings", "A, B, C, D, H0-H5;\nn up to 5000; 3 seeds", "data")
+    c.box("gen", 1, 2.0, "Generate", "region, disk graph, repair,\nanchors, noise, x0", "data")
+    c.box("f1", 2, 3.0, "instances/*.npz", "not tracked by Git", "file")
+    c.box("f2", 2, 1.0, "manifest.csv", "suite-layouts.png", "file")
+    c.arrow("spec", "gen"); c.arrow("gen", "f1"); c.arrow("gen", "f2")
+
+
+def part_13(c):
+    c.box("inst", 0, 2.0, "57 suite instances", "A, B, C, D, H0-H5;\nn up to 5000", "data")
+    c.box("run", 1, 2.0, "Course runner", "reviewed solver, 5 s and 20 s;\nfresh process, one thread", "solve",
+          width=3.3)
+    c.box("cmp", 2, 2.0, "Safety and gap", "status, time / budget, memory;\n5 s -> 20 s gap; error vs x_true",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "scaling.csv", "scaling.md, scaling.png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
+def part_14(c):
+    c.box("inst", 0, 2.0, "Seed 0 of 19 configs", "", "data")
+    c.box("run", 1, 2.0, "probe.py", "reviewed solver, 5 s and 20 s;\nfresh process, budget log", "solve")
+    c.box("cmp", 2, 2.0, "Stage end times", "init, warm-up, GNC (mu = 1?),\npolish, lift status", "measure")
+    c.box("f", 3, 2.0, "stages.csv", "stages.md, stages.png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
+def part_15(c):
+    c.box("inst", 0, 2.0, "10 configs x 3 seeds", "n = 5000 and public sizes", "data")
+    c.box("run", 1, 2.0, "probe.py --factor N", "5 s recipe, time settings x N;\nN = 0.5, 1, 2", "solve")
+    c.box("cmp", 2, 2.0, "Gain over N = 1", "2x slower machine,\n2x faster solver", "measure")
+    c.box("f", 3, 2.0, "slow-machine.csv", "slow-machine.md, .png", "file")
+    c.arrow("inst", "run"); c.arrow("run", "cmp"); c.arrow("cmp", "f")
+
+
+def part_16(c):
+    c.box("inst", 0, 2.0, "18 instances", "B, C, D; 2 sizes x 3 seeds;\n2 noise models", "data")
+    c.box("rev", 1, 3.9, "Reviewed, 5 s", "its own start", "solve")
+    c.box("tf", 1, 2.0, "Recipe from truth", "x_true + 0.1 R noise", "solve")
+    c.box("tl", 1, 0.1, "truth_local", "polish from x_true", "solve")
+    c.box("cmp", 2, 2.0, "Solver or data?", "objective vs truth_local;\nerrors on 2-hop patches",
+          "measure", width=3.3)
+    c.box("f", 3, 2.0, "accuracy.csv", "accuracy.md, accuracy.png", "file")
+    for k in ("rev", "tf", "tl"):
+        c.arrow("inst", k); c.arrow(k, "cmp")
+    c.arrow("cmp", "f")
+
+
+def part_17(c):
+    c.box("inst", 0, 2.0, "07's instances", "B, C, D; 18 x 2 noise", "data")
+    c.box("start", 1, 2.0, "One of 6 starts", "reviewed, hop_mds, rubber,\ntrust_aware, trusted, affine",
+          "data", width=3.3)
+    c.box("rec", 2, 2.0, "Reviewed recipe", "5 s: warm-up, GNC,\npolish, lift", "solve")
+    c.box("cmp", 3, 2.0, "Gap to truth_local", "paired change\nvs reviewed", "measure")
+    c.box("f", 4, 2.0, "start-scan.csv", "start-scan.md, .png", "file")
+    c.arrow("inst", "start"); c.arrow("start", "rec"); c.arrow("rec", "cmp"); c.arrow("cmp", "f")
+
+
+def part_18(c):
+    c.box("inst", 0, 2.0, "07's instances", "B, C, D; 18 x 2 noise", "data")
+    c.box("det", 1, 2.0, "Graph detectors", "trust w per edge", "score")
+    c.box("path", 2, 2.0, "Landmark paths", "400 landmarks;\nlengths d / w", "measure")
+    c.box("lmds", 3, 2.0, "Landmark MDS", "place every node;\nfit to anchors", "solve")
+    c.box("rec", 4, 2.0, "Reviewed recipe", "5 s, fresh process", "solve")
+    c.box("cmp", 5, 2.0, "Gap to truth_local", "vs reviewed; full\ntrusted MDS if n<=2000", "measure")
+    c.box("f", 6, 2.0, "landmark-scan.csv", "landmark-scan.md, .png", "file")
+    c.arrow("inst", "det"); c.arrow("det", "path"); c.arrow("path", "lmds"); c.arrow("lmds", "rec")
+    c.arrow("rec", "cmp"); c.arrow("cmp", "f")
+
+
 CHARTS = {
     "01-graph-and-outliers": ("01  Graph structure and outliers: process", [
         ("graph_structure.py: triangle flags, connectivity, trilateration, baseline fit (no ground truth)", part_01),
@@ -363,6 +461,18 @@ CHARTS = {
         ("fold_strain.py: where trusted edges stay unfit", part_06)]),
     "04-a-optimality": ("04  Type A optimality: process", [
         ("run.py: squared loss, as the handout specifies for A", part_07)]),
+    "07-synthetic-data": ("07  Synthetic data: process", [
+        ("measurement_model.py: how the public instances were made (no solver)", part_09),
+        ("fingerprint.py: public against twins under four noise models (no solver)", part_10),
+        ("objective_level.py: reviewed solver at 5 s on public and twins, in-process", part_11),
+        ("generate.py: the instance suite for the next milestones", part_12),
+        ("M1 scaling.py: safety and the 5 s -> 20 s gap as graded (course runner)", part_13),
+        ("M1 stages.py: where the time goes, fresh process", part_14),
+        ("M1 slow_machine.py: the 5 s solver emulated 2x slower and 2x faster", part_15),
+        ("M2 accuracy.py: solver or data failure, against the truth's local minimum", part_16)]),
+    "08-start-ideas": ("08  Start ideas: process", [
+        ("start_scan.py: the starts we already have, reviewed recipe after each", part_17),
+        ("landmark_scan.py: trusted MDS with landmark shortest paths", part_18)]),
 }
 
 

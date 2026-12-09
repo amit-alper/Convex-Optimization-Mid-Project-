@@ -116,6 +116,7 @@ pipelines/                     command-line tools that run and analyze solver fi
   paths.py                     repository locations (ROOT, COURSE, RESULTS, SOLVERS)
   graph_report.py              Markdown report of graph properties, optionally against solver results
   outlier_report.py            Markdown report of each outlier detector and the ensemble
+  synthetic.py                 synthetic instances in the course format, with true positions (experiments/07)
 visualization/
   visualize.py                 static PNG of an instance and solver results
   render_trace.py              redraw a saved trace as an HTML viewer or GIF
