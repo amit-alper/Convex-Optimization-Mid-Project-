@@ -64,6 +64,7 @@ return arrow is a repeated block, and each branch ends in the files it writes.
 | [07-synthetic-data](07-synthetic-data/README.md) | measurement_model, fingerprint, objective_level, generate, scaling, stages, slow_machine, accuracy | Can we generate networks like the hidden ones, with true positions, and how does the solver do on them? | Yes: disk graph, wrong distances uniform on [0, 2R], delta = R/16; twins are as hard as the public instances (within 4%). Safe up to 5,000 nodes; B and C end 1–3% above the truth's local minimum because of the start; D is a data failure |
 | [08-start-ideas](08-start-ideas/README.md) | start_scan, landmark_scan | Can a different start close the B and C gaps found in 07? | No: no start passes the decision rules fixed before the run; the reviewed solver stays. Patch starts (MDS-MAP(P), ASAP) are the untested lead |
 | [09-best-of-starts](09-best-of-starts/README.md) | choice, course | Does keeping the better of the reviewed start and trusted MDS (after warm-up) beat the reviewed solver as graded? | No: fails the decision rules on B, C and D (pooled −0.07% / +0.02% / −0.02% at 20 s); the lower warmed objective does not predict the final result, and at 5 s the second start never fits |
+| [10-no-lm-polish](10-no-lm-polish/README.md) | probe, course | Does the reviewed solver do as well or better without its LM polish step? | No: fails the decision rules at 5 s and 20 s; neutral on average (medians −0.05% / 0.00%), B gains −0.48% at 20 s but C and D don't; the solver keeps LM polish |
 
 ## Localization solver experiments
 

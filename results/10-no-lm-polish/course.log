@@ -1,0 +1,280 @@
+== 10-no-lm-polish: course
+pass 0 A_1    5s reviewed     9.715802e-07  ok
+pass 0 A_1    5s no_lm        9.715802e-07  ok
+pass 0 A_1   20s reviewed     9.715802e-07  ok
+pass 0 A_1   20s no_lm        9.715802e-07  ok
+pass 0 A_2    5s reviewed     1.254129e-06  ok
+pass 0 A_2    5s no_lm        1.254129e-06  ok
+pass 0 A_2   20s reviewed     1.254129e-06  ok
+pass 0 A_2   20s no_lm        1.254129e-06  ok
+pass 0 A_3    5s reviewed     1.254910e-06  ok
+pass 0 A_3    5s no_lm        1.254910e-06  ok
+pass 0 A_3   20s reviewed     1.254910e-06  ok
+pass 0 A_3   20s no_lm        1.254910e-06  ok
+pass 0 B_1    5s reviewed     3.605556e-06  ok
+pass 0 B_1    5s no_lm        3.595973e-06  ok
+pass 0 B_1   20s reviewed     3.624414e-06  ok
+pass 0 B_1   20s no_lm        3.568360e-06  ok
+pass 0 B_2    5s reviewed     3.842510e-06  ok
+pass 0 B_2    5s no_lm        3.857845e-06  ok
+pass 0 B_2   20s reviewed     3.873108e-06  ok
+pass 0 B_2   20s no_lm        3.854616e-06  ok
+pass 0 B_3    5s reviewed     3.217023e-06  ok
+pass 0 B_3    5s no_lm        3.226158e-06  ok
+pass 0 B_3   20s reviewed     3.205560e-06  ok
+pass 0 B_3   20s no_lm        3.220053e-06  ok
+pass 0 C_1    5s reviewed     1.269604e-05  ok
+pass 0 C_1    5s no_lm        1.265211e-05  ok
+pass 0 C_1   20s reviewed     1.262654e-05  ok
+pass 0 C_1   20s no_lm        1.263317e-05  ok
+pass 0 C_2    5s reviewed     1.422724e-05  ok
+pass 0 C_2    5s no_lm        1.424381e-05  ok
+pass 0 C_2   20s reviewed     1.420945e-05  ok
+pass 0 C_2   20s no_lm        1.416452e-05  ok
+pass 0 C_3    5s reviewed     1.403336e-05  ok
+pass 0 C_3    5s no_lm        1.405721e-05  ok
+pass 0 C_3   20s reviewed     1.399621e-05  ok
+pass 0 C_3   20s no_lm        1.401124e-05  ok
+pass 0 D_1    5s reviewed     4.273297e-05  ok
+pass 0 D_1    5s no_lm        4.276148e-05  ok
+pass 0 D_1   20s reviewed     4.265488e-05  ok
+pass 0 D_1   20s no_lm        4.270492e-05  ok
+pass 0 D_2    5s reviewed     3.671134e-05  ok
+pass 0 D_2    5s no_lm        3.678088e-05  ok
+pass 0 D_2   20s reviewed     3.667232e-05  ok
+pass 0 D_2   20s no_lm        3.650705e-05  ok
+pass 0 D_3    5s reviewed     3.251894e-05  ok
+pass 0 D_3    5s no_lm        3.251629e-05  ok
+pass 0 D_3   20s reviewed     3.253905e-05  ok
+pass 0 D_3   20s no_lm        3.251920e-05  ok
+pass 1 A_1    5s no_lm        9.715802e-07  ok
+pass 1 A_1    5s reviewed     9.715802e-07  ok
+pass 1 A_1   20s no_lm        9.715802e-07  ok
+pass 1 A_1   20s reviewed     9.715802e-07  ok
+pass 1 A_2    5s no_lm        1.254129e-06  ok
+pass 1 A_2    5s reviewed     1.254129e-06  ok
+pass 1 A_2   20s no_lm        1.254129e-06  ok
+pass 1 A_2   20s reviewed     1.254129e-06  ok
+pass 1 A_3    5s no_lm        1.254910e-06  ok
+pass 1 A_3    5s reviewed     1.254910e-06  ok
+pass 1 A_3   20s no_lm        1.254910e-06  ok
+pass 1 A_3   20s reviewed     1.254910e-06  ok
+pass 1 B_1    5s no_lm        3.596402e-06  ok
+pass 1 B_1    5s reviewed     3.606643e-06  ok
+pass 1 B_1   20s no_lm        3.576079e-06  ok
+pass 1 B_1   20s reviewed     3.620791e-06  ok
+pass 1 B_2    5s no_lm        3.860923e-06  ok
+pass 1 B_2    5s reviewed     3.829674e-06  ok
+pass 1 B_2   20s no_lm        3.854616e-06  ok
+pass 1 B_2   20s reviewed     3.873108e-06  ok
+pass 1 B_3    5s no_lm        3.234600e-06  ok
+pass 1 B_3    5s reviewed     3.227129e-06  ok
+pass 1 B_3   20s no_lm        3.220053e-06  ok
+pass 1 B_3   20s reviewed     3.205560e-06  ok
+pass 1 C_1    5s no_lm        1.265662e-05  ok
+pass 1 C_1    5s reviewed     1.265584e-05  ok
+pass 1 C_1   20s no_lm        1.263317e-05  ok
+pass 1 C_1   20s reviewed     1.262654e-05  ok
+pass 1 C_2    5s no_lm        1.424369e-05  ok
+pass 1 C_2    5s reviewed     1.422381e-05  ok
+pass 1 C_2   20s no_lm        1.416452e-05  ok
+pass 1 C_2   20s reviewed     1.420945e-05  ok
+pass 1 C_3    5s no_lm        1.404499e-05  ok
+pass 1 C_3    5s reviewed     1.403841e-05  ok
+pass 1 C_3   20s no_lm        1.401124e-05  ok
+pass 1 C_3   20s reviewed     1.399621e-05  ok
+pass 1 D_1    5s no_lm        4.271398e-05  ok
+pass 1 D_1    5s reviewed     4.272265e-05  ok
+pass 1 D_1   20s no_lm        4.270492e-05  ok
+pass 1 D_1   20s reviewed     4.265488e-05  ok
+pass 1 D_2    5s no_lm        3.678636e-05  ok
+pass 1 D_2    5s reviewed     3.669422e-05  ok
+pass 1 D_2   20s no_lm        3.650705e-05  ok
+pass 1 D_2   20s reviewed     3.667232e-05  ok
+pass 1 D_3    5s no_lm        3.252691e-05  ok
+pass 1 D_3    5s reviewed     3.249294e-05  ok
+pass 1 D_3   20s no_lm        3.251920e-05  ok
+pass 1 D_3   20s reviewed     3.251758e-05  ok
+pass 2 A_1    5s reviewed     9.715802e-07  ok
+pass 2 A_1    5s no_lm        9.715802e-07  ok
+pass 2 A_1   20s reviewed     9.715802e-07  ok
+pass 2 A_1   20s no_lm        9.715802e-07  ok
+pass 2 A_2    5s reviewed     1.254129e-06  ok
+pass 2 A_2    5s no_lm        1.254129e-06  ok
+pass 2 A_2   20s reviewed     1.254129e-06  ok
+pass 2 A_2   20s no_lm        1.254129e-06  ok
+pass 2 A_3    5s reviewed     1.254910e-06  ok
+pass 2 A_3    5s no_lm        1.254910e-06  ok
+pass 2 A_3   20s reviewed     1.254910e-06  ok
+pass 2 A_3   20s no_lm        1.254910e-06  ok
+pass 2 B_1    5s reviewed     3.643970e-06  ok
+pass 2 B_1    5s no_lm        3.599780e-06  ok
+pass 2 B_1   20s reviewed     3.630946e-06  ok
+pass 2 B_1   20s no_lm        3.582039e-06  ok
+pass 2 B_2    5s reviewed     3.864970e-06  ok
+pass 2 B_2    5s no_lm        3.861386e-06  ok
+pass 2 B_2   20s reviewed     3.873108e-06  ok
+pass 2 B_2   20s no_lm        3.854616e-06  ok
+pass 2 B_3    5s reviewed     3.227942e-06  ok
+pass 2 B_3    5s no_lm        3.223404e-06  ok
+pass 2 B_3   20s reviewed     3.205560e-06  ok
+pass 2 B_3   20s no_lm        3.220053e-06  ok
+pass 2 C_1    5s reviewed     1.272216e-05  ok
+pass 2 C_1    5s no_lm        1.264769e-05  ok
+pass 2 C_1   20s reviewed     1.262654e-05  ok
+pass 2 C_1   20s no_lm        1.263317e-05  ok
+pass 2 C_2    5s reviewed     1.427182e-05  ok
+pass 2 C_2    5s no_lm        1.425851e-05  ok
+pass 2 C_2   20s reviewed     1.420945e-05  ok
+pass 2 C_2   20s no_lm        1.416452e-05  ok
+pass 2 C_3    5s reviewed     1.402631e-05  ok
+pass 2 C_3    5s no_lm        1.406064e-05  ok
+pass 2 C_3   20s reviewed     1.399621e-05  ok
+pass 2 C_3   20s no_lm        1.401124e-05  ok
+pass 2 D_1    5s reviewed     4.273677e-05  ok
+pass 2 D_1    5s no_lm        4.270505e-05  ok
+pass 2 D_1   20s reviewed     4.265488e-05  ok
+pass 2 D_1   20s no_lm        4.270492e-05  ok
+pass 2 D_2    5s reviewed     3.672184e-05  ok
+pass 2 D_2    5s no_lm        3.678060e-05  ok
+pass 2 D_2   20s reviewed     3.667232e-05  ok
+pass 2 D_2   20s no_lm        3.650705e-05  ok
+pass 2 D_3    5s reviewed     3.259968e-05  ok
+pass 2 D_3    5s no_lm        3.252612e-05  ok
+pass 2 D_3   20s reviewed     3.252596e-05  ok
+pass 2 D_3   20s no_lm        3.251920e-05  ok
+pass 3 A_1    5s no_lm        9.715802e-07  ok
+pass 3 A_1    5s reviewed     9.715802e-07  ok
+pass 3 A_1   20s no_lm        9.715802e-07  ok
+pass 3 A_1   20s reviewed     9.715802e-07  ok
+pass 3 A_2    5s no_lm        1.254129e-06  ok
+pass 3 A_2    5s reviewed     1.254129e-06  ok
+pass 3 A_2   20s no_lm        1.254129e-06  ok
+pass 3 A_2   20s reviewed     1.254129e-06  ok
+pass 3 A_3    5s no_lm        1.254910e-06  ok
+pass 3 A_3    5s reviewed     1.254910e-06  ok
+pass 3 A_3   20s no_lm        1.254910e-06  ok
+pass 3 A_3   20s reviewed     1.254910e-06  ok
+pass 3 B_1    5s no_lm        3.600240e-06  ok
+pass 3 B_1    5s reviewed     3.632833e-06  ok
+pass 3 B_1   20s no_lm        3.588728e-06  ok
+pass 3 B_1   20s reviewed     3.648777e-06  ok
+pass 3 B_2    5s no_lm        3.856795e-06  ok
+pass 3 B_2    5s reviewed     3.818927e-06  ok
+pass 3 B_2   20s no_lm        3.854616e-06  ok
+pass 3 B_2   20s reviewed     3.873108e-06  ok
+pass 3 B_3    5s no_lm        3.222846e-06  ok
+pass 3 B_3    5s reviewed     3.234754e-06  ok
+pass 3 B_3   20s no_lm        3.220053e-06  ok
+pass 3 B_3   20s reviewed     3.205560e-06  ok
+pass 3 C_1    5s no_lm        1.265258e-05  ok
+pass 3 C_1    5s reviewed     1.272605e-05  ok
+pass 3 C_1   20s no_lm        1.263317e-05  ok
+pass 3 C_1   20s reviewed     1.262654e-05  ok
+pass 3 C_2    5s no_lm        1.424624e-05  ok
+pass 3 C_2    5s reviewed     1.429044e-05  ok
+pass 3 C_2   20s no_lm        1.416452e-05  ok
+pass 3 C_2   20s reviewed     1.420945e-05  ok
+pass 3 C_3    5s no_lm        1.404873e-05  ok
+pass 3 C_3    5s reviewed     1.405861e-05  ok
+pass 3 C_3   20s no_lm        1.401124e-05  ok
+pass 3 C_3   20s reviewed     1.399621e-05  ok
+pass 3 D_1    5s no_lm        4.271084e-05  ok
+pass 3 D_1    5s reviewed     4.273562e-05  ok
+pass 3 D_1   20s no_lm        4.270492e-05  ok
+pass 3 D_1   20s reviewed     4.265488e-05  ok
+pass 3 D_2    5s no_lm        3.677321e-05  ok
+pass 3 D_2    5s reviewed     3.674596e-05  ok
+pass 3 D_2   20s no_lm        3.650705e-05  ok
+pass 3 D_2   20s reviewed     3.667232e-05  ok
+pass 3 D_3    5s no_lm        3.252691e-05  ok
+pass 3 D_3    5s reviewed     3.261385e-05  ok
+pass 3 D_3   20s no_lm        3.251920e-05  ok
+pass 3 D_3   20s reviewed     3.247926e-05  ok
+pass 4 A_1    5s reviewed     9.715802e-07  ok
+pass 4 A_1    5s no_lm        9.715802e-07  ok
+pass 4 A_1   20s reviewed     9.715802e-07  ok
+pass 4 A_1   20s no_lm        9.715802e-07  ok
+pass 4 A_2    5s reviewed     1.254129e-06  ok
+pass 4 A_2    5s no_lm        1.254129e-06  ok
+pass 4 A_2   20s reviewed     1.254129e-06  ok
+pass 4 A_2   20s no_lm        1.254129e-06  ok
+pass 4 A_3    5s reviewed     1.254910e-06  ok
+pass 4 A_3    5s no_lm        1.254910e-06  ok
+pass 4 A_3   20s reviewed     1.254910e-06  ok
+pass 4 A_3   20s no_lm        1.254910e-06  ok
+pass 4 B_1    5s reviewed     3.613875e-06  ok
+pass 4 B_1    5s no_lm        3.604655e-06  ok
+pass 4 B_1   20s reviewed     3.608367e-06  ok
+pass 4 B_1   20s no_lm        3.586991e-06  ok
+pass 4 B_2    5s reviewed     3.871360e-06  ok
+pass 4 B_2    5s no_lm        3.860240e-06  ok
+pass 4 B_2   20s reviewed     3.873108e-06  ok
+pass 4 B_2   20s no_lm        3.854616e-06  ok
+pass 4 B_3    5s reviewed     3.233177e-06  ok
+pass 4 B_3    5s no_lm        3.225632e-06  ok
+pass 4 B_3   20s reviewed     3.205560e-06  ok
+pass 4 B_3   20s no_lm        3.220053e-06  ok
+pass 4 C_1    5s reviewed     1.269360e-05  ok
+pass 4 C_1    5s no_lm        1.265905e-05  ok
+pass 4 C_1   20s reviewed     1.262654e-05  ok
+pass 4 C_1   20s no_lm        1.263317e-05  ok
+pass 4 C_2    5s reviewed     1.421989e-05  ok
+pass 4 C_2    5s no_lm        1.424652e-05  ok
+pass 4 C_2   20s reviewed     1.420945e-05  ok
+pass 4 C_2   20s no_lm        1.416452e-05  ok
+pass 4 C_3    5s reviewed     1.401492e-05  ok
+pass 4 C_3    5s no_lm        1.404873e-05  ok
+pass 4 C_3   20s reviewed     1.399621e-05  ok
+pass 4 C_3   20s no_lm        1.401124e-05  ok
+pass 4 D_1    5s reviewed     4.273677e-05  ok
+pass 4 D_1    5s no_lm        4.271703e-05  ok
+pass 4 D_1   20s reviewed     4.265488e-05  ok
+pass 4 D_1   20s no_lm        4.270492e-05  ok
+pass 4 D_2    5s reviewed     3.672127e-05  ok
+pass 4 D_2    5s no_lm        3.678403e-05  ok
+pass 4 D_2   20s reviewed     3.667232e-05  ok
+pass 4 D_2   20s no_lm        3.650705e-05  ok
+pass 4 D_3    5s reviewed     3.253809e-05  ok
+pass 4 D_3    5s no_lm        3.249784e-05  ok
+pass 4 D_3   20s reviewed     3.247443e-05  ok
+pass 4 D_3   20s no_lm        3.251920e-05  ok
+| Instance | Budget | Reviewed median | No-LM median | Paired change, median (range) | Arm better / tie / worse | not ok |
+|---|---|---|---|---|---|---|
+| A_1 | 5 s | 9.7158e-07 | 9.7158e-07 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| A_2 | 5 s | 1.2541e-06 | 1.2541e-06 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| A_3 | 5 s | 1.2549e-06 | 1.2549e-06 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| B_1 | 5 s | 3.6139e-06 | 3.5998e-06 | -0.28% (-1.21 to -0.26) | 5 / 0 / 0 | 0 |
+| B_2 | 5 s | 3.8425e-06 | 3.8602e-06 | +0.40% (-0.29 to +0.99) | 2 / 0 / 3 | 0 |
+| B_3 | 5 s | 3.2279e-06 | 3.2256e-06 | -0.14% (-0.37 to +0.28) | 3 / 0 / 2 | 0 |
+| C_1 | 5 s | 1.2696e-05 | 1.2653e-05 | -0.35% (-0.59 to +0.01) | 4 / 1 / 0 | 0 |
+| C_2 | 5 s | 1.4227e-05 | 1.4246e-05 | +0.12% (-0.31 to +0.19) | 2 / 0 / 3 | 0 |
+| C_3 | 5 s | 1.4033e-05 | 1.4049e-05 | +0.17% (-0.07 to +0.24) | 1 / 0 / 4 | 0 |
+| D_1 | 5 s | 4.2736e-05 | 4.2714e-05 | -0.05% (-0.07 to +0.07) | 4 / 0 / 1 | 0 |
+| D_2 | 5 s | 3.6721e-05 | 3.6781e-05 | +0.17% (+0.07 to +0.25) | 0 / 0 / 5 | 0 |
+| D_3 | 5 s | 3.2538e-05 | 3.2526e-05 | -0.12% (-0.27 to +0.10) | 3 / 1 / 1 | 0 |
+| A_1 | 20 s | 9.7158e-07 | 9.7158e-07 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| A_2 | 20 s | 1.2541e-06 | 1.2541e-06 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| A_3 | 20 s | 1.2549e-06 | 1.2549e-06 | +0.00% (+0.00 to +0.00) | 0 / 5 / 0 | 0 |
+| B_1 | 20 s | 3.6244e-06 | 3.5820e-06 | -1.35% (-1.65 to -0.59) | 5 / 0 / 0 | 0 |
+| B_2 | 20 s | 3.8731e-06 | 3.8546e-06 | -0.48% (-0.48 to -0.48) | 5 / 0 / 0 | 0 |
+| B_3 | 20 s | 3.2056e-06 | 3.2201e-06 | +0.45% (+0.45 to +0.45) | 0 / 0 / 5 | 0 |
+| C_1 | 20 s | 1.2627e-05 | 1.2633e-05 | +0.05% (+0.05 to +0.05) | 0 / 0 / 5 | 0 |
+| C_2 | 20 s | 1.4209e-05 | 1.4165e-05 | -0.32% (-0.32 to -0.32) | 5 / 0 / 0 | 0 |
+| C_3 | 20 s | 1.3996e-05 | 1.4011e-05 | +0.11% (+0.11 to +0.11) | 0 / 0 / 5 | 0 |
+| D_1 | 20 s | 4.2655e-05 | 4.2705e-05 | +0.12% (+0.12 to +0.12) | 0 / 0 / 5 | 0 |
+| D_2 | 20 s | 3.6672e-05 | 3.6507e-05 | -0.45% (-0.45 to -0.45) | 5 / 0 / 0 | 0 |
+| D_3 | 20 s | 3.2518e-05 | 3.2519e-05 | +0.00% (-0.06 to +0.14) | 2 / 1 / 2 | 0 |
+
+Paired change: % by which the no-LM objective is above (+) or below (-) the reviewed one in the same pass. Tie: within 0.01%.
+
+| Family | Budget | Pooled paired change, median | Instances with a better median | not ok |
+|---|---|---|---|---|
+| A | 5 s | +0.00% | 0 of 3 | 0 |
+| B | 5 s | -0.23% | 2 of 3 | 0 |
+| C | 5 s | +0.01% | 1 of 3 | 0 |
+| D | 5 s | -0.01% | 2 of 3 | 0 |
+| A | 20 s | +0.00% | 0 of 3 | 0 |
+| B | 20 s | -0.48% | 2 of 3 | 0 |
+| C | 20 s | +0.05% | 1 of 3 | 0 |
+| D | 20 s | +0.00% | 1 of 3 | 0 |
