@@ -1,25 +1,31 @@
 """Shared pieces for experiment scripts: paths, solver names and colors, runs, and plots.
 
-Every experiment folder has the same layout:
+Experiments are grouped as experiments/exploration/<name>/ (ways to improve the solver) and
+experiments/validation/<name>/ (how good the final solver is). Every experiment folder has the same layout:
 
-    experiments/NN-name/
+    experiments/<group>/<name>/
         README.md    question, then per part: process, outputs, result; then the conclusion
         run.py       runs every part (--only PART for one, --plot-only to redraw)
         <part>.py    one part each: measure() writes tables, plot() draws figures
-    results/NN-name/
+    results/<group>/<name>/
         tables/      numbers: CSV and Markdown
         figures/     pictures: PNG, each titled with the experiment, process, and budget
 
-Run with `python -B experiments/NN-name/run.py` from the repository root; `--plot-only` redraws
-the figures from the saved tables.
+Run with `python -B experiments/<group>/<name>/run.py` from the repository root; `--plot-only` redraws
+the figures from the saved tables. Importing this module pins NumPy to one thread, as in grading.
 """
 
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
-import numpy as np
+# One CPU thread, as graded. Must be set before NumPy loads; an explicit setting in the shell wins.
+for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_name, "1")
+
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = ROOT / "course_package"
@@ -80,9 +86,12 @@ def run_in_course_runner(solver_key, instance, budget):
 
 
 def folder(script_file):
-    """(experiment folder, tables folder, figures folder) for a run.py; outputs live in results/NN-name/."""
+    """(experiment folder, tables folder, figures folder) for a part; outputs mirror its folder under results/.
+
+    experiments/exploration/speed/speedup.py writes to results/exploration/speed/{tables,figures}.
+    """
     base = Path(script_file).resolve().parent
-    output = ROOT / "results" / base.name
+    output = ROOT / "results" / base.relative_to(ROOT / "experiments")
     tables, figures = output / "tables", output / "figures"
     tables.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
@@ -92,10 +101,14 @@ def folder(script_file):
 def run_parts(run_file, parts):
     """Entry point of an experiment's run.py: run each part's main(), or only those given by --only.
 
-    Other flags (such as --plot-only) are passed on to every part.
+    Other flags (such as --plot-only) are passed on to every part. Output is UTF-8, so it can be
+    redirected to a log file on Windows (`run.py > log.txt 2>&1`).
     """
     import argparse
     import importlib.util
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description=sys.modules["__main__"].__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -124,7 +137,7 @@ def read_csv(path):
         return list(csv.DictReader(handle))
 
 
-BENCHMARK_TABLE = ROOT / "results" / "03-benchmark-and-layouts" / "tables" / "benchmark.csv"
+BENCHMARK_TABLE = ROOT / "results" / "exploration" / "trust-track" / "tables" / "benchmark.csv"
 
 
 def benchmark_objectives(path=BENCHMARK_TABLE):

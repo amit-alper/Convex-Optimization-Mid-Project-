@@ -36,10 +36,9 @@ mkdir "$scratch/plot-replay"
 cp -a course_package experiments pipelines results solvers "$scratch/plot-replay/"
 (
     cd "$scratch/plot-replay"
-    for experiment in experiments/0*/run.py; do
+    for experiment in experiments/exploration/*/run.py experiments/validation/*/run.py; do
         "$python" -B "$experiment" --plot-only
     done
-    "$python" -B experiments/flowcharts.py
 )
 
 (cd docs/benchmarks/final-4944b15 && sha256sum --check SHA256SUMS)

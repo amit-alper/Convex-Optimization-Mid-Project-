@@ -1,6 +1,6 @@
 """Synthetic localization instances in the course format, with the true positions.
 
-The measurement model is read off the public instances (experiments/07-synthetic-data/README.md):
+The measurement model is read off the public instances (experiments/validation/synthetic-data/README.md):
 
   sensors   uniform in a region of the unit box (square, strip, U, or square with round holes)
   edges     every pair closer than the radio range R (a disk graph); R is set to hit a mean degree
