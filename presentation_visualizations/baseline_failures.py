@@ -36,7 +36,7 @@ from matplotlib.lines import Line2D
 
 from pipelines.paths import COURSE, RESULTS, SOLVERS
 from visualization.problem_definition import (
-    ANCHOR, ANCHOR_COLOR, BAD_COLOR, CMAP, COLORBAR, FIT_COLOR, OUTPUT, SENSOR_COLOR, TEXT_SIZE,
+    ANCHOR, ANCHOR_COLOR, BAD_COLOR, CMAP, FIT_COLOR, OUTPUT, SENSOR_COLOR, TEXT_SIZE,
     setup_axis, style_colorbar,
 )
 
@@ -108,21 +108,27 @@ def nearest_free(param, x, point):
 
 # ---------------------------------------------------------------- drawing
 
-def panel(title, width=6.2, height=6.8):
-    figure = Figure(figsize=(width, height), layout="constrained")
+# Fixed layout in inches, the same for every image in a folder, so the plot never moves or
+# rescales between slides: title strip on top, a 4.8-inch square plot, then one line of note
+# and room for up to three legend rows below.
+PLOT, LEFT, PLOT_BOTTOM, LEGEND_TOP, HEIGHT = 4.8, 0.7, 1.8, 1.25, 7.1
+
+
+def panel(title, width=6.2, left=LEFT):
+    figure = Figure(figsize=(width, HEIGHT))
     FigureCanvasAgg(figure)
-    axis = figure.subplots()
+    axis = figure.add_axes([left / width, PLOT_BOTTOM / HEIGHT, PLOT / width, PLOT / HEIGHT])
     setup_axis(axis, title)
     return figure, axis
 
 
 def save(figure, folder, name, handles=None):
     if handles:
-        figure.legend(handles=handles, loc="outside lower center", ncols=2 if len(handles) == 2 else 1, frameon=False,
-                      fontsize=TEXT_SIZE)
+        figure.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, LEGEND_TOP / HEIGHT),
+                      ncols=1, frameon=False, fontsize=TEXT_SIZE)
     path = OUTPUT / folder / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.15)
+    figure.savefig(path, dpi=200)   # fixed canvas, no tight crop: same pixel size in a folder
     print(f"PNG written to {path}")
 
 
@@ -142,7 +148,10 @@ def draw_residual_edges(axis, param, x, norm, fits, width=0.9):
 
 
 def residual_colorbar(figure, axis, norm, fits):
-    bar = figure.colorbar(ScalarMappable(norm=norm, cmap=CMAP), ax=axis, extend="max", **COLORBAR)
+    box = axis.get_position()   # thin bar right of the plot, 70% of its height
+    cax = figure.add_axes([box.x1 + 0.3 / figure.get_figwidth(), box.y0 + 0.15 * box.height,
+                           0.15 / figure.get_figwidth(), 0.7 * box.height])
+    bar = figure.colorbar(ScalarMappable(norm=norm, cmap=CMAP), cax=cax, extend="max")
     style_colorbar(bar)
     top = norm.vmax
     bar.set_ticks([0, fits, top / 2, top],
@@ -226,13 +235,13 @@ def lm_local_minimum_figures(budget, rerun):
 
     m = len(param.edges)
     states = (
-        ("1-random-start.png", start, param.objective(start), "A_1: random start $x^0$"),
+        ("1-random-start.png", start, param.objective(start), "Random start"),
         ("2-lm.png", lm, lm_value,
          "LM: stuck in a fold"),
         ("3-mds-pgd.png", good, good_value, "MDS + PGD"),
     )
     for name, x, objective, title in states:
-        figure, axis = panel(title, width=6.8)
+        figure, axis = panel(title, width=6.8, left=0.35)
         bad = draw_residual_edges(axis, param, x, A_NORM, A_FITS)
         draw_nodes(axis, param, x, size=40)
         color = BAD_COLOR if bad > 0.05 * m else FIT_COLOR
