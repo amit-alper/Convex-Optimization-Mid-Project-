@@ -1,8 +1,9 @@
-"""Save three presentation figures that explain the localization problem.
+"""Save four presentation figures that explain the localization problem.
 
 1. problem-definition.png  The input: anchors, sensors and measured distances.
-2. why-its-hard.png        A random start: almost every distance is violated.
-3. huber-vs-squared.png    The two losses rho(t) side by side.
+2. problem-output.png      The output: a position x_i for every sensor.
+3. why-its-hard.png        A random start: almost every distance is violated.
+4. huber-vs-squared.png    The two losses rho(t) side by side.
 
 The figures use a small synthetic network with a fixed seed, so every run gives the
 same pictures. Run from the repository root:
@@ -24,7 +25,9 @@ OUTPUT = ROOT / "presentation_visualizations"
 SEED = 7
 SENSOR_COLOR = "#284869"
 ANCHOR_COLOR = "#ca4636"
-EDGE_COLOR = "0.6"
+EDGE_COLOR = "#7ea6d3"       # measured pair, before solving
+SENSOR_FILL = "#cfe0f2"      # unknown sensor: light fill, navy ring
+BACKGROUND = "#f3f6fb"       # soft panel tint for the toy-network figures
 FIT_COLOR = "#2e8b57"
 BAD_COLOR = "#e08a1e"
 FITS = 0.05  # an edge "fits" when its residual is below this
@@ -79,20 +82,25 @@ def show_objective(axis, net, x):
     axis.set_xlabel(rf"objective $f(x^0) = {objective(net, x):.4f}$", fontsize=TEXT_SIZE, labelpad=8)
 
 
-def setup_axis(axis, title):
+def setup_axis(axis, title, tinted=False):
     axis.set_title(title, fontsize=TITLE_SIZE)
     axis.set(xlim=(-0.04, 1.04), ylim=(-0.04, 1.04), xticks=[], yticks=[])
     axis.set_aspect("equal")
-    for spine in axis.spines.values():
-        spine.set(ls=":", color="0.6")
+    if tinted:   # soft background panel, no frame
+        axis.set_facecolor(BACKGROUND)
+        axis.spines[:].set_visible(False)
+    else:
+        for spine in axis.spines.values():
+            spine.set(ls=":", color="0.6")
 
 
 def draw_nodes(axis, net, x, hollow):
     free = np.setdiff1d(np.arange(len(x)), net["anchor"])
-    face = "white" if hollow else SENSOR_COLOR
-    axis.scatter(*x[free].T, s=110, facecolors=face, edgecolors=SENSOR_COLOR, linewidths=1.8, zorder=3)
-    axis.scatter(*x[net["anchor"]].T, s=160, marker="D", c=ANCHOR_COLOR, edgecolors="white",
-                 linewidths=1, zorder=4)
+    face = SENSOR_FILL if hollow else SENSOR_COLOR
+    axis.scatter(*x[free].T, s=130, facecolors=face, edgecolors=SENSOR_COLOR, linewidths=2,
+                 zorder=3)
+    axis.scatter(*x[net["anchor"]].T, s=190, marker="D", c=ANCHOR_COLOR, edgecolors="white",
+                 linewidths=1.5, zorder=4)
 
 
 def draw_residual_edges(axis, net, x, keep=None, width=2.4):
@@ -126,9 +134,24 @@ def legend(figure, *entries):
 
 
 SENSOR_HOLLOW = (r"sensor $x_i$ (unknown)",
-                 dict(ls="", marker="o", ms=9, mfc="white", mec=SENSOR_COLOR, mew=1.8))
-SENSOR_FILLED = (r"sensor $x_i$", dict(ls="", marker="o", ms=9, color=SENSOR_COLOR))
-ANCHOR = (r"anchor $a_i$ (known)", dict(ls="", marker="D", ms=9, color=ANCHOR_COLOR))
+                 dict(ls="", marker="o", ms=10, mfc=SENSOR_FILL, mec=SENSOR_COLOR, mew=2))
+SENSOR_FILLED = (r"sensor $x_i$", dict(ls="", marker="o", ms=10, color=SENSOR_COLOR))
+SENSOR_PLACED = (r"sensor $x_i$ (estimated)", SENSOR_FILLED[1])
+ANCHOR = (r"anchor $a_i$ (known)", dict(ls="", marker="D", ms=10, color=ANCHOR_COLOR))
+
+
+def toy_panel(title):
+    """Input and output share one size and look."""
+    figure = Figure(figsize=(6.6, 6.6), layout="constrained")
+    FigureCanvasAgg(figure)
+    axis = figure.subplots()
+    setup_axis(axis, title, tinted=True)
+    return figure, axis
+
+
+def legend2(figure, *entries):
+    figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in entries],
+                  loc="outside lower center", ncols=2, frameon=False, fontsize=TEXT_SIZE)
 
 
 def save(figure, name):
@@ -141,25 +164,36 @@ def save(figure, name):
 def problem_definition_figure(net):
     """The input only: anchors, sensors and measured distances."""
     x, edges, wrong = net["positions"], net["edges"], net["wrong"]
-    figure = Figure(figsize=(6, 6.2), layout="constrained")
-    FigureCanvasAgg(figure)
-    axis = figure.subplots()
+    figure, axis = toy_panel("Input")
 
     # Edges are drawn where the sensors really are, only to show the graph.
-    setup_axis(axis, "Input")
     normal = np.delete(np.arange(len(edges)), wrong)
-    axis.add_collection(LineCollection(x[edges[normal]], colors=EDGE_COLOR, linewidths=1.6, zorder=1))
-    axis.plot(*x[edges[wrong]].T, ls="--", lw=2.6, c=BAD_COLOR, zorder=2)
+    axis.add_collection(LineCollection(x[edges[normal]], colors=EDGE_COLOR, linewidths=2.4,
+                                       capstyle="round", zorder=1))
+    axis.plot(*x[edges[wrong]].T, ls="--", lw=2.8, c=BAD_COLOR, zorder=2)
     draw_nodes(axis, net, x, hollow=True)
     sample = next(k for k in normal if edges[k, 0] >= len(net["anchor"]))
-    label(axis, x[edges[sample]].mean(axis=0), r"$d_{ij}$", "0.2")
+    label(axis, x[edges[sample]].mean(axis=0), r"$d_{ij}$", SENSOR_COLOR)
     label(axis, x[edges[wrong]].mean(axis=0), "wrong\n" r"$d_{ij}$", BAD_COLOR)
 
-    figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in (
-        SENSOR_HOLLOW, ANCHOR, (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=1.6)),
-        (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.6, ls="--")))],
-        loc="outside lower center", ncols=2, frameon=False, fontsize=TEXT_SIZE)
+    legend2(figure, SENSOR_HOLLOW, ANCHOR,
+            (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=2.4)),
+            (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.8, ls="--")))
     save(figure, "problem-definition.png")
+
+
+def problem_output_figure(net):
+    """The output only: a position x_i for every sensor. Solver-independent by design."""
+    x, edges = net["positions"], net["edges"]
+    figure, axis = toy_panel("Output")
+    axis.add_collection(LineCollection(x[edges], colors=EDGE_COLOR, linewidths=2.4, alpha=0.5,
+                                       capstyle="round", zorder=1))
+    draw_nodes(axis, net, x, hollow=False)
+    free = np.setdiff1d(np.arange(len(x)), net["anchor"])
+    label(axis, x[free[0]] + (0.0, -0.07), r"$x_i\in\mathbb{R}^2$", SENSOR_COLOR)
+    legend2(figure, SENSOR_PLACED, ANCHOR, (r"measured pair $(i,j)\in E$",
+                                            dict(color=EDGE_COLOR, lw=2.4, alpha=0.5)))
+    save(figure, "problem-output.png")
 
 
 def why_its_hard_figure(net):
@@ -167,7 +201,7 @@ def why_its_hard_figure(net):
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     bad = int((residuals(net, net["x0"]) > FITS).sum())
-    setup_axis(axis, "Random start")
+    setup_axis(axis, "Random start", tinted=True)
     draw_residual_edges(axis, net, net["x0"])
     draw_nodes(axis, net, net["x0"], hollow=False)
     colorbar(figure, axis)
@@ -207,6 +241,7 @@ def huber_figure(delta=1.0):
 def main():
     net = toy_network()
     problem_definition_figure(net)
+    problem_output_figure(net)
     why_its_hard_figure(net)
     huber_figure()
 
