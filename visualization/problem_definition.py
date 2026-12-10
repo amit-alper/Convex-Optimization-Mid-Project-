@@ -31,6 +31,11 @@ FITS = 0.05  # an edge "fits" when its residual is below this
 # Residual colors: green (fits) -> yellow -> orange (violated), capped at 0.3.
 CMAP = LinearSegmentedColormap.from_list("fit", [FIT_COLOR, "#e9c46a", BAD_COLOR])
 NORM = Normalize(vmin=0, vmax=0.3)
+# Font sizes, large enough to read on a slide.
+TITLE_SIZE = 22
+TEXT_SIZE = 17
+TICK_SIZE = 15
+COLORBAR = dict(shrink=0.7, aspect=25, pad=0.02)  # thin bar close to the plot
 
 
 def toy_network(seed=SEED):
@@ -71,12 +76,11 @@ def objective(net, x, delta=FITS):
 
 
 def show_objective(axis, net, x):
-    axis.set_xlabel(r"objective $f(x)=\frac{1}{|E|}\sum_{(i,j)\in E}\rho(\|x_i-x_j\|_2-d_{ij})$"
-                    rf"$\;=\;{objective(net, x):.4f}$", fontsize=12, labelpad=8)
+    axis.set_xlabel(rf"objective $f(x^0) = {objective(net, x):.4f}$", fontsize=TEXT_SIZE, labelpad=8)
 
 
 def setup_axis(axis, title):
-    axis.set_title(title, fontsize=13)
+    axis.set_title(title, fontsize=TITLE_SIZE)
     axis.set(xlim=(-0.04, 1.04), ylim=(-0.04, 1.04), xticks=[], yticks=[])
     axis.set_aspect("equal")
     for spine in axis.spines.values():
@@ -98,21 +102,27 @@ def draw_residual_edges(axis, net, x, keep=None, width=2.4):
                                        cmap=CMAP, norm=NORM, linewidths=width, zorder=1))
 
 
+def style_colorbar(bar):
+    """Compact: a short heading instead of a side label, numbers only on the ticks."""
+    bar.ax.set_title("residual", fontsize=TICK_SIZE, pad=10)
+    bar.ax.tick_params(labelsize=TICK_SIZE)
+
+
 def colorbar(figure, axis):
-    bar = figure.colorbar(ScalarMappable(norm=NORM, cmap=CMAP), ax=axis, shrink=0.75, extend="max",
-                          label=r"residual $\left|\,\|x_i-x_j\|_2-d_{ij}\right|$")
-    bar.set_ticks([0, 0.1, 0.2, 0.3], labels=["0  fits", "0.1", "0.2", r"$\geq$0.3  violated"])
+    bar = figure.colorbar(ScalarMappable(norm=NORM, cmap=CMAP), ax=axis, extend="max", **COLORBAR)
+    bar.set_ticks([0, 0.1, 0.2, 0.3], labels=["0", "0.1", "0.2", r"$\geq$0.3"])
+    style_colorbar(bar)
 
 
 def label(axis, xy, text, color):
-    axis.text(*xy, text, color=color, fontsize=13, ha="center", va="center", zorder=5,
+    axis.text(*xy, text, color=color, fontsize=TEXT_SIZE, ha="center", va="center", zorder=5,
               bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
 
 
 def legend(figure, *entries):
     handles = [Line2D([], [], label=text, **style) for text, style in entries]
     figure.legend(handles=handles, loc="outside lower center", ncols=len(handles),
-                  frameon=False, fontsize=11)
+                  frameon=False, fontsize=TEXT_SIZE)
 
 
 SENSOR_HOLLOW = (r"sensor $x_i$ (unknown)",
@@ -136,7 +146,7 @@ def problem_definition_figure(net):
     axis = figure.subplots()
 
     # Edges are drawn where the sensors really are, only to show the graph.
-    setup_axis(axis, r"Input: anchors $a_i$ and distances $d_{ij}$")
+    setup_axis(axis, "Input")
     normal = np.delete(np.arange(len(edges)), wrong)
     axis.add_collection(LineCollection(x[edges[normal]], colors=EDGE_COLOR, linewidths=1.6, zorder=1))
     axis.plot(*x[edges[wrong]].T, ls="--", lw=2.6, c=BAD_COLOR, zorder=2)
@@ -148,7 +158,7 @@ def problem_definition_figure(net):
     figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in (
         SENSOR_HOLLOW, ANCHOR, (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=1.6)),
         (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.6, ls="--")))],
-        loc="outside lower center", ncols=2, frameon=False, fontsize=11)
+        loc="outside lower center", ncols=2, frameon=False, fontsize=TEXT_SIZE)
     save(figure, "problem-definition.png")
 
 
@@ -157,7 +167,7 @@ def why_its_hard_figure(net):
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     bad = int((residuals(net, net["x0"]) > FITS).sum())
-    setup_axis(axis, rf"Random start $x^0$: {bad} of {len(net['edges'])} distances violated")
+    setup_axis(axis, "Random start")
     draw_residual_edges(axis, net, net["x0"])
     draw_nodes(axis, net, net["x0"], hollow=False)
     colorbar(figure, axis)
@@ -170,23 +180,27 @@ def huber_figure(delta=1.0):
     squared = t * t / 2
     huber = np.where(np.abs(t) <= delta, t * t / 2, delta * np.abs(t) - delta * delta / 2)
 
-    figure = Figure(figsize=(6.4, 4.4), layout="constrained")
+    figure = Figure(figsize=(7.4, 5.4), layout="constrained")
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     axis.plot(t, squared, lw=2.4, c=SENSOR_COLOR, label=r"Squared  $t^2/2$")
     axis.plot(t, huber, lw=2.4, c=BAD_COLOR, label="Huber")
     axis.axvspan(-delta, delta, color="0.92", zorder=0)
-    axis.text(0, 1.9, "same for\n" r"$|t|\leq\delta$", ha="center", va="top", fontsize=10, color="0.35")
+    axis.text(0, 1.9, "same for\n" r"$|t|\leq\delta$", ha="center", va="top", fontsize=TICK_SIZE, color="0.35")
     axis.text(2.95 * delta, 0.3, r"slope $\delta$:" "\na wrong distance\ncosts little",
-              ha="center", va="bottom", fontsize=10, color=BAD_COLOR)
-    axis.text(1.2 * delta, 7.6, "grows quadratically:\na wrong distance\ndominates",
-              ha="left", va="top", fontsize=10, color=SENSOR_COLOR)
-    axis.set(xlabel=r"Residual $t=\|x_i-x_j\|_2-d_{ij}$", ylabel=r"Penalty $\rho(t)$",
+              ha="center", va="bottom", fontsize=TICK_SIZE, color=BAD_COLOR)
+    axis.text(1.1 * delta, 7.4, "quadratic:\na wrong distance\ndominates",
+              ha="left", va="top", fontsize=TICK_SIZE, color=SENSOR_COLOR)
+    axis.set_xlabel(r"Residual $t=\|x_i-x_j\|_2-d_{ij}$", fontsize=TEXT_SIZE)
+    axis.set_ylabel(r"Penalty $\rho(t)$", fontsize=TEXT_SIZE)
+    axis.set_title("Squared vs Huber", fontsize=TITLE_SIZE)
+    axis.tick_params(labelsize=TICK_SIZE)
+    axis.set(
              xticks=[-4 * delta, -delta, 0, delta, 4 * delta],
              xticklabels=[r"$-4\delta$", r"$-\delta$", "0", r"$\delta$", r"$4\delta$"],
-             ylim=(0, 8), title="Squared vs Huber loss")
+             ylim=(0, 9.2))
     axis.spines[["top", "right"]].set_visible(False)
-    axis.legend(frameon=False, loc="lower left")
+    axis.legend(frameon=False, loc="upper center", ncols=2, fontsize=TEXT_SIZE)
     save(figure, "huber-vs-squared.png")
 
 
