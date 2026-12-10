@@ -36,7 +36,8 @@ from matplotlib.lines import Line2D
 
 from pipelines.paths import COURSE, RESULTS, SOLVERS
 from visualization.problem_definition import (
-    ANCHOR, ANCHOR_COLOR, BAD_COLOR, CMAP, FIT_COLOR, OUTPUT, SENSOR_COLOR, setup_axis,
+    ANCHOR, ANCHOR_COLOR, BAD_COLOR, CMAP, COLORBAR, FIT_COLOR, OUTPUT, SENSOR_COLOR, TEXT_SIZE,
+    setup_axis, style_colorbar,
 )
 
 sys.path.insert(0, str(COURSE))    # course `problem` and `common.runner`
@@ -117,8 +118,8 @@ def panel(title, width=6.2, height=6.8):
 
 def save(figure, folder, name, handles=None):
     if handles:
-        figure.legend(handles=handles, loc="outside lower center", ncols=2, frameon=False,
-                      fontsize=10.5)
+        figure.legend(handles=handles, loc="outside lower center", ncols=2 if len(handles) == 2 else 1, frameon=False,
+                      fontsize=TEXT_SIZE)
     path = OUTPUT / folder / name
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.15)
@@ -141,11 +142,11 @@ def draw_residual_edges(axis, param, x, norm, fits, width=0.9):
 
 
 def residual_colorbar(figure, axis, norm, fits):
-    bar = figure.colorbar(ScalarMappable(norm=norm, cmap=CMAP), ax=axis, shrink=0.75, extend="max",
-                          label=r"residual $\left|\,\|x_i-x_j\|_2-d_{ij}\right|$")
+    bar = figure.colorbar(ScalarMappable(norm=norm, cmap=CMAP), ax=axis, extend="max", **COLORBAR)
+    style_colorbar(bar)
     top = norm.vmax
     bar.set_ticks([0, fits, top / 2, top],
-                  labels=["0", f"{fits:g}  fits below", f"{top / 2:g}", rf"$\geq${top:g}  violated"])
+                  labels=["0", f"{fits:g}", f"{top / 2:g}", rf"$\geq${top:g}"])
 
 
 def mark_pair(axis, x, pair, style):
@@ -155,9 +156,8 @@ def mark_pair(axis, x, pair, style):
 
 
 def note(axis, text, color="0.15"):
-    axis.text(0.5, 0.04, text, transform=axis.transAxes, ha="center", va="bottom", fontsize=10.5,
-              color=color, zorder=7,
-              bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="0.8", alpha=0.95))
+    """One line under the plot, so it never covers nodes."""
+    axis.set_xlabel(text, fontsize=TEXT_SIZE, color=color, labelpad=8)
 
 
 # ---------------------------------------------------------------- figures
@@ -179,40 +179,37 @@ def mds_u_shape_figures(budget, rerun):
     # Color every sensor by its x in the reference layout: left arm blue, right arm red.
     colors = ARMS(reference[param.free, 0])
 
-    figure, axis = panel("C_1: the U the measured distances describe\n(team solver)")
+    figure, axis = panel("Team solver")
     draw_nodes(axis, param, reference, colors)
-    note(axis, f"objective {reference_value:.3e}")
+    note(axis, f"objective {reference_value:.2e}")
     save(figure, folder, "1-good-layout.png", [ARM_HANDLE, ANCHOR_HANDLE])
 
-    figure, axis = panel("Across the hole, the shortest path goes around:\n"
-                         rf"path {path_length:.2f}  vs  straight line {straight:.2f}")
+    figure, axis = panel("Shortest path goes around")
     draw_nodes(axis, param, reference, colors)
     axis.plot(*reference[path].T, c=PATH_COLOR, lw=2.6, zorder=5)
     mark_pair(axis, reference, tips, dict(ls="none"))   # tip markers only, no straight line
-    note(axis, f"MDS-MAP assumes the tips are {path_length:.2f} apart "
+    note(axis, f"path {path_length:.2f} vs straight {straight:.2f} "
                f"(+{100 * (path_length / straight - 1):.0f}%)", color=PATH_COLOR)
     save(figure, folder, "2-shortest-path.png", [PATH_HANDLE, TIPS_HANDLE, ANCHOR_HANDLE])
 
-    figure, axis = panel("MDS-MAP start: path lengths used as distances\n"
-                         rf"push the arms apart (tips {in_mds:.2f} apart, truth {straight:.2f})")
+    figure, axis = panel("MDS-MAP start")
     draw_nodes(axis, param, start, colors)
     mark_pair(axis, start, tips, dict(ls="--", lw=2, c=PATH_COLOR))
-    note(axis, f"objective {param.objective(start):.3e}")
+    note(axis, f"tips {in_mds:.2f} apart (truth {straight:.2f})", color=PATH_COLOR)
     save(figure, folder, "3-mds-start.png", [ARM_HANDLE, ANCHOR_HANDLE, TIPS_HANDLE])
 
     worse = 100 * (pgd_value / reference_value - 1)
-    figure, axis = panel(f"MDS + PGD after {budget:g} s: local steps\nkeep the squashed U")
+    figure, axis = panel("MDS + PGD")
     draw_nodes(axis, param, pgd, colors)
-    note(axis, f"objective {pgd_value:.3e}  ({worse:+.0f}% vs team solver)", color=BAD_COLOR)
+    note(axis, f"{worse:+.0f}% vs team solver", color=BAD_COLOR)
     save(figure, folder, "4-mds-pgd.png", [ARM_HANDLE, ANCHOR_HANDLE])
 
     # The other baseline on the same network, for comparison.
     lm, lm_value = solve(param, instance, LM, budget, rerun)
     worse = 100 * (lm_value / reference_value - 1)
-    figure, axis = panel(f"LM from random $x^0$ after {budget:g} s: keeps the U open,\n"
-                         "but the arms are thin and miss the corner anchors")
+    figure, axis = panel("LM")
     draw_nodes(axis, param, lm, colors)
-    note(axis, f"objective {lm_value:.3e}  ({worse:+.0f}% vs team solver)", color=BAD_COLOR)
+    note(axis, f"{worse:+.0f}% vs team solver", color=BAD_COLOR)
     save(figure, folder, "5-lm.png", [ARM_HANDLE, ANCHOR_HANDLE])
     print(f"C_1 objectives: team {reference_value:.4e}, MDS + PGD {pgd_value:.4e}, LM {lm_value:.4e}")
     print(f"C_1 tips: straight {straight:.3f}, path {path_length:.3f}, "
@@ -231,16 +228,15 @@ def lm_local_minimum_figures(budget, rerun):
     states = (
         ("1-random-start.png", start, param.objective(start), "A_1: random start $x^0$"),
         ("2-lm.png", lm, lm_value,
-         f"LM from $x^0$ after {budget:g} s: stuck in a fold\n"
-         f"(local minimum, {lm_value / good_value:.0f}x the best objective)"),
-        ("3-mds-pgd.png", good, good_value, "Same data, better start (MDS + PGD):\nevery distance fits"),
+         "LM: stuck in a fold"),
+        ("3-mds-pgd.png", good, good_value, "MDS + PGD"),
     )
     for name, x, objective, title in states:
-        figure, axis = panel(title, width=7.3)
+        figure, axis = panel(title, width=6.8)
         bad = draw_residual_edges(axis, param, x, A_NORM, A_FITS)
         draw_nodes(axis, param, x, size=40)
         color = BAD_COLOR if bad > 0.05 * m else FIT_COLOR
-        note(axis, f"{bad} of {m} distances off by > {A_FITS:g} · objective {objective:.2e}",
+        note(axis, f"{bad} of {m} distances violated",
              color=color)
         residual_colorbar(figure, axis, A_NORM, A_FITS)
         save(figure, folder, name, [Line2D([], [], ls="", marker="o", ms=7, color=SENSOR_COLOR,
