@@ -195,26 +195,36 @@ def problem_definition_figure(net):
 
 
 def problem_output_figure(net):
-    """The output only: a position x_i for every sensor. Solver-independent by design."""
-    x, edges = net["positions"], net["edges"]
+    """The output: positions x_i that make the residuals small. Edges are colored by their
+    residual on the same scale as why-its-hard.png, so random start (orange) -> output (green)
+    shows what minimizing does. The wrong distance stays dashed, as in the input."""
+    x, edges, wrong = net["positions"], net["edges"], net["wrong"]
     figure, axis = toy_panel("Output")
-    axis.add_collection(LineCollection(x[edges], colors=EDGE_COLOR, linewidths=2.4, alpha=0.5,
-                                       capstyle="round", zorder=1))
+    normal = np.delete(np.arange(len(edges)), wrong)
+    draw_residual_edges(axis, net, x, keep=normal)
+    axis.plot(*x[edges[wrong]].T, ls="--", lw=2.8, c=BAD_COLOR, zorder=2)
     draw_nodes(axis, net, x, hollow=False)
     free = np.setdiff1d(np.arange(len(x)), net["anchor"])
     label(axis, x[free[0]] + (-0.025, -0.045), r"$x_i\in\mathbb{R}^2$", SENSOR_COLOR, ha="right")
+    # Minimizing f drives the residuals to zero. Put on the edge nearest the open area in
+    # the middle of the network, text to its left.
+    middle = np.linalg.norm(x[edges].mean(axis=1) - (0.52, 0.64), axis=1).argmin()
+    label(axis, x[edges[middle]].mean(axis=0) + (-0.03, 0), r"$r_{ij}\approx 0$", FIT_COLOR,
+          ha="right", weight="semibold")
     save(figure, "problem-output.png")
 
 
 def problem_legend_figure():
-    """One legend row for the input and output figures shown side by side."""
-    entries = (SENSOR_HOLLOW, SENSOR_PLACED, ANCHOR,
+    """One shared legend (two rows) for the input and output figures shown side by side."""
+    # Legend fills column by column: top row = input entries, bottom row = output entries.
+    entries = (SENSOR_HOLLOW, SENSOR_PLACED,
                (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=2.4)),
-               (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.8, ls="--")))
-    figure = Figure(figsize=(16, 0.6))
+               (r"fits: $r_{ij}=\|x_i-x_j\|_2-d_{ij}\approx 0$", dict(color=FIT_COLOR, lw=2.4)),
+               (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.8, ls="--")), ANCHOR)
+    figure = Figure(figsize=(16, 1.1))
     FigureCanvasAgg(figure)
     figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in entries],
-                  loc="center", ncols=len(entries), frameon=False, fontsize=TEXT_SIZE,
+                  loc="center", ncols=3, frameon=False, fontsize=TEXT_SIZE,
                   columnspacing=1.3, handlelength=1.6, handletextpad=0.5)
     save(figure, "problem-legend.png")
 
