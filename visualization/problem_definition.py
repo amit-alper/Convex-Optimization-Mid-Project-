@@ -2,6 +2,7 @@
 
 1. problem-definition.png  The input: anchors, sensors and measured distances.
 2. problem-output.png      The output: a position x_i for every sensor.
+   problem-legend.png      One shared legend row for 1 and 2 shown side by side.
 3. why-its-hard.png        A random start: almost every distance is violated.
 4. huber-vs-squared.png    The two losses rho(t) side by side.
 
@@ -18,6 +19,7 @@ from matplotlib.collections import LineCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyBboxPatch
 
 from pipelines.paths import ROOT
 
@@ -25,9 +27,11 @@ OUTPUT = ROOT / "presentation_visualizations"
 SEED = 7
 SENSOR_COLOR = "#284869"
 ANCHOR_COLOR = "#ca4636"
-EDGE_COLOR = "#7ea6d3"       # measured pair, before solving
-SENSOR_FILL = "#cfe0f2"      # unknown sensor: light fill, navy ring
-BACKGROUND = "#f3f6fb"       # soft panel tint for the toy-network figures
+EDGE_COLOR = "#3f8fd2"       # measured pair
+SENSOR_FILL = "#c7e0f7"      # unknown sensor: light fill, navy ring
+# Toy-network panels: rounded card with a soft top-to-bottom gradient, halos behind nodes.
+PANEL_TOP, PANEL_BOTTOM, PANEL_EDGE = "#f7fafe", "#e3edf8", "#c9d8ea"
+SENSOR_HALO, ANCHOR_HALO = "#8fc1ec", "#f0a395"
 FIT_COLOR = "#2e8b57"
 BAD_COLOR = "#e08a1e"
 FITS = 0.05  # an edge "fits" when its residual is below this
@@ -83,20 +87,30 @@ def show_objective(axis, net, x):
 
 
 def setup_axis(axis, title, tinted=False):
-    axis.set_title(title, fontsize=TITLE_SIZE)
+    axis.set_title(title, fontsize=TITLE_SIZE, fontweight="semibold", color="#1b2a3a")
     axis.set(xlim=(-0.04, 1.04), ylim=(-0.04, 1.04), xticks=[], yticks=[])
     axis.set_aspect("equal")
-    if tinted:   # soft background panel, no frame
-        axis.set_facecolor(BACKGROUND)
+    if tinted:   # rounded gradient card, no frame
         axis.spines[:].set_visible(False)
+        card = FancyBboxPatch((-0.03, -0.03), 1.06, 1.06, boxstyle="round,pad=0,rounding_size=0.05",
+                              fc="none", ec=PANEL_EDGE, lw=1.2, zorder=0.5)
+        axis.add_patch(card)
+        gradient = LinearSegmentedColormap.from_list("panel", [PANEL_BOTTOM, PANEL_TOP])
+        image = axis.imshow(np.linspace(0, 1, 256)[:, None], cmap=gradient, origin="lower",
+                            extent=(-0.03, 1.03, -0.03, 1.03), aspect="auto", zorder=0)
+        image.set_clip_path(card)
+        axis.set(xlim=(-0.04, 1.04), ylim=(-0.04, 1.04), aspect="equal")   # imshow resets it
     else:
         for spine in axis.spines.values():
             spine.set(ls=":", color="0.6")
 
 
-def draw_nodes(axis, net, x, hollow):
+def draw_nodes(axis, net, x, hollow, halo=True):
     free = np.setdiff1d(np.arange(len(x)), net["anchor"])
     face = SENSOR_FILL if hollow else SENSOR_COLOR
+    if halo:   # soft glow behind every node
+        axis.scatter(*x[free].T, s=520, c=SENSOR_HALO, alpha=0.35, linewidths=0, zorder=2)
+        axis.scatter(*x[net["anchor"]].T, s=650, c=ANCHOR_HALO, alpha=0.4, linewidths=0, zorder=2)
     axis.scatter(*x[free].T, s=130, facecolors=face, edgecolors=SENSOR_COLOR, linewidths=2,
                  zorder=3)
     axis.scatter(*x[net["anchor"]].T, s=190, marker="D", c=ANCHOR_COLOR, edgecolors="white",
@@ -122,9 +136,11 @@ def colorbar(figure, axis):
     style_colorbar(bar)
 
 
-def label(axis, xy, text, color):
-    axis.text(*xy, text, color=color, fontsize=TEXT_SIZE, ha="center", va="center", zorder=5,
-              bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9))
+def label(axis, xy, text, color, ha="center", weight="normal"):
+    """Plain text, no box: place it beside the line it names, not on it."""
+    axis.text(*xy, text, color=color, fontsize=TEXT_SIZE, ha=ha, va="center", zorder=5,
+              fontweight=weight)
+
 
 
 def legend(figure, *entries):
@@ -149,9 +165,6 @@ def toy_panel(title):
     return figure, axis
 
 
-def legend2(figure, *entries):
-    figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in entries],
-                  loc="outside lower center", ncols=2, frameon=False, fontsize=TEXT_SIZE)
 
 
 def save(figure, name):
@@ -173,13 +186,12 @@ def problem_definition_figure(net):
     axis.plot(*x[edges[wrong]].T, ls="--", lw=2.8, c=BAD_COLOR, zorder=2)
     draw_nodes(axis, net, x, hollow=True)
     sample = next(k for k in normal if edges[k, 0] >= len(net["anchor"]))
-    label(axis, x[edges[sample]].mean(axis=0), r"$d_{ij}$", SENSOR_COLOR)
-    label(axis, x[edges[wrong]].mean(axis=0), "wrong\n" r"$d_{ij}$", BAD_COLOR)
+    label(axis, x[edges[sample]].mean(axis=0) + (-0.015, 0), r"$d_{ij}$", SENSOR_COLOR, ha="right")
+    # In the open gap right of the dashed edge, clear of the other edges.
+    label(axis, x[edges[wrong]].mean(axis=0) + (0.05, 0.025), "wrong\n" r"$d_{ij}$", BAD_COLOR,
+          weight="semibold")
 
-    legend2(figure, SENSOR_HOLLOW, ANCHOR,
-            (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=2.4)),
-            (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.8, ls="--")))
-    save(figure, "problem-definition.png")
+    save(figure, "problem-definition.png")   # legend: problem-legend.png, shared with output
 
 
 def problem_output_figure(net):
@@ -190,10 +202,21 @@ def problem_output_figure(net):
                                        capstyle="round", zorder=1))
     draw_nodes(axis, net, x, hollow=False)
     free = np.setdiff1d(np.arange(len(x)), net["anchor"])
-    label(axis, x[free[0]] + (0.0, -0.07), r"$x_i\in\mathbb{R}^2$", SENSOR_COLOR)
-    legend2(figure, SENSOR_PLACED, ANCHOR, (r"measured pair $(i,j)\in E$",
-                                            dict(color=EDGE_COLOR, lw=2.4, alpha=0.5)))
+    label(axis, x[free[0]] + (-0.025, -0.045), r"$x_i\in\mathbb{R}^2$", SENSOR_COLOR, ha="right")
     save(figure, "problem-output.png")
+
+
+def problem_legend_figure():
+    """One legend row for the input and output figures shown side by side."""
+    entries = (SENSOR_HOLLOW, SENSOR_PLACED, ANCHOR,
+               (r"measured pair $(i,j)\in E$", dict(color=EDGE_COLOR, lw=2.4)),
+               (r"wrong $d_{ij}$", dict(color=BAD_COLOR, lw=2.8, ls="--")))
+    figure = Figure(figsize=(16, 0.6))
+    FigureCanvasAgg(figure)
+    figure.legend(handles=[Line2D([], [], label=text, **style) for text, style in entries],
+                  loc="center", ncols=len(entries), frameon=False, fontsize=TEXT_SIZE,
+                  columnspacing=1.3, handlelength=1.6, handletextpad=0.5)
+    save(figure, "problem-legend.png")
 
 
 def why_its_hard_figure(net):
@@ -242,6 +265,7 @@ def main():
     net = toy_network()
     problem_definition_figure(net)
     problem_output_figure(net)
+    problem_legend_figure()
     why_its_hard_figure(net)
     huber_figure()
 
