@@ -1,0 +1,10 @@
+course.csv 16 rows with the expected commit, seed, order, finite objectives, zero violation and on-time returns
+course-reverse.csv 10 rows with the expected commit, seed, order, finite objectives, zero violation and on-time returns
+stages.csv 16 rows with the expected commit, seed, order, finite objectives, zero violation and on-time returns
+Reverse pass covered all 5 material primary regressions
+All 16 diagnostic position arrays reproduce the full course objective and have zero violation
+Initialization paths {'reviewed': 10, 'masked-hop-mds': 2, 'weighted-harmonic-spread': 4}
+official short minimum deadline margin (s) 0.773832
+official long minimum deadline margin (s) 3.020174
+diagnostic short minimum deadline margin (s) 0.774542
+diagnostic long minimum deadline margin (s) 3.021482

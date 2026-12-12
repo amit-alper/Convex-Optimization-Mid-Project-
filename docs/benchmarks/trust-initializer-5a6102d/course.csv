@@ -1,0 +1,17 @@
+instance,run,budget_s,order,arm,solver,seed,status,objective,runtime_s,feasible,violation,peak_memory_mb,error,git_commit,git_dirty
+A_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,9.715802159262873e-07,0.02853615899948636,True,0.0,75.30078125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+A_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,9.715802159262873e-07,0.031349864999356214,True,0.0,79.41796875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+A_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,9.715802159262873e-07,0.03179952600476099,True,0.0,75.13671875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+A_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,9.715802159262873e-07,0.028667991995462216,True,0.0,78.41796875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+B_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,3.6139900360774975e-06,4.222894178994466,True,0.0,98.05859375,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+B_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,3.6282169530984954e-06,4.224473626003601,True,0.0,96.0859375,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+B_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,3.6527191591987714e-06,15.883561695001845,True,0.0,98.5234375,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+B_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,3.630883987864965e-06,16.979826005997893,True,0.0,99.015625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,1.2677119423593472e-05,4.226167573004204,True,0.0,103.98046875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,1.2709759780540418e-05,4.225115510998876,True,0.0,102.94140625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,1.2619743004023628e-05,16.835242567001842,True,0.0,102.46875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,1.267415465340422e-05,15.651230664996547,True,0.0,104.02734375,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,short,5.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,4.276390826609075e-05,4.223636542999884,True,0.0,92.625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,short,5.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,4.2885331089116166e-05,4.222072094999021,True,-0.0,93.37890625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,long,20.0,1,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,4.265487577333803e-05,13.541517421006574,True,0.0,92.48828125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,long,20.0,2,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,4.272790527500917e-05,14.219555071998911,True,0.0,94.98828125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False

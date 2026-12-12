@@ -1,0 +1,11 @@
+instance,run,budget_s,order,arm,solver,seed,status,objective,runtime_s,feasible,violation,peak_memory_mb,error,git_commit,git_dirty
+B_1.npz,short,5.0,1,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,3.661503434072669e-06,4.222621240005537,True,0.0,101.91015625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+B_1.npz,short,5.0,2,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,3.627012466959929e-06,4.224164061997726,True,0.0,99.9296875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,short,5.0,1,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,1.2735417542228087e-05,4.22544459799974,True,0.0,102.90625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,short,5.0,2,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,1.2656955128329896e-05,4.22400512600143,True,0.0,103.640625,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,long,20.0,1,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,1.2674154634892442e-05,15.86305343999993,True,0.0,104.75,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+C_1.npz,long,20.0,2,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,1.261316243280323e-05,16.514436708996072,True,0.0,106.2578125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,short,5.0,1,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,4.274780791412787e-05,4.223801104999438,True,0.0,97.43359375,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,short,5.0,2,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,4.280496378263035e-05,4.226045292998606,True,0.0,92.828125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,long,20.0,1,trust,gnc_v5_lbfgsb_trust_initializer,0,ok,4.272790527500917e-05,14.616847197001334,True,0.0,96.23828125,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False
+D_1.npz,long,20.0,2,reviewed,gnc_v5_lbfgsb_combined_lifting,0,ok,4.265487577333803e-05,14.618095069999981,True,0.0,95.76171875,,5a6102df60051ffe9f67dd8cac120d10b719f3cd,False

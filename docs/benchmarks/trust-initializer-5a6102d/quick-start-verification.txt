@@ -1,0 +1,9 @@
+Cloning into '/tmp/team-integration-quickstart.8bVPJteX/checkout'...
+5a6102df60051ffe9f67dd8cac120d10b719f3cd
+20:git clone --branch feature/team-integration https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
+37:git clone --branch feature/team-integration https://github.com/amit-alper/Convex-Optimization-Mid-Project-.git
+==> /tmp/team-integration-quickstart.8bVPJteX/graph-report.md <==
+# Measurement-graph report
+
+==> /tmp/team-integration-quickstart.8bVPJteX/outlier-report.md <==
+# Outlier-ensemble report

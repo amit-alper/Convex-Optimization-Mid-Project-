@@ -107,7 +107,8 @@ class ShortLiftingTests(unittest.TestCase):
                 with patch.object(short, "run_lbfgsb", return_value=(self.start, None)) as ordinary:
                     x, _ = short.run(self.param, max_time)
                 self.assertIs(x, self.start)
-                ordinary.assert_called_once_with(self.param, max_time, record=None, verbose=False, polish=None)
+                ordinary.assert_called_once_with(self.param, max_time, record=None, verbose=False, polish=None,
+                                                 wrap_recipe=None)
 
     def test_upstream_overrun_clips_escape_and_late_validation_keeps_incumbent(self):
         self.now = 3.0
