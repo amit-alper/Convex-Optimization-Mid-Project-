@@ -1,6 +1,6 @@
 """03 Fold strain: are the remaining errors regional (folds, crumples) or scattered?
 
-Process: solvers/trusted_mds_lm.py through the course runner at 20 s on B_1, C_1, D_1. Edges the
+Process: solvers/research/trusted_mds_lm.py through the course runner at 20 s on B_1, C_1, D_1. Edges the
 ensemble trusts (graph detectors, combined score < 0.3) should almost all fit within Huber delta.
 A node's strain is the share of its trusted edges with |residual| > delta.
 

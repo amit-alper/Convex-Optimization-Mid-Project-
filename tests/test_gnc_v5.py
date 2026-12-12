@@ -13,7 +13,7 @@ from pipelines.paths import COURSE, SOLVERS
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
-import gnc_v5
+import final.gnc_pipeline as gnc_v5
 from core import weights
 from core.budget import Budget, QuietBudget
 from core.derivatives import Model

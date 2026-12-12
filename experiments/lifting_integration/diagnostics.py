@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-import gnc_v5_lbfgsb_lifting as solver
+import final.lifting as solver
 import problem
 from pipelines.convergence_trace import Trace
 from pipelines.paths import COURSE
@@ -16,7 +16,8 @@ from visualization.render_trace import render_trace
 
 
 VIEWERS = {"B_1.npz", "C_1.npz", "D_1.npz"}
-SOLVER_NAMES = {"gnc_v5.py": "gnc_v5", "gnc_v5_lbfgsb.py": "gnc_v5 + L-BFGS-B"}
+SOLVER_NAMES = {"gnc_v5.py": "gnc_v5", "gnc_v5_lbfgsb.py": "gnc_v5 + L-BFGS-B",  # saved runs
+                "gnc_pipeline.py": "gnc_v5", "lbfgsb_polish.py": "gnc_v5 + L-BFGS-B"}  # current files
 
 
 def baseline_scores(path):

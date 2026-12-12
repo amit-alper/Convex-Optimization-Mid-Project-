@@ -85,7 +85,7 @@ Use a fresh output directory and the project virtual environment from the reposi
 ```bash
 source experiments/lbfgsb_polish/environment.sh
 out=results/optimization-performance-repeat
-run_python -m pipelines.benchmark solvers/gnc_v5_lbfgsb_lifting.py \
+run_python -m pipelines.benchmark solvers/final/lifting.py \
   --run both --only B_1.npz C_1.npz D_1.npz --output "$out/official.csv"
 run_python -m experiments.optimization_performance.profile_solver "$out/targeted"
 run_python -m experiments.optimization_performance.profile_solver "$out/cprofile" --cprofile

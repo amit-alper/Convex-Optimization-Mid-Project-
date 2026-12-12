@@ -52,7 +52,7 @@ class InitializerBenchmarkTests(unittest.TestCase):
         result = dict(x=x, status="ok", time=1.25, peak_mem_mb=4., error="")
         with patch.object(runner, "run", return_value=result) as run:
             row = self.record_first_trial("course")
-        run.assert_called_once_with(SOLVERS / "gnc_v5_lbfgsb_combined_lifting.py", "problem",
+        run.assert_called_once_with(SOLVERS / "final/combined_solver.py", "problem",
                                     COURSE / "public" / "A_1.npz", 5., root=COURSE, seed=bench.SEED)
         self.assertEqual(row["status"], "ok")
         self.assertEqual(float(row["runtime_s"]), 1.25)

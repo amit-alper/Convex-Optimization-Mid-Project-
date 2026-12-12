@@ -10,7 +10,7 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import gnc_v5_lbfgsb
+import final.lbfgsb_polish as gnc_v5_lbfgsb
 import problem
 from core import budget as budget_module
 from core import pipeline as pipeline_module

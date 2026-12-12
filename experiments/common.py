@@ -66,13 +66,32 @@ def load(name):
     return problem.load(PUBLIC / f"{name}.npz")
 
 
+# Solver keys used in saved tables -> solver file under solvers/ (keys keep their original names).
+SOLVER_FILES = {
+    "mds_pgd": "baselines/mds_pgd.py",
+    "levenberg_marquardt": "baselines/levenberg_marquardt.py",
+    "pgd": "baselines/pgd.py",
+    "mds_lm": "research/mds_lm.py",
+    "trusted_mds_lm": "research/trusted_mds_lm.py",
+    "trust_recycle": "research/trust_recycle.py",
+    "gnc_v5": "final/gnc_pipeline.py",
+    "gnc_v5_lbfgsb": "final/lbfgsb_polish.py",
+    "gnc_v5_lbfgsb_combined_lifting": "final/combined_solver.py",
+}
+
+
+def solver_file(solver_key):
+    """Path of the solver file for a saved-table key, e.g. 'mds_pgd' -> solvers/baselines/mds_pgd.py."""
+    return SOLVERS / SOLVER_FILES[solver_key]
+
+
 def run_in_course_runner(solver_key, instance, budget):
-    """Run solvers/<solver_key>.py exactly as the grader does; return (projected x or None, objective, status)."""
+    """Run a solver file (see SOLVER_FILES) exactly as the grader does; return (projected x or None, objective, status)."""
     import problem
     from common.runner import run, value
 
     param = load(instance)
-    result = run(str(SOLVERS / f"{solver_key}.py"), "problem", str(PUBLIC / f"{instance}.npz"), budget, root=str(COURSE))
+    result = run(str(solver_file(solver_key)), "problem", str(PUBLIC / f"{instance}.npz"), budget, root=str(COURSE))
     objective = value(problem, param, result)
     if objective is None:
         return None, None, result["status"]

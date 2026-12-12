@@ -19,7 +19,7 @@ from pipelines.paths import ROOT
 
 EXCLUDED_PREFIXES = ("course_package/", "papers/")
 EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf"}
-REQUIRED = ("solver.py", "requirements.txt", "solvers/gnc_v5_lbfgsb_combined_lifting.py")
+REQUIRED = ("solver.py", "requirements.txt", "solvers/final/combined_solver.py")
 
 
 def tracked_files():

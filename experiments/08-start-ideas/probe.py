@@ -3,7 +3,7 @@
     python -B experiments/08-start-ideas/probe.py <instance.npz> <start>
 
 Only the start changes. Warm-up, GNC, polish and the short lift are the reviewed solver's
-(solvers/gnc_v5_lbfgsb_combined_lifting.py), swapped in through its wrap_recipe hook; no solver file
+(solvers/final/combined_solver.py), swapped in through its wrap_recipe hook; no solver file
 changes. The start's time counts toward the 5 s, as in the graded solver.
 
 Starts (all exist in solvers/initialization/ except affine):
@@ -34,9 +34,9 @@ from experiments.common import SOLVERS  # noqa: E402,F401  (puts solvers/ and co
 import numpy as np  # noqa: E402
 from scipy.optimize import minimize  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
 import problem  # noqa: E402
-from gnc_v5 import CONFIG  # noqa: E402
+from final.gnc_pipeline import CONFIG  # noqa: E402
 from initialization.hop_mds import hop_mds_start  # noqa: E402
 from initialization.rubber_band import spread_rubber_band_start  # noqa: E402
 from initialization.trust_aware import trust_aware_start  # noqa: E402

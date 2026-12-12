@@ -1,7 +1,7 @@
 """09 arm: the reviewed solver with a second start, trusted MDS, and the better warmed start kept.
 
 The arm changes only the start of the reviewed combined solver
-(solvers/gnc_v5_lbfgsb_combined_lifting.py), through its wrap_recipe hook. On Huber instances:
+(solvers/final/combined_solver.py), through its wrap_recipe hook. On Huber instances:
 
     1. reviewed start, then the reviewed squared warm-up, on the full budget (as in the reviewed solver)
     2. in at most SECOND_SHARE of the time left: edge trust, trusted MDS (MDS-MAP with shortest
@@ -41,7 +41,7 @@ for path in (ROOT / "course_package", ROOT / "solvers", ROOT):
 
 import numpy as np  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
 import problem  # noqa: E402
 from core.trust import edge_trust  # noqa: E402
 from initialization.mds import EMBED_SECONDS_PER_PAIR, MIN_STAGE_TIME, PATH_SECONDS_PER_WORK_UNIT  # noqa: E402

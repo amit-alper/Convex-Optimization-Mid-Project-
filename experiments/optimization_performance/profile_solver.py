@@ -21,8 +21,8 @@ import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 from scipy.sparse._compressed import _cs_matrix
 
-import gnc_v5_lbfgsb as upstream
-import gnc_v5_lbfgsb_lifting as solver
+import final.lbfgsb_polish as upstream
+import final.lifting as solver
 import problem
 from core.budget import Budget
 from core.derivatives import Model
@@ -141,7 +141,7 @@ class Meter:
             track(module, "minimize", label)
         track(lm, "weighted_lm", "lm.solve")
         # The recipe holds the original function in a separate imported binding.
-        patches.enter_context(patch("gnc_v5.weighted_lm", lm.weighted_lm))
+        patches.enter_context(patch("final.gnc_pipeline.weighted_lm", lm.weighted_lm))
         patches.enter_context(patch.object(rubber_band, "weighted_lm", lm.weighted_lm))
         patches.enter_context(patch.dict(lm.LINEAR_SOLVERS, cg=self.track("lm.solve_cg", lm.solve_cg)))
         track(lm, "block_jacobi", "lm.block_jacobi")

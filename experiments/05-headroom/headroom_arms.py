@@ -1,7 +1,7 @@
 """Shared pieces of experiment 05: solver variants, seeded starts, and lifting until it stalls.
 
 Nothing here changes a graded solver. Every variant wraps the reviewed combined solver
-(solvers/gnc_v5_lbfgsb_combined_lifting.py) through its `wrap_recipe` hook and replaces at most
+(solvers/final/combined_solver.py) through its `wrap_recipe` hook and replaces at most
 the start and the warm-up step:
 
     reviewed        the reviewed start and squared warm-up (seed 0 = the reviewed solver exactly)
@@ -29,9 +29,9 @@ for path in (ROOT / "course_package", ROOT / "solvers", ROOT):
 
 import numpy as np  # noqa: E402
 
-import gnc_v5  # noqa: E402
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
-import gnc_v5_lbfgsb_lifting as integrated  # noqa: E402
+import final.gnc_pipeline as gnc_v5  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
+import final.lifting as integrated  # noqa: E402
 import problem  # noqa: E402
 from core.budget import Budget  # noqa: E402
 from core.derivatives import Model  # noqa: E402

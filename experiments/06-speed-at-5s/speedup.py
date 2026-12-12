@@ -1,7 +1,7 @@
 """06 part speedup: the reviewed 5 s solver as if the machine were N times faster.
 
 A speed-up of N lets every stage do N times the work in the same wall time. We emulate it by running
-the reviewed 5 s recipe (solvers/gnc_v5_lbfgsb_short_lifting.py) with every time setting multiplied
+the reviewed 5 s recipe (solvers/final/short_lifting.py) with every time setting multiplied
 by N: the budget (5 s), the lift escape (1.5 s) and its curvature cap (0.1 s). Stage shares are
 fractions of the budget, so they scale with it. N = 1 is the reviewed 5 s solver exactly.
 
@@ -23,10 +23,10 @@ from experiments.common import (  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import gnc_v5_lbfgsb_short_lifting as short  # noqa: E402
+import final.short_lifting as short  # noqa: E402
 import problem  # noqa: E402
-from gnc_v5_lbfgsb import run as run_lbfgsb  # noqa: E402
-from gnc_v5_lbfgsb_lifting import finish_lifting  # noqa: E402
+from final.lbfgsb_polish import run as run_lbfgsb  # noqa: E402
+from final.lifting import finish_lifting  # noqa: E402
 from optimizers.dimension_lifting import prepare_lift  # noqa: E402
 from optimizers.height_recovery import FINAL_RESERVE_S  # noqa: E402
 

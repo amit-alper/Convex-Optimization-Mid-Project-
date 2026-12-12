@@ -14,7 +14,7 @@ extra start and warm-up. This was step 4 of `docs/archive/team-integration.md`, 
 
 **Setup.** Branch `experiments/best-of-starts`, started from `experiments/start-ideas` at `6cce4c5`
 (it carries experiments 05-08). Control: the reviewed solver
-`solvers/gnc_v5_lbfgsb_combined_lifting.py`. No solver file changes. The arm (`best_of_two.py`)
+`solvers/final/combined_solver.py`. No solver file changes. The arm (`best_of_two.py`)
 replaces the start through the solver's `wrap_recipe` hook:
 
 1. Reviewed start, then the reviewed squared warm-up, on the full budget, exactly as in the reviewed solver.

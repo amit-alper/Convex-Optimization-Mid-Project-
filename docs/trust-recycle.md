@@ -4,7 +4,7 @@ Branch `refinemnt_and_graph_sturtcure`. Baseline files are unchanged.
 
 ## Method
 
-`solvers/trust_recycle.py`:
+`solvers/research/trust_recycle.py`:
 
 1. **Edge weights.** Score every edge with the graph detectors (`triangle_violation`,
    `triangle_blame`, `beyond_range`; docs/outlier-ensemble.md) and map the combined score s to
@@ -27,7 +27,7 @@ All three use the same LM code and timing as each other.
 ## Reproduce
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/mds_pgd.py solvers/levenberg_marquardt.py solvers/mds_lm.py solvers/trusted_mds_lm.py solvers/trust_recycle.py --run both --output results/milestone2-benchmark.csv
+.venv/bin/python -B -m pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/research/mds_lm.py solvers/research/trusted_mds_lm.py solvers/research/trust_recycle.py --run both --output results/milestone2-benchmark.csv
 .venv/bin/python -B -m unittest tests.test_trust_recycle -v
 ```
 

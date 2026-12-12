@@ -1,6 +1,6 @@
 # Short dimension lifting
 
-`solvers/gnc_v5_lbfgsb_short_lifting.py` enables the escape for planar Huber instances at the official 5-second limit. It runs the reviewed initialization, squared warmup, GNC, weighted LM and L-BFGS-B recipe from `33d13e4` against a 2.75-second upstream deadline. The escape takes the best feasible point from all upstream stages. Other instances and time limits use the ordinary recipe.
+`solvers/final/short_lifting.py` enables the escape for planar Huber instances at the official 5-second limit. It runs the reviewed initialization, squared warmup, GNC, weighted LM and L-BFGS-B recipe from `33d13e4` against a 2.75-second upstream deadline. The escape takes the best feasible point from all upstream stages. Other instances and time limits use the ordinary recipe.
 
 The short upstream and zero-height recovery use the reviewed fused planar evaluator, as does ordinary L-BFGS-B in the matched benchmark. The short solver passes the polisher into each call. Existing solver entry points retain their own evaluator selection.
 
@@ -39,7 +39,7 @@ run_python -m experiments.short_lifting.benchmark results/short-lifting-matched 
 
 # End-to-end timing through the course runner, including upstream work.
 run_python -m pipelines.benchmark \
-  solvers/gnc_v5_lbfgsb.py solvers/gnc_v5_lbfgsb_short_lifting.py \
+  solvers/final/lbfgsb_polish.py solvers/final/short_lifting.py \
   --run short --output results/short-lifting-official.csv
 ```
 

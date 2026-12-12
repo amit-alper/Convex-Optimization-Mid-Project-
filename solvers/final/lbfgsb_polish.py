@@ -1,9 +1,15 @@
 """Experimental gnc_v5 with L-BFGS-B as its final polishing stage."""
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from functools import partial
 
 from core.pipeline import solve as run_recipe
-from gnc_v5 import recipe as original_recipe
+from final.gnc_pipeline import recipe as original_recipe
 from optimizers.lbfgsb import lbfgsb
 
 

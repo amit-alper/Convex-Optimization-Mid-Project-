@@ -4,6 +4,12 @@ Same optimizer, timing, and best-stage return as trust_recycle.py, but no edge w
 Comparing the two isolates what the outlier weights add.
 """
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from time import perf_counter
 
 from problem import objective

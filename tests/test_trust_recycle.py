@@ -12,9 +12,9 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import mds_lm
+import research.mds_lm as mds_lm
 import problem
-import trust_recycle
+import research.trust_recycle as trust_recycle
 from core.derivatives import Model
 from core.weighted import WeightedModel
 from initialization.trusted_mds import trusted_mds_start, trusted_path_distances

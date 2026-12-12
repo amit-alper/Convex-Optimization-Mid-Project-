@@ -61,7 +61,7 @@ start lands in a bad basin. Details: `docs/trust-recycle.md`.
 **Why it matters.** Regional errors need a regional move, such as re-embedding or reflecting a
 whole region. Scattered errors do not.
 
-**Process.** `solvers/trusted_mds_lm.py` through the course runner at 20 s on B_1, C_1, D_1.
+**Process.** `solvers/research/trusted_mds_lm.py` through the course runner at 20 s on B_1, C_1, D_1.
 Trusted edges are those with ensemble score < 0.3 (graph detectors). With 3% noise, nearly all
 correct edges should fit within delta. A node's *strain* is the share of its trusted edges with
 |r| > delta.

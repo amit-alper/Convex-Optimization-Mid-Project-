@@ -85,7 +85,7 @@ Each `.npz` loads with `problem.load` and has two extra keys: `x_true` (true pos
 
 **Question.** Does the reviewed solver find the twins as hard as the public instances? Which noise kind matches better? How far is its solution from the true positions?
 
-**Process.** The reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`) at 5 s, in-process, one numerical thread, one run per instance. It runs on every public instance and on one twin per noise kind (seed 0, wrong distances uniform on [0, 2R]). Objectives are compared as objective / R_hat², because twins have a slightly different R. Also measured:
+**Process.** The reviewed solver (`solvers/final/combined_solver.py`) at 5 s, in-process, one numerical thread, one run per instance. It runs on every public instance and on one twin per noise kind (seed 0, wrong distances uniform on [0, 2R]). Objectives are compared as objective / R_hat², because twins have a slightly different R. Also measured:
 - share of edges with |r| > δ
 - on twins only: objective at x_true, RMS position error in units of R, and the share of nodes off by more than R
 
@@ -163,7 +163,7 @@ It regenerates the suite (same content hashes), then runs `scaling --fresh`, `st
 
 ### Scaling (`scaling.py`)
 
-**Process.** The reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`) through the course runner (fresh process, one CPU thread, exactly as graded). It runs on all 57 suite instances at 5 s and 20 s, one run each, with the budget order alternating by seed. Recorded per run: status, solver seconds, peak memory, objective, and position error against `x_true` (mirror-aware on B).
+**Process.** The reviewed solver (`solvers/final/combined_solver.py`) through the course runner (fresh process, one CPU thread, exactly as graded). It runs on all 57 suite instances at 5 s and 20 s, one run each, with the budget order alternating by seed. Recorded per run: status, solver seconds, peak memory, objective, and position error against `x_true` (mirror-aware on B).
 
 | File | Made by |
 |---|---|
@@ -218,7 +218,7 @@ Launcher run of 2026-12-05, 19:41-20:11, on a quiet machine; the log had no erro
 
 ### Accuracy (`accuracy.py`)
 
-**Process.** `start_probe.py` (fresh process, one thread, 5 s) on B-1500, B-5000, C-2500, C-5000, D-1500 and D-5000, 3 seeds each, in three variants of the reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`). The start is swapped through the solver's `wrap_recipe` hook; no solver file changes.
+**Process.** `start_probe.py` (fresh process, one thread, 5 s) on B-1500, B-5000, C-2500, C-5000, D-1500 and D-5000, 3 seeds each, in three variants of the reviewed solver (`solvers/final/combined_solver.py`). The start is swapped through the solver's `wrap_recipe` hook; no solver file changes.
 
 | Variant | What runs |
 |---|---|

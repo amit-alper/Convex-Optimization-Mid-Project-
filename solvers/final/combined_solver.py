@@ -1,8 +1,14 @@
 """Use the reviewed lifting policy for each supported budget."""
 
-import gnc_v5_lbfgsb_lifting as integrated
-import gnc_v5_lbfgsb_repeated_lifting as repeated
-import gnc_v5_lbfgsb_short_lifting as short
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import final.lifting as integrated
+import final.repeated_lifting as repeated
+import final.short_lifting as short
 
 
 def run(param, max_time, *, record=None, verbose=False, repeat_lift=True, wrap_recipe=None):

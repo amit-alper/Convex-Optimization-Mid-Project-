@@ -8,7 +8,7 @@ Given a sparse graph of noisy distance measurements and a few anchors with known
 
 ## Submitted solver
 
-The submission entry point is [`solver.py`](solver.py) in the repository root. It adds `solvers/` to the import path and exposes `solver(param, max_time)` from [`solvers/gnc_v5_lbfgsb_combined_lifting.py`](solvers/gnc_v5_lbfgsb_combined_lifting.py).
+The submission entry point is [`solver.py`](solver.py) in the repository root. It adds `solvers/` to the import path and exposes `solver(param, max_time)` from [`solvers/final/combined_solver.py`](solvers/final/combined_solver.py).
 
 1. **Construct a planar layout.** Squared-loss instances use multidimensional scaling on graph shortest-path distances (MDS-MAP). On Huber instances, nearly collinear anchors lead to hop-count multidimensional scaling. Other anchor geometries use a harmonic embedding followed by a spreading step.
 2. **Fit the measured distances.** On Huber instances, graduated non-convexity progressively downweights large residuals during the search. Weighted Levenberg–Marquardt and box-constrained L-BFGS-B then polish the layout against the official loss.
@@ -52,8 +52,11 @@ In Windows PowerShell, use `python -m venv .venv` and `.\.venv\Scripts\python.ex
 ## Repository layout
 
 ```
-solver.py           submission entry point (imports solvers/gnc_v5_lbfgsb_combined_lifting.py)
-solvers/            the submitted solver, its shared packages, and the baselines and controls
+solver.py           submission entry point (imports solvers/final/combined_solver.py)
+solvers/final/      the submitted solver (combined_solver.py) and the stages it is built from
+solvers/baselines/  course baselines (MDS-MAP + PGD, Levenberg–Marquardt) and plain PGD
+solvers/research/   research solvers and ablations (not part of the submitted algorithm)
+solvers/*/          shared packages: core, initialization, optimizers, graph, outliers, refinement
 pipelines/          benchmark, trace and report tools; build_submission.py builds the course zip
 visualization/      static figures and offline trace viewers
 experiments/        numbered studies and component experiments (not part of the submitted algorithm)

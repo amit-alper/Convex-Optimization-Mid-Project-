@@ -16,8 +16,8 @@ from pipelines.paths import COURSE, SOLVERS
 
 INSTANCES = ("A_1.npz", "B_1.npz", "C_1.npz", "D_1.npz")
 ARMS = (
-    ("reviewed", "gnc_v5_lbfgsb_combined_lifting"),
-    ("trust", "gnc_v5_lbfgsb_trust_initializer_trial"),
+    ("reviewed", "final.combined_solver"),
+    ("trust", "research.trust_initializer_trial"),
 )
 STAGE_TAGS = {
     "warmup_objective": "warmup (squared)",
@@ -103,7 +103,7 @@ def benchmark(plan, mode, output, checkout):
         solver, limit, seed = trial["solver"], trial["budget_s"], trial["seed"]
         budget = None
         if mode == "course":
-            result = runner.run(SOLVERS / f"{solver}.py", "problem", instance, limit, root=COURSE, seed=seed)
+            result = runner.run(SOLVERS / (solver.replace(".", "/") + ".py"), "problem", instance, limit, root=COURSE, seed=seed)
         else:
             module = import_module(solver)
             np.random.seed(seed)

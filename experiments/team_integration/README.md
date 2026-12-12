@@ -2,7 +2,7 @@
 
 The trust initializer failed the pilot's reproducible-regression criterion and is disabled by default. [Archived pilot, raw results, and replay instructions](../../docs/benchmarks/trust-initializer-5a6102d/REPORT.md)
 
-The reviewed control is `solvers/gnc_v5_lbfgsb_combined_lifting.py`. The initializer module uses the reviewed start by default. Use `run(..., trust_initializer=True)` or select `solvers/gnc_v5_lbfgsb_trust_initializer_trial.py` explicitly to run the archived treatment on planar Huber instances.
+The reviewed control is `solvers/final/combined_solver.py`. The initializer module uses the reviewed start by default. Use `run(..., trust_initializer=True)` or select `solvers/research/trust_initializer_trial.py` explicitly to run the archived treatment on planar Huber instances.
 
 - **Nearly collinear anchors.** Use the reviewed anchor-spread threshold and hop-count MDS with the teammate edge mask. The mask must preserve the connected components of the original graph, including the paths between anchors. If it splits a component or keeps no edges, use the original hop-count start.
 - **Other planar Huber instances.** Use graph-only trust weights for the harmonic springs, then run the reviewed spread step on the original measurement graph.

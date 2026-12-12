@@ -1,6 +1,6 @@
 # L-BFGS-B final polishing experiment
 
-The experimental entry point in [gnc_v5_lbfgsb.py](../../solvers/gnc_v5_lbfgsb.py) reuses the original recipe at `3153ccd` and replaces its last stage. SciPy L-BFGS-B uses the analytical gradient and box bounds on the free coordinates. The solver reserves time for finalization and publishes the best on-time feasible score directly to the budget. A gradient that overruns the cutoff does not discard an objective evaluation already completed in time.
+The experimental entry point in [gnc_v5_lbfgsb.py](../../solvers/final/lbfgsb_polish.py) reuses the original recipe at `3153ccd` and replaces its last stage. SciPy L-BFGS-B uses the analytical gradient and box bounds on the free coordinates. The solver reserves time for finalization and publishes the best on-time feasible score directly to the budget. A gradient that overruns the cutoff does not discard an objective evaluation already completed in time.
 
 ## Findings
 
@@ -33,7 +33,7 @@ run_python "$scripts/capture_starts.py" "$output/starts"
 run_python "$scripts/polish_benchmark.py" "$output/starts" "$output"
 run_python "$scripts/plot_convergence.py" "$output"
 run_python "$scripts/polish_benchmark.py" "$output/starts" "$output/c1-tight" --tight-c1
-run_python -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb.py \
+run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
   --only A_1.npz B_1.npz C_1.npz D_1.npz --run both --output "$output/official-pipeline.csv"
 run_python -m unittest discover -s tests -v
 ```

@@ -1,9 +1,9 @@
 """Run a budget-based solver in this process and show what each step did (not the official timing).
 
-    python -B -m pipelines.inspect_run solvers/gnc_v5.py D_1 --time 5
+    python -B -m pipelines.inspect_run solvers/final/gnc_pipeline.py D_1 --time 5
 
 The solver file needs run(param, max_time, *, verbose=False) -> (x, budget) with a core.budget.Budget,
-as solvers/gnc_v5.py has. Prints the graded objective after each step and when it was reached, then,
+as solvers/final/gnc_pipeline.py has. Prints the graded objective after each step and when it was reached, then,
 for the returned point, the share of edges whose residual is beyond the GNC cutoff c_mult * delta (the
 edges treated as wrong) and a histogram of the residuals.
 """

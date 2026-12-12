@@ -18,7 +18,7 @@ cd Convex-Optimization-Mid-Project-
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only B_1.npz --run short
+.venv/bin/python -B course_package/test_solver.py solvers/final/combined_solver.py --only B_1.npz --run short
 ```
 
 ### Windows PowerShell
@@ -29,7 +29,7 @@ Use a native Windows checkout. Check that `python --version` reports 3.12 before
 python --version
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -B course_package/test_solver.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only B_1.npz --run short
+.\.venv\Scripts\python.exe -B course_package/test_solver.py solvers/final/combined_solver.py --only B_1.npz --run short
 ```
 
 Expect a row for `B_1.npz` with status `ok` and a finite objective. In either shell, `--run short` is 5 seconds, `--run long` is 20 seconds, and `--run both` tries both budgets. Omit `--only` to select all 12 public instances. The runner projects the returned positions and scores all measured edges. [Course interface and scoring](../course_package/README.md)
@@ -51,23 +51,32 @@ git worktree add --no-track -b experiments/my-algorithm ../opt-my-algorithm orig
 cd ../opt-my-algorithm
 ```
 
-Copy the runnable initialization-and-PGD template to start the examples below. Use `cp solvers/example_initialized_pgd.py solvers/my_algorithm.py` in WSL or `Copy-Item solvers/example_initialized_pgd.py solvers/my_algorithm.py` in PowerShell. Benchmark it against a named control, record the command and starting revision, and keep the implementation, tests and results together on the experiment branch.
+Copy the runnable initialization-and-PGD template to start the examples below. Use `cp solvers/research/example_initialized_pgd.py solvers/my_algorithm.py` in WSL or `Copy-Item solvers/research/example_initialized_pgd.py solvers/my_algorithm.py` in PowerShell. Benchmark it against a named control, record the command and starting revision, and keep the implementation, tests and results together on the experiment branch.
 
 ## Repository layout
 
 ```
-solver.py                      final submission entry point: imports solver from solvers/gnc_v5_lbfgsb_combined_lifting.py
+solver.py                      final submission entry point: imports solver from solvers/final/combined_solver.py
 solvers/                       solver files: each defines solver(param, max_time)
   solver.py                    supplied-start control (returns a copy of x0)
-  pgd.py                       PGD from x0
-  mds_pgd.py                   baseline 1: MDS-MAP start + PGD
-  levenberg_marquardt.py       baseline 2: Levenberg–Marquardt from x0
-  gnc_v5.py                    robust start + LM warm-up + GNC + polish (Adi's solver, see "gnc_v5" below)
-  gnc_v5_lbfgsb_combined_lifting.py  reviewed solver with short and repeated lifting policies
-  example_initialized_pgd.py   template: an initializer and an optimizer under one budget
-  trust_recycle.py             trusted MDS + trust-weighted recycled LM + official LM polish
-  trusted_mds_lm.py            ablation: trusted MDS + official LM (no weighted cycles)
-  mds_lm.py                    ablation: baseline MDS + official LM (no trust anywhere)
+  final/                       the submitted solver and the stages it is built from
+    combined_solver.py         submitted solver: short lift at 5 s, repeated lift at 20 s
+    gnc_pipeline.py            robust start + LM warm-up + GNC + polish (Adi's GNC-v5, see "Original GNC-v5" below)
+    lbfgsb_polish.py           gnc_pipeline with L-BFGS-B as the final polish
+    lifting.py                 lift into 3D along negative curvature, recover the plane
+    short_lifting.py           5 s lifting policy
+    repeated_lifting.py        20 s lifting policy with a second attempt
+  baselines/                   course baselines and plain PGD
+    mds_pgd.py                 baseline 1: MDS-MAP start + PGD
+    levenberg_marquardt.py     baseline 2: Levenberg–Marquardt from x0
+    pgd.py                     PGD from x0
+  research/                    research solvers, ablations and templates (not submitted)
+    trust_recycle.py           trusted MDS + trust-weighted recycled LM + official LM polish
+    trusted_mds_lm.py          ablation: trusted MDS + official LM (no weighted cycles)
+    mds_lm.py                  ablation: baseline MDS + official LM (no trust anywhere)
+    trust_initializer.py       trust-aware start for the final solver (failed pilot, off by default)
+    trust_initializer_trial.py its course-runner entry point
+    example_initialized_pgd.py template: an initializer and an optimizer under one budget
   optimizers/                  standalone methods and steps used in solver recipes
     pgd.py                     run_pgd: projected gradient descent with Armijo backtracking
     levenberg_marquardt.py     run_lm: damped Gauss-Newton with Huber IRLS weights
@@ -127,7 +136,7 @@ course_package/                supplied runner, official objective, projection, 
 results/                       local outputs and tracked results/NN-name/ experiment archives
 ```
 
-Run every command from the repository root. Tools in `pipelines/`, `visualization/`, and `examples/` run as modules, for example `python -B -m pipelines.benchmark`. Solver files are passed as paths such as `solvers/pgd.py`.
+Run every command from the repository root. Tools in `pipelines/`, `visualization/`, and `examples/` run as modules, for example `python -B -m pipelines.benchmark`. Solver files are passed as paths such as `solvers/baselines/pgd.py`.
 
 ### Where to put your code
 
@@ -140,9 +149,9 @@ The course runner makes the supplied course package and the solver file's own fo
 | Math shared by several optimizers | `solvers/core/` | helpers such as `Model` |
 | Analysis of the measurement graph | `solvers/graph/` | functions of `n`, `edges`, `dist` and anchors |
 | An outlier detector | `solvers/outliers/<family>_detectors.py`, listed in `registry.py` | `detector(ctx)` returning one score per edge in [0, 1] or nan |
-| A runnable method to benchmark or submit | `solvers/<name>.py` | `solver(param, max_time)`, plus `solve(param, max_time, *, record=None)` for traces |
+| A runnable method to benchmark | `solvers/research/<name>.py` (with the `sys.path` line) | `solver(param, max_time)`, plus `solve(param, max_time, *, record=None)` for traces |
 
-Keep the files in `solvers/` short. An entry point can choose an initializer and an optimizer and split the time budget, as `solvers/mds_pgd.py` and `solvers/example_initialized_pgd.py` do. Put the algorithm in `optimizers/` so other solver files can reuse it. Add tests in `tests/`. A test puts `SOLVERS` from `pipelines/paths.py` on `sys.path` before importing solver modules, as `tests/test_pgd.py` does.
+Files in subfolders such as `solvers/baselines/` start with a short `sys.path` line that puts `solvers/` on the path, so the course runner can run them directly; copy it into new solver files there. Keep the solver files short. An entry point can choose an initializer and an optimizer and split the time budget, as `solvers/baselines/mds_pgd.py` and `solvers/research/example_initialized_pgd.py` do. Put the algorithm in `optimizers/` so other solver files can reuse it. Add tests in `tests/`. A test puts `SOLVERS` from `pipelines/paths.py` on `sys.path` before importing solver modules, as `tests/test_pgd.py` does.
 
 ## Solver interfaces
 
@@ -175,13 +184,13 @@ Expect 24 rows with status `ok` and finite objectives, one run per instance at e
 Compare the original GNC-v5 control with the reviewed combined solver in one short public case. To test a new experiment, substitute your solver file for either entry. On Linux or WSL, run this from the repository root.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only B_1.npz --run short --output results/combined-B_1.csv
+.venv/bin/python -B -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
 ```
 
 In Windows PowerShell, run the following.
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb_combined_lifting.py --only B_1.npz --run short --output results/combined-B_1.csv
+.\.venv\Scripts\python.exe -B -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
 ```
 
 Pass one or more solver files before the options. Omit `--only` to run all public instances. Use `--run short` for 5 seconds, `--run long` for 20 seconds, or `--run both` for both budgets. Both is the default.
@@ -284,7 +293,7 @@ To re-render the archived C_1 2D comparison without solving, use the original `g
 
 ## Projected gradient descent experiment
 
-`solvers/pgd.py` runs `run_pgd` from `solvers/optimizers/pgd.py`, starting at the supplied `x0`. For each measured edge $(i,j)$, let $r_{ij}=\lVert x_i-x_j\rVert_2-d_{ij}$. The objective is the mean of the official losses $\rho(r_{ij})$ over all $m$ edges. The derivative $\rho'(r)$ is $r$ for the squared loss and $\operatorname{clip}(r,-\delta,\delta)$ for Huber. For an edge of nonzero length, its contribution to the first endpoint is
+`solvers/baselines/pgd.py` runs `run_pgd` from `solvers/optimizers/pgd.py`, starting at the supplied `x0`. For each measured edge $(i,j)$, let $r_{ij}=\lVert x_i-x_j\rVert_2-d_{ij}$. The objective is the mean of the official losses $\rho(r_{ij})$ over all $m$ edges. The derivative $\rho'(r)$ is $r$ for the squared loss and $\operatorname{clip}(r,-\delta,\delta)$ for Huber. For an edge of nonzero length, its contribution to the first endpoint is
 
 $$
 \frac{\rho'(r_{ij})}{m}\frac{x_i-x_j}{\lVert x_i-x_j\rVert_2}.
@@ -297,15 +306,15 @@ For each step size $\alpha$, form $y=P(x-\alpha g)$ with the official projection
 Run the short-budget comparison from the repository root.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/pgd.py --only A_1.npz B_1.npz C_1.npz D_1.npz --run short --output results/pgd-short.csv
+.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/baselines/pgd.py --only A_1.npz B_1.npz C_1.npz D_1.npz --run short --output results/pgd-short.csv
 ```
 
 Generate the static `x0` versus PGD plots and the interactive convergence viewers. After recording the start and first accepted step, the diagnostic recorder multiplies each sampled iteration number by 1.25 and rounds up to choose the next snapshot. It also records the final accepted iterate. Official benchmarks use `solver(param, max_time)` with recording disabled. Each plot or trace runs PGD separately, so its final objective can vary with the number of steps completed in time.
 
 ```sh
 for instance in A_1 B_1 C_1 D_1; do
-  .venv/bin/python -B -m visualization.visualize "${instance}.npz" solvers/pgd.py --run short --output "pgd-${instance}-comparison.png"
-  .venv/bin/python -B -m pipelines.record_trace "${instance}.npz" solvers/pgd.py --run short
+  .venv/bin/python -B -m visualization.visualize "${instance}.npz" solvers/baselines/pgd.py --run short --output "pgd-${instance}-comparison.png"
+  .venv/bin/python -B -m pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
 done
 ```
 
@@ -313,8 +322,8 @@ In PowerShell, run the benchmark command with `.\.venv\Scripts\python.exe` and u
 
 ```powershell
 foreach ($instance in 'A_1', 'B_1', 'C_1', 'D_1') {
-    .\.venv\Scripts\python.exe -B -m visualization.visualize "${instance}.npz" solvers/pgd.py --run short --output "pgd-${instance}-comparison.png"
-    .\.venv\Scripts\python.exe -B -m pipelines.record_trace "${instance}.npz" solvers/pgd.py --run short
+    .\.venv\Scripts\python.exe -B -m visualization.visualize "${instance}.npz" solvers/baselines/pgd.py --run short --output "pgd-${instance}-comparison.png"
+    .\.venv\Scripts\python.exe -B -m pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
 }
 ```
 
@@ -322,7 +331,7 @@ Open the PNGs and HTML viewers in `results/`. Use `--output` with fresh filename
 
 ## Course baselines
 
-The handout names two baselines. `solvers/mds_pgd.py` initializes with MDS-MAP (`solvers/initialization/mds.py`) using shortest-path distances, classical MDS, and a similarity fit to the anchors. It passes the projected start and the remaining budget to `run_pgd`. `solvers/levenberg_marquardt.py` runs `run_lm(param, max_time, *, x0=None, record=None)` from `solvers/optimizers/levenberg_marquardt.py`, which has the same calling convention as `run_pgd`. Each iteration solves the damped normal equations $(J^\top W J + \lambda\,\mathrm{diag}(J^\top W J))\,s = -J^\top W r$ over the free coordinates, where $W$ holds Huber IRLS weights (all ones for squared loss). It projects the trial point and accepts it only if the objective decreases.
+The handout names two baselines. `solvers/baselines/mds_pgd.py` initializes with MDS-MAP (`solvers/initialization/mds.py`) using shortest-path distances, classical MDS, and a similarity fit to the anchors. It passes the projected start and the remaining budget to `run_pgd`. `solvers/baselines/levenberg_marquardt.py` runs `run_lm(param, max_time, *, x0=None, record=None)` from `solvers/optimizers/levenberg_marquardt.py`, which has the same calling convention as `run_pgd`. Each iteration solves the damped normal equations $(J^\top W J + \lambda\,\mathrm{diag}(J^\top W J))\,s = -J^\top W r$ over the free coordinates, where $W$ holds Huber IRLS weights (all ones for squared loss). It projects the trial point and accepts it only if the objective decreases.
 
 Both baselines use an internal deadline at 90% of the requested time.
 
@@ -332,9 +341,9 @@ Both baselines use an internal deadline at 90% of the requested time.
 The reserves are timing estimates based on public instance sizes. They may skip work that would have fit on a faster machine. SciPy calls already in progress run to completion, so machine load or an unexpectedly slow call can still cause a late return.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/mds_pgd.py solvers/levenberg_marquardt.py --run both --output results/baselines.csv
-.venv/bin/python -B -m visualization.visualize C_1.npz solvers/mds_pgd.py solvers/levenberg_marquardt.py --run short --output baselines-C_1.png
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/levenberg_marquardt.py --run short --output results/lm-C_1-short.npz
+.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
+.venv/bin/python -B -m visualization.visualize C_1.npz solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short --output baselines-C_1.png
+.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/baselines/levenberg_marquardt.py --run short --output results/lm-C_1-short.npz
 .venv/bin/python -B -m unittest discover -s tests -p test_baselines.py -v
 ```
 
@@ -342,7 +351,7 @@ In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To bui
 
 ## Original GNC-v5
 
-`solvers/gnc_v5.py` was developed outside this repository and ported here. Its tunable values are in `CONFIG` at the top of the file.
+`solvers/final/gnc_pipeline.py` was developed outside this repository and ported here. Its tunable values are in `CONFIG` at the top of the file.
 
 - **Start.** Squared-loss instances (no wrong distances) use MDS-MAP (`mds_start`). Huber instances use the rubber band plus spread (`initialization/rubber_band.py`). When `core.features.anchor_spread` is at most 0.1, meaning the anchors are collinear as in type B, they use hop-count MDS (`initialization/hop_mds.py`) instead.
 - **Steps.**
@@ -357,9 +366,9 @@ In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To bui
 `docs/values.json` holds values recorded with the course runner: the standalone versions of both baselines (`baseline_lm`, `baseline_pgd_mds`) and `gnc_v1`–`gnc_v5`. Reproduce and score `gnc_v5` against them, inspect one run, and run its tests:
 
 ```sh
-.venv/bin/python -B -m pipelines.values solvers/gnc_v5.py --jobs 1 --compare docs/values.json --out results/gnc_v5-values.json
-.venv/bin/python -B -m pipelines.inspect_run solvers/gnc_v5.py C_1 --time 5
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/gnc_v5.py --run short --output results/gnc_v5-C_1-short.npz
+.venv/bin/python -B -m pipelines.values solvers/final/gnc_pipeline.py --jobs 1 --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m pipelines.inspect_run solvers/final/gnc_pipeline.py C_1 --time 5
+.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run short --output results/gnc_v5-C_1-short.npz
 .venv/bin/python -B -m unittest discover -s tests -p test_gnc_v5.py -v
 ```
 
@@ -399,7 +408,7 @@ The public instances contain no true positions, so solvers are judged only by th
 
 ```sh
 .venv/bin/python -B -m pipelines.graph_report > results/graph-report.md
-.venv/bin/python -B -m pipelines.graph_report --solvers solvers/mds_pgd.py solvers/levenberg_marquardt.py --run short > results/graph-report-short.md
+.venv/bin/python -B -m pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
 .venv/bin/python -B -m unittest tests.test_graph -v
 ```
 
@@ -411,7 +420,7 @@ Use `--only A_1.npz D_1.npz` to restrict instances, `--tolerance 0.03` to ignore
 
 ```sh
 .venv/bin/python -B -m pipelines.outlier_report > results/outlier-report.md
-.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/mds_pgd.py > results/outlier-report-mds.md
+.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
 .venv/bin/python -B -m unittest tests.test_outliers -v
 ```
 
@@ -419,10 +428,10 @@ Use `--only A_1.npz D_1.npz` to restrict instances, `--tolerance 0.03` to ignore
 
 ## Trust-weighted recycling
 
-`solvers/trust_recycle.py` turns the outlier-ensemble scores into edge weights, starts from MDS whose shortest paths route around suspect edges, alternates weighted LM with re-scoring (recycling, after AlphaFold 2), polishes with LM on the official objective, and returns the stage with the lowest official objective. `trusted_mds_lm.py` and `mds_lm.py` are ablations. Method, ablation, and benchmark results are in [docs/trust-recycle.md](trust-recycle.md).
+`solvers/research/trust_recycle.py` turns the outlier-ensemble scores into edge weights, starts from MDS whose shortest paths route around suspect edges, alternates weighted LM with re-scoring (recycling, after AlphaFold 2), polishes with LM on the official objective, and returns the stage with the lowest official objective. `trusted_mds_lm.py` and `mds_lm.py` are ablations. Method, ablation, and benchmark results are in [docs/trust-recycle.md](trust-recycle.md).
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/mds_pgd.py solvers/levenberg_marquardt.py solvers/mds_lm.py solvers/trusted_mds_lm.py solvers/trust_recycle.py --run both --output results/milestone2-benchmark.csv
+.venv/bin/python -B -m pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/research/mds_lm.py solvers/research/trusted_mds_lm.py solvers/research/trust_recycle.py --run both --output results/milestone2-benchmark.csv
 .venv/bin/python -B -m unittest tests.test_trust_recycle -v
 ```
 

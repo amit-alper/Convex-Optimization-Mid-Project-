@@ -1,7 +1,13 @@
 """Opt-in long-budget solver with at most one repeat of the reviewed lift."""
 
-from gnc_v5_lbfgsb_lifting import MIN_REMAINING_S, finish_lifting, lifting_recorder
-from gnc_v5_lbfgsb_lifting import run as run_integrated
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from final.lifting import MIN_REMAINING_S, finish_lifting, lifting_recorder
+from final.lifting import run as run_integrated
 
 
 def finish_second_lift(model, budget, first, second, *, polish=None):

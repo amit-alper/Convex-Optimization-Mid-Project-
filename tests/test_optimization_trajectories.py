@@ -19,8 +19,8 @@ from visualization.render_trace import render_trajectories
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
-import gnc_v5_lbfgsb_lifting as integrated
-import gnc_v5_lbfgsb_repeated_lifting as repeated
+import final.lifting as integrated
+import final.repeated_lifting as repeated
 from core import budget as budget_module
 from core.budget import Budget
 from core.derivatives import Model

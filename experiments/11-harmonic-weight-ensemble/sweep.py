@@ -46,9 +46,9 @@ def rms(a, b, free):
 
 def run_job(job):
     """Run one start through upstream; returns (row, final layout)."""
-    import gnc_v5_lbfgsb
+    import final.lbfgsb_polish as gnc_v5_lbfgsb
     from core.derivatives import Model
-    from gnc_v5 import CONFIG
+    from final.gnc_pipeline import CONFIG
     from initialization.noisy_harmonic import (jittered_harmonic_start, noisy_harmonic,
                                                noisy_harmonic_start, with_start)
     from initialization.rubber_band import harmonic_start, spread_rubber_band_start

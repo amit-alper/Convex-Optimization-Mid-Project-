@@ -11,9 +11,9 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import gnc_v5_lbfgsb_combined_lifting as combined
-import gnc_v5_lbfgsb_lifting as integrated
-import gnc_v5_lbfgsb_short_lifting as short
+import final.combined_solver as combined
+import final.lifting as integrated
+import final.short_lifting as short
 import problem
 from core import budget as clock_budget, pipeline
 from core.budget import Budget

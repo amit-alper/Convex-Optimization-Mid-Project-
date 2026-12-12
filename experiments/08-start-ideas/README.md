@@ -4,7 +4,7 @@
 
 **Ground rules.**
 - Synthetic networks set targets and screen ideas. They do not decide: the noise type of the public instances is not identifiable (07, M0).
-- An idea is adopted only if it beats the reviewed solver (`solvers/gnc_v5_lbfgsb_combined_lifting.py`, GNC + lifting) on the public instances through the course runner, in a later milestone.
+- An idea is adopted only if it beats the reviewed solver (`solvers/final/combined_solver.py`, GNC + lifting) on the public instances through the course runner, in a later milestone.
 - Only the start changes. Warm-up, GNC, polish and lifting stay the reviewed solver's, swapped in through its `wrap_recipe` hook. No solver file changes.
 
 Papers behind the ideas, in `papers/`:

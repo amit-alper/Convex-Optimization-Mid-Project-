@@ -7,6 +7,12 @@
 4. Return the stage output with the lowest official objective.
 """
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from time import perf_counter
 
 from problem import objective

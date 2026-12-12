@@ -9,7 +9,7 @@ warm-ups, keeping the best)? The answer says where to spend effort under the rea
 
 **Setup.** Branch `experiments/headroom-extended-time`, started from `origin/feature/team-integration`
 at `5c7c86e`. Nothing graded changes. Every arm wraps the reviewed combined solver
-(`solvers/gnc_v5_lbfgsb_combined_lifting.py`) through its `wrap_recipe` / `lift_finish` hooks
+(`solvers/final/combined_solver.py`) through its `wrap_recipe` / `lift_finish` hooks
 (`headroom_arms.py`). Runs are in-process with one BLAS thread. Breadth ran on all 9
 Huber instances (B, C, D × `_1` to `_3`). Depth ran on the development instances B_1, C_1 and D_1.
 

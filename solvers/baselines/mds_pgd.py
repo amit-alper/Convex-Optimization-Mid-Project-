@@ -5,6 +5,12 @@ MDS checks the remaining time before its expensive stages and falls back to the 
 The elapsed initialization time counts toward the internal deadline for PGD.
 """
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from time import perf_counter
 
 from initialization.baseline_initialization import mds_start

@@ -10,8 +10,8 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import gnc_v5_lbfgsb_lifting as integrated
-import gnc_v5_lbfgsb_repeated_lifting as repeated
+import final.lifting as integrated
+import final.repeated_lifting as repeated
 import problem
 from core import budget as clock_budget
 from core.budget import Budget

@@ -3,7 +3,7 @@
 Branch `refinemnt_and_graph_sturtcure`. Analysis only: no solver changed.
 
 There is no ground truth in the public instances (`x_true` is removed). The official objective
-against `solvers/mds_pgd.py` and `solvers/levenberg_marquardt.py` is the only score. Everything
+against `solvers/baselines/mds_pgd.py` and `solvers/baselines/levenberg_marquardt.py` is the only score. Everything
 below uses the edge list, measured distances, and anchors, and serves to explain and guide
 solvers, not to grade them.
 
@@ -11,7 +11,7 @@ solvers, not to grade them.
 
 ```sh
 .venv/bin/python -B -m pipelines.graph_report > results/graph-report.md
-.venv/bin/python -B -m pipelines.graph_report --solvers solvers/mds_pgd.py solvers/levenberg_marquardt.py --run short > results/graph-report-short.md
+.venv/bin/python -B -m pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
 .venv/bin/python -B -m unittest tests.test_graph -v
 ```
 

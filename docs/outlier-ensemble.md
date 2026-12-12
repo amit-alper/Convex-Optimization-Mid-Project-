@@ -72,7 +72,7 @@ pulls the combined score down. For example, a short length is no evidence of a c
 
 ```sh
 .venv/bin/python -B -m pipelines.outlier_report > results/outlier-report.md
-.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/mds_pgd.py > results/outlier-report-mds.md
+.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
 ```
 
 - **The range estimate is consistent.** On A, R equals the longest edge, so `beyond_range` casts

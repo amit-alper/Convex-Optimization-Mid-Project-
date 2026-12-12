@@ -11,11 +11,11 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import gnc_v5_lbfgsb as upstream
-import gnc_v5_lbfgsb_repeated_lifting as repeated
-import gnc_v5_lbfgsb_short_lifting as short
-import gnc_v5_lbfgsb_trust_initializer as experimental
-import gnc_v5_lbfgsb_trust_initializer_trial as trial
+import final.lbfgsb_polish as upstream
+import final.repeated_lifting as repeated
+import final.short_lifting as short
+import research.trust_initializer as experimental
+import research.trust_initializer_trial as trial
 import problem
 from core import budget as clock_budget, pipeline
 from core.derivatives import Model

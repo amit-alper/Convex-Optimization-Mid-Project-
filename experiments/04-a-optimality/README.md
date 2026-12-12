@@ -6,7 +6,7 @@
 specifies): 64 sensors, 4 anchors, 1% noise, no wrong distances.
 
 **Process**, per A instance:
-1. Ours: `solvers/trusted_mds_lm.py` at 5 s (in-process).
+1. Ours: `solvers/research/trusted_mds_lm.py` at 5 s (in-process).
 2. 300 random starts in the box, each followed by LM (`optimizers/edge_weighted_lm.py` with no weights,
    so the official objective) for 0.3 s.
 3. A noise reference that needs no ground truth: 0.5 * mean((0.01 d)^2) * (m - 2 * free) / m. This

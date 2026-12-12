@@ -72,10 +72,10 @@ MDS + PGD is close to gnc_v5. LM pinches the square into an X.
 ## Reproduce
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/mds_pgd.py solvers/levenberg_marquardt.py --run both --output results/baselines.csv
-.venv/bin/python -B -m pipelines.values solvers/gnc_v5.py --compare docs/values.json --out results/gnc_v5-values.json
-.venv/bin/python -B -m visualization.visualize C_1.npz solvers/mds_pgd.py solvers/levenberg_marquardt.py solvers/gnc_v5.py --run long --edges --output C_1-long-comparison.png
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/gnc_v5.py --run long --output results/gnc_v5-C_1-long.npz
+.venv/bin/python -B -m pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
+.venv/bin/python -B -m pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m visualization.visualize C_1.npz solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/final/gnc_pipeline.py --run long --edges --output C_1-long-comparison.png
+.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run long --output results/gnc_v5-C_1-long.npz
 ```
 
 Repeat the last two commands for other instances and for `--run short`. The trace command also writes the interactive

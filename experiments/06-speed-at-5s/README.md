@@ -15,7 +15,7 @@ at `a3c1338`. Nothing graded changes. Runs use one BLAS thread, on the 9 Huber i
 (the same for the 20 s solver) and `course` (5 s against 20 s as graded, plus a probe of C_3).
 
 **How a speed-up is emulated.** A solver N times faster does N times the work in the same wall time.
-`speedup.run_scaled` runs the reviewed 5 s recipe (`solvers/gnc_v5_lbfgsb_short_lifting.py`) with
+`speedup.run_scaled` runs the reviewed 5 s recipe (`solvers/final/short_lifting.py`) with
 every time setting multiplied by N: the budget (5 s), the lift escape (1.5 s), and its curvature cap
 (0.1 s). All stage shares are fractions of the budget, so they scale with it. Only reserves of 5–15 ms
 stay fixed. N = 1 is the reviewed 5 s solver exactly. A check on B_1 and D_1: the emulated
@@ -49,7 +49,7 @@ against the reviewed 20 s solver: the median of its 5 seeds in experiment 05
 (`results/05-headroom/tables/breadth.csv`).
 
 **speedup20.** The same emulation for the reviewed 20 s solver
-(`solvers/gnc_v5_lbfgsb_combined_lifting.py` at 20 s): the budget, the cap of each lift (10 s), the
+(`solvers/final/combined_solver.py` at 20 s): the budget, the cap of each lift (10 s), the
 time a lift needs to start (2 s) and the curvature cap (2 s) all × N. N = 0.5, 0.75, 1, 1.5, 2,
 3 repeats, in-process. Gain is against N = 1.
 

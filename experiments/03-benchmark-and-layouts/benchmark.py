@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.common import (  # noqa: E402
     BUDGETS, ROOT, TEXT, benchmark_objectives, best_baseline, folder, grouped_bars, layout_panel, load,
-    run_in_course_runner, save, solver_color, solver_name, titled_figure,
+    run_in_course_runner, save, solver_color, solver_file, solver_name, titled_figure,
 )
 
 import numpy as np  # noqa: E402
@@ -38,7 +38,7 @@ def run_benchmark(tables):
     output = tables / "benchmark.csv"
     if output.exists():
         output.unlink()
-    command = [sys.executable, "-B", "-m", "pipelines.benchmark", *[f"solvers/{k}.py" for k in SOLVER_KEYS],
+    command = [sys.executable, "-B", "-m", "pipelines.benchmark", *[str(solver_file(k)) for k in SOLVER_KEYS],
                "--run", "both", "--output", str(output)]
     with open(tables / "benchmark-terminal.txt", "w", encoding="utf-8") as log:
         subprocess.run(command, cwd=ROOT, check=True, stdout=log, stderr=subprocess.STDOUT)

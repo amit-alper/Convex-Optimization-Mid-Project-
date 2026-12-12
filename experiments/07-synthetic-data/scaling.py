@@ -1,6 +1,6 @@
 """07 Scaling (M1): does the reviewed solver stay safe and effective up to 5,000 nodes, as graded?
 
-The reviewed solver (solvers/gnc_v5_lbfgsb_combined_lifting.py) through the course runner (fresh
+The reviewed solver (solvers/final/combined_solver.py) through the course runner (fresh
 process, one CPU thread, exactly as graded) on every suite instance at 5 s and 20 s: 57 instances x 2
 budgets, one run each, the budget order alternating by seed. Per run: status, solver seconds, peak
 memory, objective, and the position error against x_true. Rows are saved after every run; a rerun
@@ -32,7 +32,7 @@ _spec = importlib.util.spec_from_file_location("suite", Path(__file__).with_name
 suite = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(suite)
 
-SOLVER = SOLVERS / "gnc_v5_lbfgsb_combined_lifting.py"
+SOLVER = SOLVERS / "final/combined_solver.py"
 BUDGETS = (5.0, 20.0)
 SAFE_SHARE = 0.9          # a run above 0.9 x budget leaves too little margin on a slower grader
 FIELDS = ("name", "config", "family", "n", "seed", "budget", "status", "seconds", "share_of_budget",

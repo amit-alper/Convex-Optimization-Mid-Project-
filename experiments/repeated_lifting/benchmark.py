@@ -6,8 +6,8 @@ from time import perf_counter
 
 import numpy as np
 
-import gnc_v5_lbfgsb_lifting as integrated
-from gnc_v5_lbfgsb_repeated_lifting import finish_second_lift
+import final.lifting as integrated
+from final.repeated_lifting import finish_second_lift
 import problem
 from experiments.dimension_lifting.benchmark import write_csv
 from pipelines.paths import COURSE

@@ -1,9 +1,15 @@
 """gnc_v5 with reviewed L-BFGS-B and optional lifting on long Huber runs."""
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from functools import partial
 from time import perf_counter
 
-from gnc_v5_lbfgsb import run as run_lbfgsb
+from final.lbfgsb_polish import run as run_lbfgsb
 from optimizers.dimension_lifting import prepare_lift, score_before
 from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, PlanarStageBudget, recover_planar
 

@@ -1,6 +1,6 @@
 # Integrating height continuation
 
-`solvers/gnc_v5_lbfgsb_lifting.py` is a separate solver entry point. It runs the existing `gnc_v5 + L-BFGS-B` recipe with its original deadline and runs the reviewed dimension-lifting and gradual height recovery from the best planar point it produced. The stage is eligible for a Huber loss with a budget of at least 20 s and starts only if at least 2 s remain on the recipe's internal clock. Its cap is the earlier of ten seconds after entry and the existing 85%-of-budget deadline. The lift and continuation use the previously reviewed parameters. The returned incumbent changes only after an on-time official score and feasibility check show a better planar point.
+`solvers/final/lifting.py` is a separate solver entry point. It runs the existing `gnc_v5 + L-BFGS-B` recipe with its original deadline and runs the reviewed dimension-lifting and gradual height recovery from the best planar point it produced. The stage is eligible for a Huber loss with a budget of at least 20 s and starts only if at least 2 s remain on the recipe's internal clock. Its cap is the earlier of ten seconds after entry and the existing 85%-of-budget deadline. The lift and continuation use the previously reviewed parameters. The returned incumbent changes only after an on-time official score and feasibility check show a better planar point.
 
 The original entry points can be benchmarked independently. The integrated entry point also exposes `solve(param, max_time, lifting=False)` for callers that want to turn the last stage off. Its diagnostic trace uses planar snapshots throughout and records the incumbent at the start of lifting. The curvature probe and positive-height recovery do not emit planar iterates.
 
@@ -105,14 +105,14 @@ From the repository root with the project virtual environment and requirements i
 ```bash
 source experiments/lbfgsb_polish/environment.sh
 out=results/lifting-integration-repeat
-run_python -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb.py \
+run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
   --run both --output "$out/baselines.csv"
-run_python -m pipelines.benchmark solvers/gnc_v5_lbfgsb_lifting.py \
+run_python -m pipelines.benchmark solvers/final/lifting.py \
   --run both --output "$out/integrated.csv"
 run_python -m experiments.lifting_integration.diagnostics "$out" --baselines "$out/baselines.csv"
-run_python -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb.py solvers/gnc_v5_lbfgsb_lifting.py \
+run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
   --run short --only B_1.npz B_3.npz C_1.npz --output "$out/repeat-short.csv"
-run_python -m pipelines.benchmark solvers/gnc_v5.py solvers/gnc_v5_lbfgsb.py solvers/gnc_v5_lbfgsb_lifting.py \
+run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
   --run long --only B_1.npz D_3.npz --output "$out/repeat-long.csv"
 run_python -m unittest discover -s tests -v
 ```

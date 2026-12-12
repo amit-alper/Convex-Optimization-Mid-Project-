@@ -168,7 +168,7 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("## Solutions", text)
 
     def test_report_with_solvers_compares_their_solutions(self):
-        solvers = [SOLVERS / "solver.py", SOLVERS / "pgd.py"]
+        solvers = [SOLVERS / "solver.py", SOLVERS / "baselines/pgd.py"]
         text = report([COURSE / "public" / "A_1.npz"], solvers, budget=1.0)
         self.assertIn("| A_1 | solver |", text)
         self.assertIn("| A_1 | solver vs pgd |", text)

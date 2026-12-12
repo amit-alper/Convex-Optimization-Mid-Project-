@@ -1,6 +1,6 @@
 # Combined lifting solver
 
-Use `solvers/gnc_v5_lbfgsb_combined_lifting.py` with the course solver interface. The entry point delegates directly to the reviewed optimization stages.
+Use `solvers/final/combined_solver.py` with the course solver interface. The entry point delegates directly to the reviewed optimization stages.
 
 - At 5 seconds, it delegates to the short-lifting solver from `7b1266e`. That solver reserves 1.5 seconds for its single planar Huber escape and uses fused evaluation for upstream and zero-height polishing.
 - At the reviewed long budget, the first Huber escape uses the existing 10-second cap and allocation. The optional repeat from `eec46b8` starts only after a strictly better first result and with at least 2 seconds left on the same clock. It recomputes curvature and uses the same recovery and validation routines. The long route keeps its original separate objective and gradient evaluation. Use `solve(param, max_time, repeat_lift=False)` for the single-lift control.

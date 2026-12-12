@@ -12,7 +12,7 @@ from pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
-import pgd as pgd_solver
+import baselines.pgd as pgd_solver
 import problem
 from optimizers import pgd
 

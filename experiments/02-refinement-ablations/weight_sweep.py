@@ -1,6 +1,6 @@
 """02 Weight sweep: do the weight floor, power, or number of recycling cycles matter?
 
-Process: solvers/trust_recycle.py run in-process at 5 s on B_1, C_1, D_1, once per setting.
+Process: solvers/research/trust_recycle.py run in-process at 5 s on B_1, C_1, D_1, once per setting.
 Objectives are divided by the best baseline at 5 s (from experiment 03, benchmark).
 
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B experiments/02-refinement-ablations/run.py --only weight_sweep   # about 1.5 minutes
@@ -18,7 +18,7 @@ from experiments.common import (  # noqa: E402
 )
 
 import problem  # noqa: E402
-import trust_recycle  # noqa: E402
+import research.trust_recycle as trust_recycle  # noqa: E402
 from refinement import recycle  # noqa: E402
 
 INSTANCES = ("B_1", "C_1", "D_1")

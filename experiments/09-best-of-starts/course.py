@@ -22,7 +22,7 @@ from experiments.common import (  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-ARMS = {"reviewed": SOLVERS / "gnc_v5_lbfgsb_combined_lifting.py", "best_of_two": HERE / "best_of_two.py"}
+ARMS = {"reviewed": SOLVERS / "final/combined_solver.py", "best_of_two": HERE / "best_of_two.py"}
 INSTANCES = ("B_1", "B_2", "B_3", "C_1", "C_2", "C_3", "D_1", "D_2", "D_3")
 FIELDS = ("instance", "budget_s", "repeat", "arm", "objective", "seconds", "status")
 TIE_PCT = 0.01        # the course's tie tolerance

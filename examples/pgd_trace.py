@@ -5,4 +5,4 @@ from pipelines.record_trace import main
 
 
 if __name__ == "__main__":
-    main(SOLVERS / "pgd.py", render=False)
+    main(SOLVERS / "baselines/pgd.py", render=False)

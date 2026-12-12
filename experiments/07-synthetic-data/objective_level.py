@@ -1,6 +1,6 @@
 """07 Objective level: does the reviewed solver see the same difficulty on twins as on public instances?
 
-The reviewed solver (solvers/gnc_v5_lbfgsb_combined_lifting.py) at 5 s, in-process, on every
+The reviewed solver (solvers/final/combined_solver.py) at 5 s, in-process, on every
 public instance and on one twin per noise model (pipelines.synthetic.twin, seed 0; wrong distances
 uniform on [0, 2R]). Objectives are compared as objective / R_hat^2 (R_hat as in
 measurement_model.py), because twins have a slightly different radio range. Also: share of edges
@@ -28,7 +28,7 @@ from experiments.common import (  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as reviewed  # noqa: E402
+import final.combined_solver as reviewed  # noqa: E402
 import problem  # noqa: E402
 from pipelines.synthetic import position_error, to_instance, twin  # noqa: E402
 

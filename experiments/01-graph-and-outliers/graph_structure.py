@@ -75,7 +75,7 @@ def main(argv=None):
         write_csv(tables / "graph-properties.csv", measure(), FIELDS)
         paths = [PUBLIC / f"{name}.npz" for name in INSTANCES]
         (tables / "graph-report.md").write_text(report(paths), encoding="utf-8")
-        baselines = [Path("solvers/mds_pgd.py"), Path("solvers/levenberg_marquardt.py")]
+        baselines = [Path("solvers/baselines/mds_pgd.py"), Path("solvers/baselines/levenberg_marquardt.py")]
         (tables / "graph-report-baselines-5s.md").write_text(
             report(paths, baselines, BUDGETS["short"]), encoding="utf-8")
     plot(read_csv(tables / "graph-properties.csv"), figures)

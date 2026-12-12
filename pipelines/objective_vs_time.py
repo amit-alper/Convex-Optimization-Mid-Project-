@@ -1,6 +1,6 @@
 """Objective against time for several solvers on the public instances: traces -> CSV -> plot.
 
-    python -B -m pipelines.objective_vs_time solver.py solvers/mds_pgd.py solvers/levenberg_marquardt.py \
+    python -B -m pipelines.objective_vs_time solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py \
         --run long --output results/final/objective-vs-time
 
 For every solver and instance it records a trace with pipelines.record_trace (one fresh process

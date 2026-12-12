@@ -55,7 +55,7 @@ Initialization depends on the loss type and anchor geometry, not on the instance
 
 *In this earlier baseline comparison, GNC-v5 preserves the C_1 layout around the hole more clearly. The figure illustrates the upstream geometry. The final combined benchmark appears in [Section 9](#9-how-much-did-we-actually-improve).*
 
-The team’s MDS-MAP start follows Shang, Ruml, Zhang, and Fromherz. The robust continuation adapts the Geman–McClure version of GNC described by Yang, Antonante, Tzoumas, and Carlone. [MDS-MAP reference, 2003](https://doi.org/10.1145/778415.778439) · [GNC reference, 2020](https://arxiv.org/abs/1909.08605) · [Team implementation](../solvers/gnc_v5.py)
+The team’s MDS-MAP start follows Shang, Ruml, Zhang, and Fromherz. The robust continuation adapts the Geman–McClure version of GNC described by Yang, Antonante, Tzoumas, and Carlone. [MDS-MAP reference, 2003](https://doi.org/10.1145/778415.778439) · [GNC reference, 2020](https://arxiv.org/abs/1909.08605) · [Team implementation](../solvers/final/gnc_pipeline.py)
 
 On larger graphs, the hop-count initializer uses Landmark MDS from Vin de Silva and Joshua B. Tenenbaum. It embeds the landmarks with classical MDS and places the remaining sensors using their hop-count distances to those landmarks. [*Global Versus Local Methods in Nonlinear Dimensionality Reduction*, NIPS 2002, §3.1](https://proceedings.neurips.cc/paper_files/paper/2002/file/5d6646aad9bcc0be55b2c82f69750387-Paper.pdf#page=6)
 
@@ -184,7 +184,7 @@ graph TD
 
 Using 85% of the official budget and checking deadlines between operations provides a safety margin. Blocking numerical-library calls cannot be interrupted immediately, so this does not guarantee timely completion on every possible instance. After the entry gate, each attempt sets its optimization cutoff 15 ms before its cap to reserve time for final feasibility and objective validation. At exactly 15 ms remaining, the short-route entry gate passes with zero optimization time. Only a feasible planar candidate with a lower official objective can replace the incumbent, and validation must finish before the attempt’s cap. A failed second attempt leaves the first result available. Independent timed runs can still differ slightly because of timing variability.
 
-[Combined solver entry point](../solvers/gnc_v5_lbfgsb_combined_lifting.py)
+[Combined solver entry point](../solvers/final/combined_solver.py)
 
 ## 8. What else did we try, and what did we learn?
 

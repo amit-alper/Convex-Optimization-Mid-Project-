@@ -14,8 +14,8 @@ from pipelines.paths import COURSE, SOLVERS
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
-import levenberg_marquardt as lm_solver
-import mds_pgd
+import baselines.levenberg_marquardt as lm_solver
+import baselines.mds_pgd as mds_pgd
 from core.derivatives import Model
 from initialization import mds
 from initialization.baseline_initialization import mds_start

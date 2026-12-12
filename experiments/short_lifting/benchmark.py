@@ -9,10 +9,10 @@ from time import perf_counter
 
 import numpy as np
 
-import gnc_v5_lbfgsb_short_lifting as short
+import final.short_lifting as short
 import problem
 from core.budget import Budget
-from gnc_v5_lbfgsb_lifting import finish_planar_escape
+from final.lifting import finish_planar_escape
 from optimizers.height_recovery import FINAL_RESERVE_S
 from pipelines.benchmark import SEED, git_metadata
 from pipelines.paths import COURSE

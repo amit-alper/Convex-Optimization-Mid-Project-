@@ -17,7 +17,7 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.common import load  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
 import problem  # noqa: E402
 
 if __name__ == "__main__":

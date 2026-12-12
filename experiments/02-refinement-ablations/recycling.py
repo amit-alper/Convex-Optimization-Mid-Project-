@@ -2,9 +2,9 @@
 
 Process: four pipelines in-process at 5 s on all B-D instances, each returning its best stage
 by the official objective:
-  (a) baseline MDS -> LM            = solvers/mds_lm.py
-  (b) trusted MDS -> LM             = solvers/trusted_mds_lm.py
-  (c) trusted MDS -> 3 weighted cycles -> LM   = solvers/trust_recycle.py
+  (a) baseline MDS -> LM            = solvers/research/mds_lm.py
+  (b) trusted MDS -> LM             = solvers/research/trusted_mds_lm.py
+  (c) trusted MDS -> 3 weighted cycles -> LM   = solvers/research/trust_recycle.py
   (d) random x0 -> 3 weighted cycles -> LM
 Objectives are divided by the best baseline at 5 s (from experiment 03, benchmark).
 
@@ -23,9 +23,9 @@ from experiments.common import (  # noqa: E402
     solver_color, titled_figure, write_csv,
 )
 
-import mds_lm  # noqa: E402
+import research.mds_lm as mds_lm  # noqa: E402
 import problem  # noqa: E402
-import trust_recycle  # noqa: E402
+import research.trust_recycle as trust_recycle  # noqa: E402
 from initialization.baseline_initialization import from_x0  # noqa: E402
 from refinement.recycle import edge_weights, recycle  # noqa: E402
 

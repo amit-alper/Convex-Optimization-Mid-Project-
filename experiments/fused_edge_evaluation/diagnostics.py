@@ -8,7 +8,7 @@ from time import perf_counter
 
 import numpy as np
 
-import gnc_v5_lbfgsb_lifting as integrated
+import final.lifting as integrated
 import problem
 from experiments.optimization_performance.profile_solver import write_csv
 from optimizers import dimension_lifting as dim

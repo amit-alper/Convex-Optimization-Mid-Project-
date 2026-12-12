@@ -42,8 +42,8 @@ def gain(report):
 
 
 def run_job(job):
-    import gnc_v5_lbfgsb_combined_lifting as combined
-    from gnc_v5 import CONFIG
+    import final.combined_solver as combined
+    from final.gnc_pipeline import CONFIG
     from initialization.noisy_harmonic import (jittered_harmonic_start, noisy_harmonic, noisy_harmonic_start,
                                                with_start)
     from initialization.rubber_band import harmonic_start

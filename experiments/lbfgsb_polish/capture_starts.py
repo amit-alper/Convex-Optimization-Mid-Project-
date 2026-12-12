@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-import gnc_v5
+import final.gnc_pipeline as gnc_v5
 import problem
 from pipelines.paths import COURSE
 

@@ -1,6 +1,6 @@
 # Team integration research
 
-`main` contains the stable, reviewed release. `feature/team-integration` is the shared development base. The course entry point is [the reviewed combined solver](../../solvers/gnc_v5_lbfgsb_combined_lifting.py). The checkpoint includes the initialization pilot archive at `8d3c605`, where its initializer is opt-in. The combined solver, course package, and pinned dependencies have the same contents as at the reviewed `5a6102d` checkpoint.
+`main` contains the stable, reviewed release. `feature/team-integration` is the shared development base. The course entry point is [the reviewed combined solver](../../solvers/final/combined_solver.py). The checkpoint includes the initialization pilot archive at `8d3c605`, where its initializer is opt-in. The combined solver, course package, and pinned dependencies have the same contents as at the reviewed `5a6102d` checkpoint.
 
 ## Experiment index
 

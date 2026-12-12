@@ -8,7 +8,7 @@ budget log), and the position error against x_true. Used by the stages and slow_
 
 --factor N emulates an N times faster machine at 5 s, as in experiment 06 (branch
 experiments/headroom-5s-speed, speedup.run_scaled): the reviewed 5 s recipe
-(solvers/gnc_v5_lbfgsb_short_lifting.py) with its budget, lift escape and curvature cap all times N.
+(solvers/final/short_lifting.py) with its budget, lift escape and curvature cap all times N.
 N = 1 is the reviewed solver itself.
 """
 
@@ -25,11 +25,11 @@ for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from experiments.common import SOLVERS  # noqa: E402,F401  (puts solvers/ and course_package/ on the path)
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
-import gnc_v5_lbfgsb_short_lifting as short  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
+import final.short_lifting as short  # noqa: E402
 import problem  # noqa: E402
-from gnc_v5_lbfgsb import run as run_lbfgsb  # noqa: E402
-from gnc_v5_lbfgsb_lifting import finish_lifting  # noqa: E402
+from final.lbfgsb_polish import run as run_lbfgsb  # noqa: E402
+from final.lifting import finish_lifting  # noqa: E402
 from optimizers.dimension_lifting import prepare_lift  # noqa: E402
 from optimizers.height_recovery import FINAL_RESERVE_S  # noqa: E402
 from pipelines.synthetic import position_error  # noqa: E402

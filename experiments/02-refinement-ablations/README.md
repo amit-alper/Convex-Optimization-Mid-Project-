@@ -15,7 +15,7 @@ python -B experiments/02-refinement-ablations/run.py --plot-only      # redraw f
 **Question.** In `trust_recycle`, do the weight floor, the weight power, or the number of
 recycling cycles change the result?
 
-**Process.** `solvers/trust_recycle.py` run in-process at 5 s on B_1, C_1, D_1, once per setting.
+**Process.** `solvers/research/trust_recycle.py` run in-process at 5 s on B_1, C_1, D_1, once per setting.
 Edge weight w = floor + (1 - floor)(1 - score)^power. Objectives are divided by the best course
 baseline at 5 s (from the benchmark part of experiment 03).
 

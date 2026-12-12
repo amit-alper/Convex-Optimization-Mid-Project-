@@ -2,7 +2,7 @@
 
 from functools import partial
 
-import gnc_v5_lbfgsb_lifting as integrated
+import final.lifting as integrated
 from optimizers.lbfgsb import lbfgsb
 
 

@@ -1,7 +1,7 @@
 """Run solver files on the public instances as in grading, and keep their values in a JSON file.
 
-    python -B -m pipelines.values solvers/gnc_v5.py --compare docs/values.json
-    python -B -m pipelines.values solvers/mds_pgd.py solvers/gnc_v5.py --run short --out results/values.json
+    python -B -m pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json
+    python -B -m pipelines.values solvers/baselines/mds_pgd.py solvers/final/gnc_pipeline.py --run short --out results/values.json
 
 Each run uses the course runner (common.runner.run: separate process, one thread, seed 0), like
 pipelines/benchmark.py. Differences from benchmark.py: --jobs runs several trials at once (each on its

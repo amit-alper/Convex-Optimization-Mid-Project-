@@ -1,9 +1,15 @@
 """Experimental 5-second GNC solver with a reserved short dimension-lifting escape."""
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from functools import partial
 
-from gnc_v5_lbfgsb import run as run_lbfgsb
-from gnc_v5_lbfgsb_lifting import finish_lifting
+from final.lbfgsb_polish import run as run_lbfgsb
+from final.lifting import finish_lifting
 from optimizers.dimension_lifting import prepare_lift
 from optimizers.height_recovery import FINAL_RESERVE_S
 from optimizers.lbfgsb import lbfgsb

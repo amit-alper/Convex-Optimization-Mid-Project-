@@ -27,7 +27,7 @@ CASES = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
-    parser.add_argument("--solver-module", default="gnc_v5_lbfgsb_combined_lifting")
+    parser.add_argument("--solver-module", default="final.combined_solver")
     initializer = parser.add_mutually_exclusive_group()
     initializer.add_argument("--pass-through", action="store_true", help="disable trust in the initializer entry point")
     initializer.add_argument("--trust-initializer", action="store_true", help="enable the archived initializer")

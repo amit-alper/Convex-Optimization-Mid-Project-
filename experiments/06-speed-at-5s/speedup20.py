@@ -1,6 +1,6 @@
 """06 part speedup20: the reviewed 20 s solver as if the machine were N times faster (or slower, N < 1).
 
-Same emulation as part speedup, for the 20 s recipe (solvers/gnc_v5_lbfgsb_combined_lifting.py, which
+Same emulation as part speedup, for the 20 s recipe (solvers/final/combined_solver.py, which
 runs gnc_v5_lbfgsb_repeated_lifting at 20 s). Every time setting is multiplied by N: the budget (20 s),
 the cap of each lift (10 s), the time a lift needs to start (2 s), and the curvature cap (2 s).
 N = 1 is the reviewed 20 s solver exactly.
@@ -22,10 +22,10 @@ from experiments.common import (  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
-import gnc_v5_lbfgsb_lifting as integrated  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
+import final.lifting as integrated  # noqa: E402
 import problem  # noqa: E402
-from gnc_v5_lbfgsb import run as run_lbfgsb  # noqa: E402
+from final.lbfgsb_polish import run as run_lbfgsb  # noqa: E402
 from optimizers.dimension_lifting import CURVATURE_CAP_S, prepare_lift  # noqa: E402
 
 FIELDS = ("instance", "factor", "repeat", "budget_s", "objective", "seconds", "lift")

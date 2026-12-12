@@ -1,9 +1,15 @@
 """Experimental entry point for comparing initializers in the reviewed combined solver."""
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from functools import partial
 
-import gnc_v5_lbfgsb_combined_lifting as combined
-from gnc_v5 import CONFIG
+import final.combined_solver as combined
+from final.gnc_pipeline import CONFIG
 from initialization.trust_aware import trust_aware_start
 
 

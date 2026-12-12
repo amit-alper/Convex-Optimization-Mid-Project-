@@ -4,7 +4,7 @@
     python -B experiments/07-synthetic-data/start_probe.py <instance.npz> truth_full  <out.npy>
     python -B experiments/07-synthetic-data/start_probe.py <instance.npz> truth_local <out.npy>
 
-Variants (all through the reviewed solver's own code, solvers/gnc_v5_lbfgsb_combined_lifting.py):
+Variants (all through the reviewed solver's own code, solvers/final/combined_solver.py):
   reviewed     the solver as graded: its own start, warm-up, GNC, polish, short lift
   truth_full   the same recipe, but started from x_true plus Gaussian noise of 0.1 R per coordinate
   truth_local  only the final L-BFGS-B polish, started from x_true: the local minimum next to the truth
@@ -26,10 +26,10 @@ from experiments.common import SOLVERS  # noqa: E402,F401  (puts solvers/ and co
 
 import numpy as np  # noqa: E402
 
-import gnc_v5_lbfgsb_combined_lifting as combined  # noqa: E402
-import gnc_v5_lbfgsb_short_lifting as short  # noqa: E402
+import final.combined_solver as combined  # noqa: E402
+import final.short_lifting as short  # noqa: E402
 import problem  # noqa: E402
-from gnc_v5_lbfgsb import run as run_lbfgsb  # noqa: E402
+from final.lbfgsb_polish import run as run_lbfgsb  # noqa: E402
 
 BUDGET = 5.0
 START_NOISE_PER_R = 0.1

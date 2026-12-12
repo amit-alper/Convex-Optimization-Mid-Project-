@@ -1,5 +1,11 @@
 """Projected gradient descent from the course start x0 (algorithm in optimizers/pgd.py)."""
 
+import sys
+from pathlib import Path
+
+if str(Path(__file__).resolve().parents[1]) not in sys.path:  # solvers/, so the course runner can run this file
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from optimizers.pgd import run_pgd
 
 

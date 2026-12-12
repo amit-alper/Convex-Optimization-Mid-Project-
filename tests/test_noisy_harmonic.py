@@ -12,7 +12,7 @@ sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
 from core.derivatives import Model
-from gnc_v5 import CONFIG
+from final.gnc_pipeline import CONFIG
 from initialization.noisy_harmonic import (
     jittered_harmonic, jittered_harmonic_start, lognormal_weights, noisy_harmonic, noisy_harmonic_start,
     uses_rubber_band, with_start,
