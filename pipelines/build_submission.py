@@ -1,7 +1,8 @@
 """Build the course submission zip: project_<group>_localization.zip.
 
 Packs every file tracked by Git (working-tree contents), except the course package and its
-instances, the course handouts, and the third-party papers. The handout asks for solver.py, the
+instances, the course handouts, the third-party papers, and the internal team docs
+(docs/archive/, docs/DEVELOPMENT.md). The handout asks for solver.py, the
 files it imports, requirements.txt, the experiment code, and slides.pdf.
 
     python -B -m pipelines.build_submission GROUP [--slides path/to/slides.pdf] [--output DIR]
@@ -17,8 +18,8 @@ from pathlib import Path
 
 from pipelines.paths import ROOT
 
-EXCLUDED_PREFIXES = ("course_package/", "papers/")
-EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf"}
+EXCLUDED_PREFIXES = ("course_package/", "papers/", "docs/archive/")
+EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf", "docs/DEVELOPMENT.md"}
 REQUIRED = ("solver.py", "requirements.txt", "solvers/final/combined_solver.py")
 
 
