@@ -187,8 +187,9 @@ def problem_definition_figure(net):
     draw_nodes(axis, net, x, hollow=True)
     sample = next(k for k in normal if edges[k, 0] >= len(net["anchor"]))
     label(axis, x[edges[sample]].mean(axis=0) + (-0.015, 0), r"$d_{ij}$", SENSOR_COLOR, ha="right")
+    # Another pair (k, l), so the two labels never name the same i, j.
     # In the open gap right of the dashed edge, clear of the other edges.
-    label(axis, x[edges[wrong]].mean(axis=0) + (0.05, 0.025), "wrong\n" r"$d_{ij}$", BAD_COLOR,
+    label(axis, x[edges[wrong]].mean(axis=0) + (0.05, 0.025), "wrong\n" r"$d_{kl}$", BAD_COLOR,
           weight="semibold")
 
     save(figure, "problem-definition.png")   # legend: problem-legend.png, shared with output
