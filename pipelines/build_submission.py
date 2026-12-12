@@ -1,8 +1,8 @@
 """Build the course submission zip: project_<group>_localization.zip.
 
 Packs every file tracked by Git (working-tree contents), except the course package and its
-instances, the course handouts, the third-party papers, and the internal team docs
-(docs/archive/, docs/DEVELOPMENT.md). The handout asks for solver.py, the
+instances, the course handouts and the third-party papers. From docs/ it packs only the
+final-results CSVs and plots listed in DOCS_INCLUDED (no Markdown). The handout asks for solver.py, the
 files it imports, requirements.txt, the experiment code, and slides.pdf.
 
     python -B -m pipelines.build_submission GROUP [--slides path/to/slides.pdf] [--output DIR]
@@ -18,9 +18,19 @@ from pathlib import Path
 
 from pipelines.paths import ROOT
 
-EXCLUDED_PREFIXES = ("course_package/", "papers/", "docs/archive/")
-EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf", "docs/DEVELOPMENT.md"}
+EXCLUDED_PREFIXES = ("course_package/", "papers/")
+EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf"}
 REQUIRED = ("solver.py", "requirements.txt", "solvers/final/combined_solver.py")
+
+# From docs/, only final results go into the zip: CSVs and plots, no write-ups.
+# Folder -> file suffixes taken from that folder (not its subfolders).
+DOCS_INCLUDED = {
+    "docs/benchmarks/final-4944b15": (".csv",),
+    "docs/benchmarks/final-4944b15/plots": (".png", ".pdf"),
+    "docs/figures": (".png",),
+    "docs/viewers": (".csv",),
+}
+DOCS_EXCLUDED_FILES = {f"docs/figures/gnc_v5-vs-baselines-{k}_1-long.png" for k in "ABCD"}
 
 
 def tracked_files():
@@ -28,9 +38,15 @@ def tracked_files():
     return [p for p in out.decode("utf-8").split("\0") if p]
 
 
+def docs_included(p):
+    folder, _, name = p.rpartition("/")
+    return name.endswith(DOCS_INCLUDED.get(folder, ())) and p not in DOCS_EXCLUDED_FILES
+
+
 def selected_files():
     return [p for p in tracked_files()
-            if not p.startswith(EXCLUDED_PREFIXES) and p not in EXCLUDED_FILES and (ROOT / p).is_file()]
+            if not p.startswith(EXCLUDED_PREFIXES) and p not in EXCLUDED_FILES
+            and (not p.startswith("docs/") or docs_included(p)) and (ROOT / p).is_file()]
 
 
 def main():
