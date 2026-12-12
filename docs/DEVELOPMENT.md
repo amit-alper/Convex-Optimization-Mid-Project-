@@ -113,7 +113,7 @@ solvers/                       solver files: each defines solver(param, max_time
     ensemble.py                score_edges -> combined score, categories, weights
     context.py                 EdgeContext: instance, cached triangles, optional positions
     *_detectors.py             triangle, length, and residual detectors
-pipelines/                     command-line tools that run and analyze solver files
+experiments/pipelines/         command-line tools that run and analyze solver files
   benchmark.py                 compare solver files on the public instances (CSV)
   record_trace.py              record a solver's convergence trace (NPZ) and render its HTML viewer
   trace_diagnostics.py         report trace scores and edge losses against the collapsed reference
@@ -136,11 +136,11 @@ course_package/                supplied runner, official objective, projection, 
 results/                       local outputs and tracked results/NN-name/ experiment archives
 ```
 
-Run every command from the repository root. Tools in `pipelines/`, `visualization/`, and `examples/` run as modules, for example `python -B -m pipelines.benchmark`. Solver files are passed as paths such as `solvers/baselines/pgd.py`.
+Run every command from the repository root. Tools in `experiments/pipelines/`, `visualization/`, and `examples/` run as modules, for example `python -B -m experiments.pipelines.benchmark`. Solver files are passed as paths such as `solvers/baselines/pgd.py`.
 
 ### Where to put your code
 
-The course runner makes the supplied course package and the solver file's own folder available to the solver. Inside `solvers/`, import the shared packages directly, as in `from optimizers.pgd import run_pgd`, `from initialization.baseline_initialization import mds_start`, and `from core.derivatives import Model`. Do not import from `pipelines/` or `visualization/` in solver code, because they are not on the grader's path.
+The course runner makes the supplied course package and the solver file's own folder available to the solver. Inside `solvers/`, import the shared packages directly, as in `from optimizers.pgd import run_pgd`, `from initialization.baseline_initialization import mds_start`, and `from core.derivatives import Model`. Do not import from `experiments/pipelines/` or `visualization/` in solver code, because they are not on the grader's path.
 
 | You are adding | Put it in | It provides |
 | --- | --- | --- |
@@ -151,13 +151,13 @@ The course runner makes the supplied course package and the solver file's own fo
 | An outlier detector | `solvers/outliers/<family>_detectors.py`, listed in `registry.py` | `detector(ctx)` returning one score per edge in [0, 1] or nan |
 | A runnable method to benchmark | `solvers/research/<name>.py` (with the `sys.path` line) | `solver(param, max_time)`, plus `solve(param, max_time, *, record=None)` for traces |
 
-Files in subfolders such as `solvers/baselines/` start with a short `sys.path` line that puts `solvers/` on the path, so the course runner can run them directly; copy it into new solver files there. Keep the solver files short. An entry point can choose an initializer and an optimizer and split the time budget, as `solvers/baselines/mds_pgd.py` and `solvers/research/example_initialized_pgd.py` do. Put the algorithm in `optimizers/` so other solver files can reuse it. Add tests in `tests/`. A test puts `SOLVERS` from `pipelines/paths.py` on `sys.path` before importing solver modules, as `tests/test_pgd.py` does.
+Files in subfolders such as `solvers/baselines/` start with a short `sys.path` line that puts `solvers/` on the path, so the course runner can run them directly; copy it into new solver files there. Keep the solver files short. An entry point can choose an initializer and an optimizer and split the time budget, as `solvers/baselines/mds_pgd.py` and `solvers/research/example_initialized_pgd.py` do. Put the algorithm in `optimizers/` so other solver files can reuse it. Add tests in `tests/`. A test puts `SOLVERS` from `experiments/pipelines/paths.py` on `sys.path` before importing solver modules, as `tests/test_pgd.py` does.
 
 ## Solver interfaces
 
 - **Initializer** `initialize(param, max_time)` returns a finite positions array of shape `(param.n, param.q)`, including anchors. Read `param` without mutating it and return within `max_time` seconds.
 - **Optimizer** `solve(param, max_time, *, record=None)` returns the same shape and honors the same deadline. Optimizers that accept a supplied start can take an optional `x0` keyword. For example, `run_pgd(param, remaining, x0=positions)` projects and copies the supplied start. Omitting `x0` uses `param.x0` as before.
-- **Official entry point** `solver(param, max_time)` is what the grader, benchmark, and static visualization call. For a trace-compatible solver, it can simply return `solve(param, max_time)`. Diagnostic recording is enabled only when `pipelines/record_trace.py` supplies a callback.
+- **Official entry point** `solver(param, max_time)` is what the grader, benchmark, and static visualization call. For a trace-compatible solver, it can simply return `solve(param, max_time)`. Diagnostic recording is enabled only when `experiments/pipelines/record_trace.py` supplies a callback.
 
 The example initializer uses the existing collapsed reference. The example solver gives initialization up to one fifth of the total budget, subtracts the time actually used, and passes the remaining time and the returned positions to PGD. Its diagnostic timestamps include initialization time. Copy the example and replace its initializer or optimizer to try your own method.
 
@@ -184,13 +184,13 @@ Expect 24 rows with status `ok` and finite objectives, one run per instance at e
 Compare the original GNC-v5 control with the reviewed combined solver in one short public case. To test a new experiment, substitute your solver file for either entry. On Linux or WSL, run this from the repository root.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
 ```
 
 In Windows PowerShell, run the following.
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
+.\.venv\Scripts\python.exe -B -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/combined_solver.py --only B_1.npz --run short --output results/combined-B_1.csv
 ```
 
 Pass one or more solver files before the options. Omit `--only` to run all public instances. Use `--run short` for 5 seconds, `--run long` for 20 seconds, or `--run both` for both budgets. Both is the default.
@@ -217,7 +217,7 @@ def solver(param, max_time):
 Compare the result with the supplied random `param.x0` using the same instance and budget.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/my_initializer.py --only A_1.npz B_1.npz --run short --output results/initialization.csv
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/solver.py solvers/my_initializer.py --only A_1.npz B_1.npz --run short --output results/initialization.csv
 ```
 
 In PowerShell, start the same command with `.\.venv\Scripts\python.exe`. The initializer's `objective` measures the quality of its starting positions, and `runtime_s` measures the time it spent computing them.
@@ -239,12 +239,12 @@ The circles are sensors and the diamonds are anchors. The tool scores and plots 
 
 ## Record and animate an optimization trace
 
-Give your solver file a `solve(param, max_time, *, record=None)` function and have the official `solver` call it without a callback. Use `python -B -m pipelines.record_trace INSTANCE SOLVER --run short` to run it separately for diagnostics. This command saves an NPZ and renders a standalone HTML viewer with the same filename stem. Use `--output` with a new `.npz` path to choose where both files go.
+Give your solver file a `solve(param, max_time, *, record=None)` function and have the official `solver` call it without a callback. Use `python -B -m experiments.pipelines.record_trace INSTANCE SOLVER --run short` to run it separately for diagnostics. This command saves an NPZ and renders a standalone HTML viewer with the same filename stem. Use `--output` with a new `.npz` path to choose where both files go.
 
 To record from Python, pass a recorder and save the trace after the algorithm returns. Here `param` is the course instance you loaded and `solve` is your own function.
 
 ```python
-from pipelines.convergence_trace import Trace
+from experiments.pipelines.convergence_trace import Trace
 
 trace = Trace("A_1.npz", "My diagnostic run")
 solve(param, 20, record=trace)
@@ -278,7 +278,7 @@ After concurrent timing work is complete, capture all three actual solver paths 
 source experiments/lbfgsb_polish/environment.sh
 out=results/optimization-visualizations
 for solver in gnc_v5 gnc_v5_lbfgsb gnc_v5_lbfgsb_combined_lifting; do
-  run_python -m pipelines.record_trace D_1.npz "solvers/$solver.py" --run long --record-only \
+  run_python -m experiments.pipelines.record_trace D_1.npz "solvers/$solver.py" --run long --record-only \
     --output "$out/$solver.npz"
 done
 run_python -m visualization.render_trace "$out/gnc_v5.npz" "$out/gnc_v5_lbfgsb.npz" \
@@ -306,7 +306,7 @@ For each step size $\alpha$, form $y=P(x-\alpha g)$ with the official projection
 Run the short-budget comparison from the repository root.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/baselines/pgd.py --only A_1.npz B_1.npz C_1.npz D_1.npz --run short --output results/pgd-short.csv
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/solver.py solvers/baselines/pgd.py --only A_1.npz B_1.npz C_1.npz D_1.npz --run short --output results/pgd-short.csv
 ```
 
 Generate the static `x0` versus PGD plots and the interactive convergence viewers. After recording the start and first accepted step, the diagnostic recorder multiplies each sampled iteration number by 1.25 and rounds up to choose the next snapshot. It also records the final accepted iterate. Official benchmarks use `solver(param, max_time)` with recording disabled. Each plot or trace runs PGD separately, so its final objective can vary with the number of steps completed in time.
@@ -314,7 +314,7 @@ Generate the static `x0` versus PGD plots and the interactive convergence viewer
 ```sh
 for instance in A_1 B_1 C_1 D_1; do
   .venv/bin/python -B -m visualization.visualize "${instance}.npz" solvers/baselines/pgd.py --run short --output "pgd-${instance}-comparison.png"
-  .venv/bin/python -B -m pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
+  .venv/bin/python -B -m experiments.pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
 done
 ```
 
@@ -323,7 +323,7 @@ In PowerShell, run the benchmark command with `.\.venv\Scripts\python.exe` and u
 ```powershell
 foreach ($instance in 'A_1', 'B_1', 'C_1', 'D_1') {
     .\.venv\Scripts\python.exe -B -m visualization.visualize "${instance}.npz" solvers/baselines/pgd.py --run short --output "pgd-${instance}-comparison.png"
-    .\.venv\Scripts\python.exe -B -m pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
+    .\.venv\Scripts\python.exe -B -m experiments.pipelines.record_trace "${instance}.npz" solvers/baselines/pgd.py --run short
 }
 ```
 
@@ -341,9 +341,9 @@ Both baselines use an internal deadline at 90% of the requested time.
 The reserves are timing estimates based on public instance sizes. They may skip work that would have fit on a faster machine. SciPy calls already in progress run to completion, so machine load or an unexpectedly slow call can still cause a late return.
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
 .venv/bin/python -B -m visualization.visualize C_1.npz solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short --output baselines-C_1.png
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/baselines/levenberg_marquardt.py --run short --output results/lm-C_1-short.npz
+.venv/bin/python -B -m experiments.pipelines.record_trace C_1.npz solvers/baselines/levenberg_marquardt.py --run short --output results/lm-C_1-short.npz
 .venv/bin/python -B -m unittest discover -s tests -p test_baselines.py -v
 ```
 
@@ -366,15 +366,15 @@ In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. To bui
 `docs/values.json` holds values recorded with the course runner: the standalone versions of both baselines (`baseline_lm`, `baseline_pgd_mds`) and `gnc_v1`–`gnc_v5`. Reproduce and score `gnc_v5` against them, inspect one run, and run its tests:
 
 ```sh
-.venv/bin/python -B -m pipelines.values solvers/final/gnc_pipeline.py --jobs 1 --compare docs/values.json --out results/gnc_v5-values.json
-.venv/bin/python -B -m pipelines.inspect_run solvers/final/gnc_pipeline.py C_1 --time 5
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run short --output results/gnc_v5-C_1-short.npz
+.venv/bin/python -B -m experiments.pipelines.values solvers/final/gnc_pipeline.py --jobs 1 --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m experiments.pipelines.inspect_run solvers/final/gnc_pipeline.py C_1 --time 5
+.venv/bin/python -B -m experiments.pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run short --output results/gnc_v5-C_1-short.npz
 .venv/bin/python -B -m unittest discover -s tests -p test_gnc_v5.py -v
 ```
 
 Results against the team baselines, with layout plots for each instance type, are in [docs/gnc_v5-results.md](gnc_v5-results.md).
 
-`pipelines.values` runs up to four trials at once by default (`--jobs`). Use `--jobs 1` for sequential runs. For comparable official measurements, follow the pinned, single-thread benchmark protocol. The `points` column applies the course rule (`course_package/common/points.py`) against the other solvers in the `--compare` file. `inspect_run` runs in-process, so its timing is not the official one.
+`experiments.pipelines.values` runs up to four trials at once by default (`--jobs`). Use `--jobs 1` for sequential runs. For comparable official measurements, follow the pinned, single-thread benchmark protocol. The `points` column applies the course rule (`course_package/common/points.py`) against the other solvers in the `--compare` file. `inspect_run` runs in-process, so its timing is not the official one.
 
 ## Compare saved traces with a collapsed reference
 
@@ -383,7 +383,7 @@ The collapsed reference places every free sensor at `(0.5, 0.5)` and preserves t
 Run the report below against the saved PGD traces. It compares the first and last snapshots with the collapsed reference and reports counts and mean official losses for free-to-free, free-to-anchor, and anchor-to-anchor edges at all three configurations. An empty group has a count of zero and a mean of `n/a`. These calculations run offline on saved traces.
 
 ```sh
-.venv/bin/python -B -m pipelines.trace_diagnostics results/pgd-A_1-short.npz results/pgd-B_1-short.npz results/pgd-C_1-short.npz results/pgd-D_1-short.npz > results/pgd-short-diagnostics.md
+.venv/bin/python -B -m experiments.pipelines.trace_diagnostics results/pgd-A_1-short.npz results/pgd-B_1-short.npz results/pgd-C_1-short.npz results/pgd-D_1-short.npz > results/pgd-short-diagnostics.md
 ```
 
 Render viewers with the reference line from those same traces.
@@ -404,11 +404,11 @@ foreach ($instance in 'A_1', 'B_1', 'C_1', 'D_1') {
 
 ## Measurement-graph report
 
-The public instances contain no true positions, so solvers are judged only by the official objective against the two baselines. `pipelines/graph_report.py` adds truth-free context: connectivity, hops to the anchors, trilateration chains, and triangle-inequality violations of the measured distances. An edge is *flagged* when at least half of its triangles are violated. With `--solvers`, it runs each solver through the course runner and reports which edges each solution leaves as outliers and where pairs of solutions disagree. Findings for milestone 1 are in [docs/graph-analysis.md](graph-analysis.md).
+The public instances contain no true positions, so solvers are judged only by the official objective against the two baselines. `experiments/pipelines/graph_report.py` adds truth-free context: connectivity, hops to the anchors, trilateration chains, and triangle-inequality violations of the measured distances. An edge is *flagged* when at least half of its triangles are violated. With `--solvers`, it runs each solver through the course runner and reports which edges each solution leaves as outliers and where pairs of solutions disagree. Findings for milestone 1 are in [docs/graph-analysis.md](graph-analysis.md).
 
 ```sh
-.venv/bin/python -B -m pipelines.graph_report > results/graph-report.md
-.venv/bin/python -B -m pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
+.venv/bin/python -B -m experiments.pipelines.graph_report > results/graph-report.md
+.venv/bin/python -B -m experiments.pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
 .venv/bin/python -B -m unittest tests.test_graph -v
 ```
 
@@ -419,8 +419,8 @@ Use `--only A_1.npz D_1.npz` to restrict instances, `--tolerance 0.03` to ignore
 `solvers/outliers/` scores every measured edge with several detectors and combines them into one score in [0, 1] (1 = likely wrong), a category (trusted, uncertain, suspect), and a weight for a weighted solve. How it works, how to add a detector, and the current findings are in [docs/outlier-ensemble.md](outlier-ensemble.md).
 
 ```sh
-.venv/bin/python -B -m pipelines.outlier_report > results/outlier-report.md
-.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
+.venv/bin/python -B -m experiments.pipelines.outlier_report > results/outlier-report.md
+.venv/bin/python -B -m experiments.pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
 .venv/bin/python -B -m unittest tests.test_outliers -v
 ```
 
@@ -431,7 +431,7 @@ Use `--only A_1.npz D_1.npz` to restrict instances, `--tolerance 0.03` to ignore
 `solvers/research/trust_recycle.py` turns the outlier-ensemble scores into edge weights, starts from MDS whose shortest paths route around suspect edges, alternates weighted LM with re-scoring (recycling, after AlphaFold 2), polishes with LM on the official objective, and returns the stage with the lowest official objective. `trusted_mds_lm.py` and `mds_lm.py` are ablations. Method, ablation, and benchmark results are in [docs/trust-recycle.md](trust-recycle.md).
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/research/mds_lm.py solvers/research/trusted_mds_lm.py solvers/research/trust_recycle.py --run both --output results/milestone2-benchmark.csv
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/research/mds_lm.py solvers/research/trusted_mds_lm.py solvers/research/trust_recycle.py --run both --output results/milestone2-benchmark.csv
 .venv/bin/python -B -m unittest tests.test_trust_recycle -v
 ```
 

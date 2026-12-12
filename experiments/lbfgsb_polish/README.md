@@ -33,7 +33,7 @@ run_python "$scripts/capture_starts.py" "$output/starts"
 run_python "$scripts/polish_benchmark.py" "$output/starts" "$output"
 run_python "$scripts/plot_convergence.py" "$output"
 run_python "$scripts/polish_benchmark.py" "$output/starts" "$output/c1-tight" --tight-c1
-run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
+run_python -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
   --only A_1.npz B_1.npz C_1.npz D_1.npz --run both --output "$output/official-pipeline.csv"
 run_python -m unittest discover -s tests -v
 ```

@@ -6,7 +6,7 @@ To add a detector:
      1 = looks wrong, nan = no opinion on that edge. It must not modify ctx.
   2. Add it to DETECTORS below with a short name.
   3. Optionally give it a weight in DEFAULT_WEIGHTS (missing names get weight 1).
-  4. Add a test in tests/test_outliers.py and look at it with pipelines/outlier_report.py.
+  4. Add a test in tests/test_outliers.py and look at it with experiments/pipelines/outlier_report.py.
 """
 
 from outliers.length_detectors import beyond_range

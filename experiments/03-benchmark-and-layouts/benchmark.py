@@ -1,7 +1,7 @@
 """03 Milestone 2 benchmark: do the new solvers beat both baselines in the course runner?
 
 Process:
-  1. pipelines.benchmark: five solvers, all 12 public instances, 5 s and 20 s, run exactly as graded
+  1. experiments.pipelines.benchmark: five solvers, all 12 public instances, 5 s and 20 s, run exactly as graded
      (separate process, one CPU thread). About 25 minutes.
   2. Layouts: the two baselines and trusted_mds_lm on A_1, B_1, C_1, D_1 at 20 s, through the same
      course runner. About 4 minutes. Positions are saved so the figures can be redrawn.
@@ -38,7 +38,7 @@ def run_benchmark(tables):
     output = tables / "benchmark.csv"
     if output.exists():
         output.unlink()
-    command = [sys.executable, "-B", "-m", "pipelines.benchmark", *[str(solver_file(k)) for k in SOLVER_KEYS],
+    command = [sys.executable, "-B", "-m", "experiments.pipelines.benchmark", *[str(solver_file(k)) for k in SOLVER_KEYS],
                "--run", "both", "--output", str(output)]
     with open(tables / "benchmark-terminal.txt", "w", encoding="utf-8") as log:
         subprocess.run(command, cwd=ROOT, check=True, stdout=log, stderr=subprocess.STDOUT)
@@ -60,7 +60,7 @@ def plot_ratios(figures):
     values = benchmark_objectives()
     fig, axes = titled_figure(
         "03  Objective relative to the best course baseline",
-        "Process: pipelines.benchmark (course runner, one thread, as graded). Bars: objective / lower of the two "
+        "Process: experiments.pipelines.benchmark (course runner, one thread, as graded). Bars: objective / lower of the two "
         "baselines on the same instance and budget. Below 1 beats both baselines.",
         nrows=2, size=(13, 8))
     for ax, run in zip(axes[:, 0], ("short", "long")):

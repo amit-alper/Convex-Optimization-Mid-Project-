@@ -84,10 +84,10 @@ out=results/fused-edge-evaluation-repeat
 snapshots=results/optimization-performance-a621855/targeted
 run_python -m unittest discover -s tests -v
 run_python -m experiments.fused_edge_evaluation.fixed_work "$snapshots" "$out/fixed"
-run_python -m pipelines.benchmark solvers/final/lifting.py \
+run_python -m experiments.pipelines.benchmark solvers/final/lifting.py \
   experiments/fused_edge_evaluation/fused_solver.py --only B_1.npz C_1.npz D_1.npz \
   --run both --output "$out/official.csv"
-run_python -m pipelines.benchmark experiments/fused_edge_evaluation/fused_solver.py \
+run_python -m experiments.pipelines.benchmark experiments/fused_edge_evaluation/fused_solver.py \
   solvers/final/lifting.py --only B_1.npz C_1.npz D_1.npz \
   --run both --output "$out/official-reversed.csv"
 run_python -m experiments.fused_edge_evaluation.diagnostics "$out/diagnostics"

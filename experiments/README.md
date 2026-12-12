@@ -1,3 +1,4 @@
+
 # Experiments
 
 The team research index covers work since the team merge, with tagged reports, saved results, and separate branches for new experiments. [Team integration research](../docs/research/team-integration.md)
@@ -30,7 +31,7 @@ Older loose outputs were moved to `results/archive/` (not tracked).
 - **Layout figures check shape, not score.** B should look like a straight strip about 0.1 wide,
   C like a U around a hole, D like a filled square.
 - **Two ways a solver is run.** *Course runner*: a separate process with one CPU thread, exactly
-  as graded (`pipelines.benchmark`, `run_in_course_runner`). *In-process*: called directly from
+  as graded (`experiments.pipelines.benchmark`, `run_in_course_runner`). *In-process*: called directly from
   the script, which is faster for sweeps. Run in-process scripts with
   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` to match the grader. Repeated runs differ slightly,
   because LM completes a different number of iterations in the time.

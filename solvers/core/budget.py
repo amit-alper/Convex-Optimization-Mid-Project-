@@ -4,7 +4,7 @@ The grader gives nothing for a late return, so every step checks `expired()`, an
 `best_x`: the projected point with the lowest graded objective that any step offered (not necessarily
 the last one). `share(fraction)` gives a sub-step its own, earlier deadline.
 
-record(x, iteration=, elapsed_s=) (pipelines/convergence_trace.py) is optional. When it is given,
+record(x, iteration=, elapsed_s=) (experiments/pipelines/convergence_trace.py) is optional. When it is given,
 offered points are recorded on a geometric schedule (offers 0, 1, 2, 3, 4, 5, 7, 9, ...); the solver
 records its final point with `record_final`.
 """

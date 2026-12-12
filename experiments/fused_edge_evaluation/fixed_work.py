@@ -13,7 +13,7 @@ from core.derivatives import Model
 from experiments.optimization_performance.profile_solver import write_csv
 from optimizers import lbfgsb as optimizer
 from optimizers.height_recovery import PlanarModel
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 from .measure import EvaluationProbe
 

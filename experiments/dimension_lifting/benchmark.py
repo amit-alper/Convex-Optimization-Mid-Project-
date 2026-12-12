@@ -13,7 +13,7 @@ from core.budget import Budget, SubBudget
 from optimizers.dimension_lifting import prepare_lift, score_before
 from optimizers.height_recovery import FINAL_RESERVE_S, PlanarModel, PlanarStageBudget
 from optimizers.lbfgsb import lbfgsb
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 INSTANCES = ("B_1", "C_1", "D_1")
 BUDGET_S = 10.0

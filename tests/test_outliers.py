@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from pipelines.paths import COURSE, ROOT, SOLVERS
+from experiments.pipelines.paths import COURSE, ROOT, SOLVERS
 
 
 sys.path.insert(0, str(COURSE))
@@ -19,7 +19,7 @@ from outliers.ensemble import SUSPECT, TRUSTED, UNCERTAIN, combine, rank_agreeme
 from outliers.length_detectors import beyond_range, estimate_range
 from outliers.residual_detectors import large_residual
 from outliers.triangle_detectors import triangle_blame, triangle_violation
-from pipelines.outlier_report import report
+from experiments.pipelines.outlier_report import report
 
 
 def square_with_wrong_diagonal():
@@ -183,7 +183,7 @@ class ReportTests(unittest.TestCase):
 
     def test_cli_rejects_unknown_instance(self):
         completed = subprocess.run(
-            [sys.executable, "-B", "-m", "pipelines.outlier_report", "--only", "Z_9.npz"],
+            [sys.executable, "-B", "-m", "experiments.pipelines.outlier_report", "--only", "Z_9.npz"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertNotEqual(completed.returncode, 0)

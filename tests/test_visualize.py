@@ -10,7 +10,7 @@ from uuid import uuid4
 import numpy as np
 from PIL import Image
 
-from pipelines.paths import COURSE, RESULTS, ROOT
+from experiments.pipelines.paths import COURSE, RESULTS, ROOT
 from visualization.visualize import make_figure
 
 

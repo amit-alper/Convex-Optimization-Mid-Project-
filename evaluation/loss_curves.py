@@ -15,7 +15,7 @@ and all repeats, and its error bar spans the smallest to the largest of those ru
 folder, or --memory TAG); without import-only controls it shows peak memory instead, and without
 CSVs the row is left out.
 
-Input is a folder written by pipelines.objective_vs_time, as evaluation/run_cluster.sh makes it:
+Input is a folder written by experiments.pipelines.objective_vs_time, as evaluation/run_cluster.sh makes it:
 objective-vs-time-{short,long}.csv plus traces/ (the traces give the lifting intervals).
 
     python -B evaluation/loss_curves.py                  # newest evaluation/results/objective-vs-time-*/
@@ -26,7 +26,7 @@ objective-vs-time-{short,long}.csv plus traces/ (the traces give the lifting int
 
 Writes DIR/loss-curves/type-<A-D>.png and .pdf. Traces are recorded in-process and recording
 costs a little time, so they show the shape of each curve; the official objective, time and memory
-come from pipelines.benchmark (the course runner). Record on a quiet machine: on a loaded one
+come from experiments.pipelines.benchmark (the course runner). Record on a quiet machine: on a loaded one
 the solvers' internal deadlines cut stages short.
 """
 
@@ -50,8 +50,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from pipelines import objective_vs_time as ovt  # noqa: E402
-from pipelines.paths import COURSE  # noqa: E402
+from experiments.pipelines import objective_vs_time as ovt  # noqa: E402
+from experiments.pipelines.paths import COURSE  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "evaluation"))
 import plot as resources  # noqa: E402  (evaluation/plot.py: benchmark CSVs and solving memory)
@@ -203,7 +203,7 @@ def lifting_spans(folder, instance, run):
     path = ovt.trace_path(folder, SOLVER_FILES[0], instance, run)
     if not path.exists():
         return []
-    from pipelines.convergence_trace import Trace
+    from experiments.pipelines.convergence_trace import Trace
 
     attempts = {}
     for frame in Trace.load(path).lifting:

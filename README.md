@@ -58,9 +58,9 @@ solvers/baselines/  course baselines (MDS-MAP + PGD, Levenberg–Marquardt) and 
 solvers/research/   research solvers and ablations (not part of the submitted algorithm)
 solvers/*/          shared packages: core, initialization, optimizers, graph, outliers, refinement
 evaluation/         time, memory and objective-against-time runs of the submitted solver vs the baselines (cluster script + plots)
-pipelines/          benchmark, trace and report tools; build_submission.py builds the course zip
 visualization/      static figures and offline trace viewers
-experiments/        numbered studies and component experiments (not part of the submitted algorithm)
+experiments/        numbered studies and component experiments (not part of the submitted algorithm);
+                    experiments/pipelines/ holds the benchmark, trace and report tools, and build_submission.py builds the course zip
 results/            tracked outputs of the numbered experiments
 docs/               algorithm overview, benchmark archives, research notes, development guide
 docs/archive/       internal workflow and integration notes kept for reference

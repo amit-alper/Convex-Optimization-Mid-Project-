@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipelines.paths import COURSE, ROOT
+from experiments.pipelines.paths import COURSE, ROOT
 
 SEED = 0
 FIELDS = (

@@ -1,6 +1,6 @@
 """Run a budget-based solver in this process and show what each step did (not the official timing).
 
-    python -B -m pipelines.inspect_run solvers/final/gnc_pipeline.py D_1 --time 5
+    python -B -m experiments.pipelines.inspect_run solvers/final/gnc_pipeline.py D_1 --time 5
 
 The solver file needs run(param, max_time, *, verbose=False) -> (x, budget) with a core.budget.Budget,
 as solvers/final/gnc_pipeline.py has. Prints the graded objective after each step and when it was reached, then,
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 def main():

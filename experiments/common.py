@@ -147,7 +147,7 @@ BENCHMARK_TABLE = ROOT / "results" / "03-benchmark-and-layouts" / "tables" / "be
 
 
 def benchmark_objectives(path=BENCHMARK_TABLE):
-    """{(instance, run, solver_key): objective} from a pipelines.benchmark CSV (run: short or long)."""
+    """{(instance, run, solver_key): objective} from a experiments.pipelines.benchmark CSV (run: short or long)."""
     values = {}
     for row in read_csv(path):
         key = Path(row["solver"].replace("\\", "/")).stem

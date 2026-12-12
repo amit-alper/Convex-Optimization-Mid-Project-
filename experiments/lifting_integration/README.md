@@ -105,18 +105,18 @@ From the repository root with the project virtual environment and requirements i
 ```bash
 source experiments/lbfgsb_polish/environment.sh
 out=results/lifting-integration-repeat
-run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
+run_python -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py \
   --run both --output "$out/baselines.csv"
-run_python -m pipelines.benchmark solvers/final/lifting.py \
+run_python -m experiments.pipelines.benchmark solvers/final/lifting.py \
   --run both --output "$out/integrated.csv"
 run_python -m experiments.lifting_integration.diagnostics "$out" --baselines "$out/baselines.csv"
-run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
+run_python -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
   --run short --only B_1.npz B_3.npz C_1.npz --output "$out/repeat-short.csv"
-run_python -m pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
+run_python -m experiments.pipelines.benchmark solvers/final/gnc_pipeline.py solvers/final/lbfgsb_polish.py solvers/final/lifting.py \
   --run long --only B_1.npz D_3.npz --output "$out/repeat-long.csv"
 run_python -m unittest discover -s tests -v
 ```
 
-The shared `pipelines.record_trace` CLI also accepts the integrated solver with `--run long`.
+The shared `experiments.pipelines.record_trace` CLI also accepts the integrated solver with `--run long`.
 
 The measured artifacts are stored locally in the ignored `results/lifting-integration-4e2ebe2/` directory. `official.csv` combines the 72 primary trial rows with objective, runtime, peak memory, and deadline status. `repeat-short.csv` and `repeat-long.csv` preserve the 15 repeat trials. `stages.csv` and the B_1, C_1, and D_1 HTML and NPZ files preserve the diagnostic measurements and convergence traces.

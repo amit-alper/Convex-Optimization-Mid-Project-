@@ -363,7 +363,7 @@ def part_09(c):
 
 def part_10(c):
     c.box("inst", 0, 2.0, "12 public instances", "family, n, mean degree", "data")
-    c.box("twin", 1, 2.0, "Synthetic twins", "4 noise models x 2 seeds\n(pipelines.synthetic)", "data")
+    c.box("twin", 1, 2.0, "Synthetic twins", "4 noise models x 2 seeds\n(experiments.pipelines.synthetic)", "data")
     c.box("stat", 2, 2.0, "Truth-free statistics", "degrees, d quantiles, triangles,\nanchor hops, KS to public",
           "measure", width=3.3)
     c.box("f", 3, 2.0, "fingerprint.csv", "fingerprint.png", "file")

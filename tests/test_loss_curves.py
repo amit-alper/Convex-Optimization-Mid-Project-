@@ -8,9 +8,9 @@ from pathlib import Path
 import numpy as np
 
 from evaluation import loss_curves as lc
-from pipelines import objective_vs_time as ovt
-from pipelines.convergence_trace import Trace
-from pipelines.paths import COURSE
+from experiments.pipelines import objective_vs_time as ovt
+from experiments.pipelines.convergence_trace import Trace
+from experiments.pipelines.paths import COURSE
 
 
 def write_trace(folder, instance, run, lifting):
@@ -51,7 +51,7 @@ class LossCurveTests(unittest.TestCase):
         self.assertEqual(curves["B_1.npz", "short", "levenberg_marquardt"], [(0.0, 5e-4)])
 
     def write_resources(self, tag, rows):
-        """A benchmark CSV next to the folder, as pipelines.benchmark writes it."""
+        """A benchmark CSV next to the folder, as experiments.pipelines.benchmark writes it."""
         tables = self.folder.parent / "tables"
         tables.mkdir(exist_ok=True)
         fields = ["solver", "instance", "run", "budget_s", "seed", "status", "objective", "runtime_s", "peak_memory_mb"]

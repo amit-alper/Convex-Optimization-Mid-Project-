@@ -14,8 +14,8 @@ import problem
 from core.budget import Budget
 from final.lifting import finish_planar_escape
 from optimizers.height_recovery import FINAL_RESERVE_S
-from pipelines.benchmark import SEED, git_metadata
-from pipelines.paths import COURSE
+from experiments.pipelines.benchmark import SEED, git_metadata
+from experiments.pipelines.paths import COURSE
 
 
 METHODS = ("lbfgsb", "convexification", "short-lifting")

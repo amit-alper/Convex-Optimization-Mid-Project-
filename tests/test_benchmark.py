@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipelines.paths import ROOT
+from experiments.pipelines.paths import ROOT
 
 
 CONTROL = str(Path("solvers/solver.py"))  # the CSV records the path as given
@@ -23,7 +23,7 @@ class BenchmarkTests(unittest.TestCase):
 
     def invoke(self, *arguments):
         return subprocess.run(
-            [sys.executable, "-B", "-m", "pipelines.benchmark", *arguments, "--output", self.output],
+            [sys.executable, "-B", "-m", "experiments.pipelines.benchmark", *arguments, "--output", self.output],
             cwd=ROOT, capture_output=True, text=True, timeout=120,
         )
 

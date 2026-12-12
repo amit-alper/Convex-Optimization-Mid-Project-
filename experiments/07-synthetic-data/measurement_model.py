@@ -27,7 +27,7 @@ from experiments.common import (  # noqa: E402
 import numpy as np  # noqa: E402
 
 from outliers.length_detectors import estimate_range  # noqa: E402
-from pipelines.synthetic import mean_degree, sample_points, square_region, strip_region, u_region  # noqa: E402
+from experiments.pipelines.synthetic import mean_degree, sample_points, square_region, strip_region, u_region  # noqa: E402
 
 INSTANCES = [f"{kind}_{i}" for kind in "ABCD" for i in (1, 2, 3)]
 STATED_WRONG = {"A": 0.0, "B": 0.30, "C": 0.30, "D": 0.40}       # handout

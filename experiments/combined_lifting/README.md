@@ -25,7 +25,7 @@ If the virtual environment is in another checkout, substitute `taskset -c "${POL
 
 ## Recipe interface regression
 
-The combined solver supplies its terminal L-BFGS-B step explicitly to the original GNC recipe. The default recipe still uses BB-PGD. Recipe construction failures retain the projected course start and expose the error in `budget.recipe_error` and `pipelines.inspect_run`.
+The combined solver supplies its terminal L-BFGS-B step explicitly to the original GNC recipe. The default recipe still uses BB-PGD. Recipe construction failures retain the projected course start and expose the error in `budget.recipe_error` and `experiments.pipelines.inspect_run`.
 
 The combined tests above exercise the real recipe with a renamed BB-PGD label and verify diagnostics for a failed build. Run the mocked L-BFGS-B finalization check to verify that it still publishes its cached score without redundant pipeline scoring:
 

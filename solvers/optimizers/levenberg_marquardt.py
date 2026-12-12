@@ -32,7 +32,7 @@ LAMBDA_MAX = 1e12        # stop: no decrease even with a tiny gradient step
 def run_lm(param, max_time, *, x0=None, record=None):
     """Run LM from the supplied array or the instance's default start; return the last accepted point.
 
-    record(x, iteration=, elapsed_s=) is called on a geometric schedule (pipelines/convergence_trace.py).
+    record(x, iteration=, elapsed_s=) is called on a geometric schedule (experiments/pipelines/convergence_trace.py).
     """
     started = perf_counter()
     deadline = started + TIME_FRACTION * max_time

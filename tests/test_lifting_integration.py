@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from pipelines.convergence_trace import Trace
-from pipelines.paths import COURSE, SOLVERS
+from experiments.pipelines.convergence_trace import Trace
+from experiments.pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))

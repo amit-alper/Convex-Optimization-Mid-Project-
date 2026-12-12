@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from experiments.team_integration import benchmark_initializer as bench
-from pipelines.paths import COURSE, SOLVERS
+from experiments.pipelines.paths import COURSE, SOLVERS
 
 sys.path.insert(0, str(COURSE))
 from common import runner

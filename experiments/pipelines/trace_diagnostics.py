@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from pipelines.convergence_trace import Trace
-from pipelines.paths import COURSE
+from experiments.pipelines.convergence_trace import Trace
+from experiments.pipelines.paths import COURSE
 
 
 EDGE_GROUPS = ("Free-to-free", "Free-to-anchor", "Anchor-to-anchor")

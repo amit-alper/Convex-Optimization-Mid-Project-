@@ -15,7 +15,7 @@ from experiments.common import (  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-from pipelines.graph_report import InstanceGraph, report  # noqa: E402
+from experiments.pipelines.graph_report import InstanceGraph, report  # noqa: E402
 
 INSTANCES = [f"{kind}_{i}" for kind in "ABCD" for i in (1, 2, 3)]
 STATED_WRONG = {"A": 0.0, "B": 0.3, "C": 0.3, "D": 0.4}          # handout, p. 7
@@ -45,7 +45,7 @@ def plot(rows, figures):
     names = [row["instance"] for row in rows]
     fig, axes = titled_figure(
         "01  Triangle flags track the stated wrong-distance rate",
-        "Process: pipelines.graph_report on each public instance (measured distances only, no solver). "
+        "Process: experiments.pipelines.graph_report on each public instance (measured distances only, no solver). "
         "Flagged = at least half of the edge's triangles violate the triangle inequality.",
     )
     grouped_bars(axes[0, 0], names, [

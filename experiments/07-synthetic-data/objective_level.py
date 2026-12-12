@@ -1,7 +1,7 @@
 """07 Objective level: does the reviewed solver see the same difficulty on twins as on public instances?
 
 The reviewed solver (solvers/final/combined_solver.py) at 5 s, in-process, on every
-public instance and on one twin per noise model (pipelines.synthetic.twin, seed 0; wrong distances
+public instance and on one twin per noise model (experiments.pipelines.synthetic.twin, seed 0; wrong distances
 uniform on [0, 2R]). Objectives are compared as objective / R_hat^2 (R_hat as in
 measurement_model.py), because twins have a slightly different radio range. Also: share of edges
 with |r| > delta at the solution (Huber), and on twins, the objective at the true positions and
@@ -30,7 +30,7 @@ import numpy as np  # noqa: E402
 
 import final.combined_solver as reviewed  # noqa: E402
 import problem  # noqa: E402
-from pipelines.synthetic import position_error, to_instance, twin  # noqa: E402
+from experiments.pipelines.synthetic import position_error, to_instance, twin  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("measurement_model", Path(__file__).with_name("measurement_model.py"))
 _model = importlib.util.module_from_spec(_spec)

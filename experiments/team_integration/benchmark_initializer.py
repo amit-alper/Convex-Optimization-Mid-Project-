@@ -10,8 +10,8 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
-from pipelines.benchmark import SEED, git_metadata
-from pipelines.paths import COURSE, SOLVERS
+from experiments.pipelines.benchmark import SEED, git_metadata
+from experiments.pipelines.paths import COURSE, SOLVERS
 
 
 INSTANCES = ("A_1.npz", "B_1.npz", "C_1.npz", "D_1.npz")

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipelines.paths import ROOT
+from experiments.pipelines.paths import ROOT
 
 sys.path.insert(0, str(ROOT / "evaluation"))
 import compare_runs  # noqa: E402

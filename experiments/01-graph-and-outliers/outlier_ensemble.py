@@ -19,7 +19,7 @@ import numpy as np  # noqa: E402
 from outliers.context import EdgeContext  # noqa: E402
 from outliers.ensemble import SUSPECT, TRUSTED, UNCERTAIN, score_edges  # noqa: E402
 from outliers.length_detectors import estimate_range  # noqa: E402
-from pipelines.outlier_report import report  # noqa: E402
+from experiments.pipelines.outlier_report import report  # noqa: E402
 
 INSTANCES = [f"{kind}_{i}" for kind in "ABCD" for i in (1, 2, 3)]
 DETECTORS = ("triangle_violation", "triangle_blame", "beyond_range")

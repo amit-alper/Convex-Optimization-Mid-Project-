@@ -7,7 +7,7 @@ from itertools import combinations
 
 import numpy as np
 
-from pipelines.paths import COURSE, ROOT, SOLVERS
+from experiments.pipelines.paths import COURSE, ROOT, SOLVERS
 
 
 sys.path.insert(0, str(COURSE))
@@ -18,7 +18,7 @@ from graph.structure import (
     anchor_hops, component_labels, degrees, seed_triangle, triangles, trilateration_rounds,
 )
 from graph.triangles import relative_slack, triangle_scores
-from pipelines.graph_report import report
+from experiments.pipelines.graph_report import report
 
 
 def brute_force_triangles(n, edges):
@@ -175,7 +175,7 @@ class ReportTests(unittest.TestCase):
 
     def test_cli_rejects_unknown_instance(self):
         completed = subprocess.run(
-            [sys.executable, "-B", "-m", "pipelines.graph_report", "--only", "Z_9.npz"],
+            [sys.executable, "-B", "-m", "experiments.pipelines.graph_report", "--only", "Z_9.npz"],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertNotEqual(completed.returncode, 0)

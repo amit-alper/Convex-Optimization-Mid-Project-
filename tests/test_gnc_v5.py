@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 import numpy as np
 
-from pipelines.paths import COURSE, SOLVERS
+from experiments.pipelines.paths import COURSE, SOLVERS
 
 
 sys.path.insert(0, str(COURSE))

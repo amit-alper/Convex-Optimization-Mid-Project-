@@ -6,19 +6,19 @@
 
 Branch `experiments/synthetic-data-check`, started from `feature/team-integration` at `5c7c86e`. Python 3.12.10, NumPy 2.5.5, SciPy 1.18.1, Windows 11, one machine.
 
-Milestone M0 (the generator): parts `measurement_model.py`, `fingerprint.py`, `objective_level.py`, `generate.py`. Milestone M1 (runtime and scaling): parts `scaling.py`, `stages.py`, `slow_machine.py`, with the helpers `probe.py` and `suite.py` and the launcher `M1.cmd`. The generator itself is `pipelines/synthetic.py`, tested in `tests/test_synthetic.py`. Flow chart of every part: `results/07-synthetic-data/figures/process.png` (made by `experiments/flowcharts.py`).
+Milestone M0 (the generator): parts `measurement_model.py`, `fingerprint.py`, `objective_level.py`, `generate.py`. Milestone M1 (runtime and scaling): parts `scaling.py`, `stages.py`, `slow_machine.py`, with the helpers `probe.py` and `suite.py` and the launcher `M1.cmd`. The generator itself is `experiments/pipelines/synthetic.py`, tested in `tests/test_synthetic.py`. Flow chart of every part: `results/07-synthetic-data/figures/process.png` (made by `experiments/flowcharts.py`).
 
 ```sh
 python -B experiments/07-synthetic-data/run.py                    # all parts, about 5 minutes
 python -B experiments/07-synthetic-data/run.py --only generate    # one part
 python -B experiments/07-synthetic-data/run.py --plot-only        # redraw from results/07-synthetic-data/tables/
 python -B -m unittest tests.test_synthetic -v                     # generator tests, under a second
-python -B -m pipelines.synthetic --family H --holes 3 --n 5000 --seed 0 --output results/H3.npz   # one instance
+python -B -m experiments.pipelines.synthetic --family H --holes 3 --n 5000 --seed 0 --output results/H3.npz   # one instance
 ```
 
 On Windows PowerShell, use `.\.venv\Scripts\python.exe` in place of `python`. `objective_level` runs the solver in-process. Run it with one numerical thread, as the grader does: `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1` (in PowerShell: `$env:OMP_NUM_THREADS=1; $env:OPENBLAS_NUM_THREADS=1`).
 
-## The generator (`pipelines/synthetic.py`)
+## The generator (`experiments/pipelines/synthetic.py`)
 
 | Step | What it does | Where the choice comes from |
 |---|---|---|
@@ -60,7 +60,7 @@ Each `.npz` loads with `problem.load` and has two extra keys: `x_true` (true pos
 
 **Question.** Which noise model gives twins that look like the public instances in statistics a solver can see?
 
-**Process.** For each public instance, build twins with the same family, n and mean degree (`pipelines.synthetic.twin`), under 4 noise models × 2 seeds: correct-edge noise additive or multiplicative, and wrong distances uniform on [0, 2R] or, as a control, [0, R]. Compute truth-free statistics on each instance and each twin:
+**Process.** For each public instance, build twins with the same family, n and mean degree (`experiments.pipelines.synthetic.twin`), under 4 noise models × 2 seeds: correct-edge noise additive or multiplicative, and wrong distances uniform on [0, 2R] or, as a control, [0, R]. Compute truth-free statistics on each instance and each twin:
 - mean, minimum and maximum degree
 - quantiles of d / max(d)
 - share of distances beyond 0.55 max(d)
@@ -113,7 +113,7 @@ B has collinear anchors, so the mirror image across the anchor line fits every d
 
 ## Part 4: generate (`generate.py`)
 
-**Process.** `pipelines.synthetic.generate` with multiplicative noise and wrong distances uniform on [0, 2R], seeds 0, 1 and 2:
+**Process.** `experiments.pipelines.synthetic.generate` with multiplicative noise and wrong distances uniform on [0, 2R], seeds 0, 1 and 2:
 - A at n = 64 and 5,000 (squared loss; 5,000 exercises the dense MDS route)
 - B, C and D at n = 1,500, 2,500 and 5,000
 - H0, H1, H3 and H5 (0, 1, 3 or 5 holes) at n = 2,500 and 5,000

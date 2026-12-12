@@ -38,7 +38,7 @@ run_python -m experiments.short_lifting.benchmark results/short-lifting-matched 
   --convexification my_convexification_adapter:escape --repeats 3
 
 # End-to-end timing through the course runner, including upstream work.
-run_python -m pipelines.benchmark \
+run_python -m experiments.pipelines.benchmark \
   solvers/final/lbfgsb_polish.py solvers/final/short_lifting.py \
   --run short --output results/short-lifting-official.csv
 ```

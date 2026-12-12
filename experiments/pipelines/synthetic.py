@@ -19,7 +19,7 @@ disconnected nodes are moved to new random spots in the region until both hold.
 Each instance stores x_true and the boolean edge mask `wrong` next to the course arrays, and a
 "synthetic" entry in meta with the generator settings. problem.load reads these files unchanged.
 
-    python -B -m pipelines.synthetic --family C --n 5000 --seed 0 --output results/C-5000.npz
+    python -B -m experiments.pipelines.synthetic --family C --n 5000 --seed 0 --output results/C-5000.npz
 """
 
 import argparse
@@ -32,7 +32,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 if str(COURSE) not in sys.path:
     sys.path.insert(0, str(COURSE))

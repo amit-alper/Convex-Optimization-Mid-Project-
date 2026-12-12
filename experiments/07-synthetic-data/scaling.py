@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 
 import problem  # noqa: E402
 from common.runner import run, value  # noqa: E402
-from pipelines.synthetic import position_error  # noqa: E402
+from experiments.pipelines.synthetic import position_error  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("suite", Path(__file__).with_name("suite.py"))
 suite = importlib.util.module_from_spec(_spec)

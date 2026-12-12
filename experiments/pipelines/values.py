@@ -1,10 +1,10 @@
 """Run solver files on the public instances as in grading, and keep their values in a JSON file.
 
-    python -B -m pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json
-    python -B -m pipelines.values solvers/baselines/mds_pgd.py solvers/final/gnc_pipeline.py --run short --out results/values.json
+    python -B -m experiments.pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json
+    python -B -m experiments.pipelines.values solvers/baselines/mds_pgd.py solvers/final/gnc_pipeline.py --run short --out results/values.json
 
 Each run uses the course runner (common.runner.run: separate process, one thread, seed 0), like
-pipelines/benchmark.py. Differences from benchmark.py: --jobs runs several trials at once (each on its
+experiments/pipelines/benchmark.py. Differences from benchmark.py: --jobs runs several trials at once (each on its
 own core; keep it well below the number of cores so timings stay honest), --out merges the values into a
 JSON file of the form {instance: {run: {solver name: value}}} (the form test_solver.py --compare reads),
 and --compare scores each value with the course's points rule (common/points.py) against the other
@@ -17,7 +17,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 def main():

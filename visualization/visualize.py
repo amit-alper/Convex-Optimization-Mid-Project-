@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from textwrap import fill
 
-from pipelines.paths import COURSE, RESULTS
+from experiments.pipelines.paths import COURSE, RESULTS
 
 
 def collect_panels(problem, param, instance, solvers, budget):

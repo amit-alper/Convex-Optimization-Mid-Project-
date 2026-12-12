@@ -2,8 +2,8 @@
 
 Official course-runner objectives (`common/runner.py`: separate process, one thread, seed 0) on the 12 public
 instances. Lower is better. Measured on 2026-11-28 on one Linux machine (12 cores) with Python 3.14,
-numpy 2.5.5 and scipy 1.18.1. The baselines ran one trial at a time (`pipelines.benchmark`); gnc_v5 ran twice,
-4 trials at a time (`pipelines.values`). The percentages compare gnc_v5's first run with each baseline.
+numpy 2.5.5 and scipy 1.18.1. The baselines ran one trial at a time (`experiments.pipelines.benchmark`); gnc_v5 ran twice,
+4 trials at a time (`experiments.pipelines.values`). The percentages compare gnc_v5's first run with each baseline.
 
 | Instance | Budget | MDS + PGD | LM | gnc_v5 (run 1 / run 2) | vs MDS + PGD | vs LM |
 |---|---|---:|---:|---:|---:|---:|
@@ -72,10 +72,10 @@ MDS + PGD is close to gnc_v5. LM pinches the square into an X.
 ## Reproduce
 
 ```sh
-.venv/bin/python -B -m pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
-.venv/bin/python -B -m pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json --out results/gnc_v5-values.json
+.venv/bin/python -B -m experiments.pipelines.benchmark solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run both --output results/baselines.csv
+.venv/bin/python -B -m experiments.pipelines.values solvers/final/gnc_pipeline.py --compare docs/values.json --out results/gnc_v5-values.json
 .venv/bin/python -B -m visualization.visualize C_1.npz solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py solvers/final/gnc_pipeline.py --run long --edges --output C_1-long-comparison.png
-.venv/bin/python -B -m pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run long --output results/gnc_v5-C_1-long.npz
+.venv/bin/python -B -m experiments.pipelines.record_trace C_1.npz solvers/final/gnc_pipeline.py --run long --output results/gnc_v5-C_1-long.npz
 ```
 
 Repeat the last two commands for other instances and for `--run short`. The trace command also writes the interactive

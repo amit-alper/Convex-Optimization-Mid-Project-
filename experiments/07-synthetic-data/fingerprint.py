@@ -1,7 +1,7 @@
 """07 Fingerprint: which noise model makes synthetic twins that look like the public instances?
 
 Truth-free statistics (the same ones a solver could compute) on every public instance, and on
-synthetic twins of it (same family, n and mean degree; pipelines.synthetic.twin) under four noise
+synthetic twins of it (same family, n and mean degree; experiments.pipelines.synthetic.twin) under four noise
 models: correct-edge noise additive (sigma R) or multiplicative (sigma l), and wrong distances
 uniform on [0, 2R] or (control) [0, R]. Two seeds per model.
 
@@ -28,7 +28,7 @@ import numpy as np  # noqa: E402
 from core.features import anchor_detour  # noqa: E402
 from graph.structure import anchor_hops, degrees  # noqa: E402
 from graph.triangles import triangle_scores  # noqa: E402
-from pipelines.synthetic import to_instance, twin  # noqa: E402
+from experiments.pipelines.synthetic import to_instance, twin  # noqa: E402
 
 INSTANCES = [f"{kind}_{i}" for kind in "ABCD" for i in (1, 2, 3)]
 MODELS = [("additive", "uniform2R"), ("multiplicative", "uniform2R"),

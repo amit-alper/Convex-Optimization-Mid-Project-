@@ -1,6 +1,6 @@
 """Wall time and solving memory per instance type: the submitted solver against the two baselines.
 
-Reads the CSVs written by run_cluster.sh (pipelines.benchmark format) and writes
+Reads the CSVs written by run_cluster.sh (experiments.pipelines.benchmark format) and writes
 
     evaluation/results/tables/summary.csv        time and memory per type, budget and solver (median, min, max)
     evaluation/results/tables/per-instance.csv   objective, time and memory per instance, budget and solver,

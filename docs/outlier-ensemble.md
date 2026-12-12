@@ -55,7 +55,7 @@ the B-D edges above delta), so it starts at half weight.
 2. Add it to `DETECTORS` and `DEFAULT_WEIGHTS` in `solvers/outliers/registry.py`.
 3. Add tests in `tests/test_outliers.py`. `DetectorContractTests` checks every registered detector
    automatically for shape, range, and not modifying the instance.
-4. Run `python -B -m pipelines.outlier_report` and compare the rows.
+4. Run `python -B -m experiments.pipelines.outlier_report` and compare the rows.
 
 Abstain (nan) rather than return 0 when the evidence says nothing: 0 means "looks correct" and
 pulls the combined score down. For example, a short length is no evidence of a correct edge.
@@ -71,8 +71,8 @@ pulls the combined score down. For example, a short length is no evidence of a c
 ## Findings (all 12 public instances)
 
 ```sh
-.venv/bin/python -B -m pipelines.outlier_report > results/outlier-report.md
-.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
+.venv/bin/python -B -m experiments.pipelines.outlier_report > results/outlier-report.md
+.venv/bin/python -B -m experiments.pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/baselines/mds_pgd.py > results/outlier-report-mds.md
 ```
 
 - **The range estimate is consistent.** On A, R equals the longest edge, so `beyond_range` casts

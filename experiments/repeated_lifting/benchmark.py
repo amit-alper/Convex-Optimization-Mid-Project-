@@ -10,7 +10,7 @@ import final.lifting as integrated
 from final.repeated_lifting import finish_second_lift
 import problem
 from experiments.dimension_lifting.benchmark import write_csv
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 INSTANCES = ("D_1", "D_2")

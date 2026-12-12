@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from pipelines.paths import COURSE, RESULTS
+from experiments.pipelines.paths import COURSE, RESULTS
 
 
 def main(default_solver=None, *, render=True):
@@ -40,7 +40,7 @@ def main(default_solver=None, *, render=True):
     os.environ.update(SINGLE_THREAD_ENV)
     import numpy as np
     import problem
-    from pipelines.convergence_trace import Trace
+    from experiments.pipelines.convergence_trace import Trace
     from visualization.render_trace import render_trace
 
     sys.path.insert(0, str(solver_file.resolve().parent))

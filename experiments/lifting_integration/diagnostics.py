@@ -10,8 +10,8 @@ import numpy as np
 
 import final.lifting as solver
 import problem
-from pipelines.convergence_trace import Trace
-from pipelines.paths import COURSE
+from experiments.pipelines.convergence_trace import Trace
+from experiments.pipelines.paths import COURSE
 from visualization.render_trace import render_trace
 
 

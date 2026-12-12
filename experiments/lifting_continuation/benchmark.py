@@ -8,7 +8,7 @@ import numpy as np
 
 import problem
 from core.budget import Budget
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 from experiments.dimension_lifting.benchmark import (
     BUDGET_S,

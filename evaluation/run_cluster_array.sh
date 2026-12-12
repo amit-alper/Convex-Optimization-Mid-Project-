@@ -4,9 +4,9 @@
 #
 # Each array task gets its own CPUs (2: the course runner and the solver process) and, for its
 # instance, runs
-#   1. pipelines.benchmark on our solver, both baselines and their import-only controls, at 5 s and
+#   1. experiments.pipelines.benchmark on our solver, both baselines and their import-only controls, at 5 s and
 #      20 s, REPEATS times: evaluation/results/tables/resources-<tag>-<instance>-r<k>.csv
-#   2. pipelines.objective_vs_time --record-only: the traces of our solver and both baselines,
+#   2. experiments.pipelines.objective_vs_time --record-only: the traces of our solver and both baselines,
 #      into evaluation/results/objective-vs-time-<tag>/traces/
 # The final job starts once every task has ended (successfully or not) and
 #   3. scores all traces into objective-vs-time-{short,long}.csv (a missing trace is recorded then),
@@ -147,12 +147,12 @@ task)
 
     for repeat in $(seq 1 "$REPEATS"); do
         echo "== $INSTANCE, repeat $repeat/$REPEATS: official objective, time and memory"
-        "$PYTHON" -B -m pipelines.benchmark "${SOLVERS[@]}" --only "$INSTANCE" --run both \
+        "$PYTHON" -B -m experiments.pipelines.benchmark "${SOLVERS[@]}" --only "$INSTANCE" --run both \
             --output "$TABLES/resources-$TAG-$NAME-r$repeat.csv"
     done
     for run in short long; do
         echo "== $INSTANCE: trace, $run budget"
-        "$PYTHON" -B -m pipelines.objective_vs_time "${TRACED[@]}" --only "$INSTANCE" --run "$run" \
+        "$PYTHON" -B -m experiments.pipelines.objective_vs_time "${TRACED[@]}" --only "$INSTANCE" --run "$run" \
             --output "$TRACES" --record-only
     done
     ;;
@@ -172,7 +172,7 @@ final)
     # Score every trace (recording any a failed task left missing) and draw both kinds of figure.
     for run in short long; do
         echo "== objective against time, $run budget"
-        "$PYTHON" -B -m pipelines.objective_vs_time "${TRACED[@]}" --only "${LIST[@]}" --run "$run" \
+        "$PYTHON" -B -m experiments.pipelines.objective_vs_time "${TRACED[@]}" --only "${LIST[@]}" --run "$run" \
             --output "$TRACES"
     done
     echo "== loss curves"

@@ -29,7 +29,7 @@ from core.derivatives import Model
 from initialization import rubber_band
 from optimizers import dimension_lifting as dim
 from optimizers import height_recovery as recovery
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 lbfgsb = importlib.import_module("optimizers.lbfgsb")

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Everything the slides need for the submitted solver and the two course baselines:
 #
-# 1. Objective, wall time and peak memory, measured as in grading: pipelines.benchmark (the course
+# 1. Objective, wall time and peak memory, measured as in grading: experiments.pipelines.benchmark (the course
 #    runner: one fresh process per call, one CPU thread, peak memory sampled every 50 ms) on all
 #    12 public instances at 5 s and 20 s, REPEATS times. One CSV per repeat in
 #    evaluation/results/tables/resources-<tag>-r<k>.csv.
-# 2. Objective against time: pipelines.objective_vs_time records one trace per solver, instance
+# 2. Objective against time: experiments.pipelines.objective_vs_time records one trace per solver, instance
 #    and budget and writes evaluation/results/objective-vs-time-<tag>/objective-vs-time-<run>.csv
 #    (+ PNG/PDF). Traces run in-process, so their timing is diagnostic; part 1 has the official numbers.
 #
@@ -71,7 +71,7 @@ SOLVERS=(solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marq
 
 for repeat in $(seq 1 "$REPEATS"); do
     echo "== repeat $repeat/$REPEATS: official objective, time and memory"
-    "$PYTHON" -B -m pipelines.benchmark "${SOLVERS[@]}" --run both \
+    "$PYTHON" -B -m experiments.pipelines.benchmark "${SOLVERS[@]}" --run both \
         --output "$OUT/resources-$TAG-r$repeat.csv"
 done
 
@@ -80,7 +80,7 @@ done
 TRACES="evaluation/results/objective-vs-time-$TAG"
 for run in short long; do
     echo "== objective against time, $run budget"
-    "$PYTHON" -B -m pipelines.objective_vs_time solver.py solvers/baselines/mds_pgd.py \
+    "$PYTHON" -B -m experiments.pipelines.objective_vs_time solver.py solvers/baselines/mds_pgd.py \
         solvers/baselines/levenberg_marquardt.py --run "$run" --output "$TRACES"
 done
 

@@ -41,7 +41,7 @@ from initialization.hop_mds import hop_mds_start  # noqa: E402
 from initialization.rubber_band import spread_rubber_band_start  # noqa: E402
 from initialization.trust_aware import trust_aware_start  # noqa: E402
 from initialization.trusted_starts import trusted_mds_init  # noqa: E402
-from pipelines.synthetic import position_error  # noqa: E402
+from experiments.pipelines.synthetic import position_error  # noqa: E402
 from landmark_trusted_mds import landmark_trusted_mds  # noqa: E402  (this folder)
 
 BUDGET = 5.0

@@ -16,7 +16,7 @@ python -B experiments/01-graph-and-outliers/run.py --plot-only      # redraw fro
 connectivity, and how well do the two baselines fit?
 
 **Process.**
-1. `pipelines.graph_report` on all 12 public instances. It uses the measured distances only; no
+1. `experiments.pipelines.graph_report` on all 12 public instances. It uses the measured distances only; no
    solver runs. An edge is *flagged* when at least half of its triangles violate the triangle
    inequality.
 2. The same report with both baselines run through the course runner at 5 s, to compare their
@@ -71,7 +71,7 @@ python -B experiments/01-graph-and-outliers/run.py --only outlier_ensemble --plo
 | File | Made by |
 |---|---|
 | `tables/detectors.csv` | R, too-long share, category shares, and each detector's recall per instance |
-| `tables/outlier-report.md` | `pipelines.outlier_report`: the full per-detector report |
+| `tables/outlier-report.md` | `experiments.pipelines.outlier_report`: the full per-detector report |
 | `figures/edge-lengths.png` | histograms of measured lengths on A_1-D_1, colored by the ensemble's category, with R dashed |
 | `figures/too-long-recall.png` | recall on too-long edges per detector, B-D |
 

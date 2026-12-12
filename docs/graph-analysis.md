@@ -10,8 +10,8 @@ solvers, not to grade them.
 ## Reproduce
 
 ```sh
-.venv/bin/python -B -m pipelines.graph_report > results/graph-report.md
-.venv/bin/python -B -m pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
+.venv/bin/python -B -m experiments.pipelines.graph_report > results/graph-report.md
+.venv/bin/python -B -m experiments.pipelines.graph_report --solvers solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py --run short > results/graph-report-short.md
 .venv/bin/python -B -m unittest tests.test_graph -v
 ```
 

@@ -89,7 +89,7 @@ viewer_out="$out/viewers"
 mkdir -p "$out/traces" "$viewer_out"
 combined=gnc_v5_lbfgsb_combined_lifting
 record() {
-  run_trace_python -m pipelines.record_trace "$1.npz" "solvers/$2.py" --run "$3" --record-only \
+  run_trace_python -m experiments.pipelines.record_trace "$1.npz" "solvers/$2.py" --run "$3" --record-only \
     --output "$out/traces/$1-$2-$3.npz"
 }
 record D_1 "$combined" long

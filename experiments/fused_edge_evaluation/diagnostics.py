@@ -14,7 +14,7 @@ from experiments.optimization_performance.profile_solver import write_csv
 from optimizers import dimension_lifting as dim
 from optimizers import height_recovery as recovery
 from optimizers import lbfgsb as optimizer
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 from .fixed_work import INSTANCES, VARIANTS
 from .measure import EvaluationProbe

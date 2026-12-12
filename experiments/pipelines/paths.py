@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "course_package"
 RESULTS = ROOT / "results"
 SOLVERS = ROOT / "solvers"

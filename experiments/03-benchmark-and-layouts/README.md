@@ -16,7 +16,7 @@ python -B experiments/03-benchmark-and-layouts/run.py --plot-only      # redraw 
 layouts look like the region they should fill?
 
 **Process.**
-1. `pipelines.benchmark` with five solvers on all 12 public instances at 5 s and 20 s, through
+1. `experiments.pipelines.benchmark` with five solvers on all 12 public instances at 5 s and 20 s, through
    the course runner (separate process, one CPU thread). About 25 minutes.
 2. Layouts: the two baselines and `trusted_mds_lm` on A_1-D_1 at 20 s, through the same course
    runner, positions projected as graded. About 4 minutes.

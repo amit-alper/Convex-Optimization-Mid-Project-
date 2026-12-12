@@ -16,7 +16,7 @@ from core.weights import w_for_loss
 from optimizers import lbfgsb as lbfgsb_module
 from optimizers.bb_pgd import bb_pgd
 from optimizers.weighted_lm import LINEAR_SOLVERS, weighted_lm
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 class CountingModel(Model):

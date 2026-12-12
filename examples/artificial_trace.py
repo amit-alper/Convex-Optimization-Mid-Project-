@@ -4,8 +4,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from pipelines.convergence_trace import Trace
-from pipelines.paths import COURSE, RESULTS
+from experiments.pipelines.convergence_trace import Trace
+from experiments.pipelines.paths import COURSE, RESULTS
 
 
 def main():

@@ -53,7 +53,7 @@ Easiest: `git clone` the repository (the course package is included) and `pip in
 Without Git, copy these from the repository root, keeping the folder layout (about 2 MB):
 
 ```
-solver.py  requirements.txt  solvers/  course_package/  pipelines/  visualization/  evaluation/
+solver.py  requirements.txt  solvers/  course_package/  experiments/  visualization/  evaluation/
 ```
 
 `course_package/` holds the course runner and the 12 public instances. `visualization/` is imported by the
@@ -79,9 +79,9 @@ python -B evaluation/plot.py docs/benchmarks/final-4944b15/official.csv --out ev
 
 | File | Made by | Contents |
 | --- | --- | --- |
-| `tables/resources-<tag>-r<k>.csv` | `run_cluster.sh` → `pipelines.benchmark` | one row per call: objective, `runtime_s`, `peak_memory_mb`, status |
+| `tables/resources-<tag>-r<k>.csv` | `run_cluster.sh` → `experiments.pipelines.benchmark` | one row per call: objective, `runtime_s`, `peak_memory_mb`, status |
 | `tables/machine-<tag>.txt` | `run_cluster.sh` | host, CPU, Python, NumPy and SciPy versions, commit |
-| `objective-vs-time-<tag>/objective-vs-time-{short,long}.csv` | `run_cluster.sh` → `pipelines.objective_vs_time` | objective against elapsed time per solver and instance, with PNG/PDF plots and the recorded traces |
+| `objective-vs-time-<tag>/objective-vs-time-{short,long}.csv` | `run_cluster.sh` → `experiments.pipelines.objective_vs_time` | objective against elapsed time per solver and instance, with PNG/PDF plots and the recorded traces |
 | `objective-vs-time-<tag>/loss-curves/type-{A,B,C,D}.png` / `.pdf` | `loss_curves.py` | loss curves per instance type: one column per instance, one row per budget; best official objective so far against time for our solver and both baselines, with our lifting stages shaded and the loss (squared, or Huber with its δ) in the title |
 | `tables/summary.csv` | `plot.py` | time and memory per instance type, budget and solver: median, min, max |
 | `tables/per-instance.csv` | `plot.py` | objective, time and memory per instance, budget and solver (median over repeats), and the objective divided by the better baseline's |

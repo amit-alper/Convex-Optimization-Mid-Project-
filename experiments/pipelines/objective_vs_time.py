@@ -1,9 +1,9 @@
 """Objective against time for several solvers on the public instances: traces -> CSV -> plot.
 
-    python -B -m pipelines.objective_vs_time solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py \
+    python -B -m experiments.pipelines.objective_vs_time solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py \
         --run long --output results/final/objective-vs-time
 
-For every solver and instance it records a trace with pipelines.record_trace (one fresh process
+For every solver and instance it records a trace with experiments.pipelines.record_trace (one fresh process
 each, skipped when the trace already exists), then scores every snapshot with the official
 projection and objective. It writes:
 
@@ -12,7 +12,7 @@ projection and objective. It writes:
     OUTPUT/objective-vs-time-<run>.png / .pdf    one panel per instance, log objective against elapsed time
 
 Traces run in-process and recording costs some time, so they show the shape of each curve.
-Official objective, time and memory come from pipelines.benchmark (the course runner).
+Official objective, time and memory come from experiments.pipelines.benchmark (the course runner).
 Use --plot-only to redraw from an existing CSV, and --record-only to record traces without scoring
 them (parallel jobs that share one output folder record, and one final call scores).
 """
@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipelines.paths import COURSE, ROOT
+from experiments.pipelines.paths import COURSE, ROOT
 
 COLUMNS = ("solver", "instance", "run", "budget_s", "iteration", "elapsed_s", "objective", "stage")
 # Reference categorical palette, slots 1-3 in fixed order (dataviz skill); line styles are a second cue.
@@ -48,14 +48,14 @@ def record(solver, instance, run, path):
         print(f"keep  {path}")
         return
     print(f"record {path}", flush=True)
-    subprocess.run([sys.executable, "-B", "-m", "pipelines.record_trace", instance, str(solver),
+    subprocess.run([sys.executable, "-B", "-m", "experiments.pipelines.record_trace", instance, str(solver),
                     "--run", run, "--record-only", "--output", str(path)], cwd=ROOT, check=True)
 
 
 def score(solvers, instances, run, out):
     sys.path.insert(0, str(COURSE))
     import problem
-    from pipelines.convergence_trace import Trace
+    from experiments.pipelines.convergence_trace import Trace
 
     budget = json.loads((COURSE / "package.json").read_text(encoding="utf-8"))["runs"][run]
     rows = []

@@ -32,7 +32,7 @@ from experiments.common import (  # noqa: E402
 import numpy as np  # noqa: E402
 
 import problem  # noqa: E402
-from pipelines.synthetic import generate  # noqa: E402
+from experiments.pipelines.synthetic import generate  # noqa: E402
 
 SEEDS = (0, 1, 2)
 SIZES = {"A": (64, 5000), "B": (1500, 2500, 5000), "C": (1500, 2500, 5000), "D": (1500, 2500, 5000)}
@@ -87,7 +87,7 @@ def measure(instances):
 def plot(instances, figures):
     fig, axes = titled_figure(
         "07  Synthetic suite: true positions of one instance per family",
-        "Process: pipelines.synthetic.generate, seed 0. Dots: sensors at their true positions; black: anchors. "
+        "Process: experiments.pipelines.synthetic.generate, seed 0. Dots: sensors at their true positions; black: anchors. "
         "Wrong edges join true neighbors; only their measured distance is wrong, so they are not drawn.",
         ncols=4, nrows=2, size=(15, 9.4))
     for ax, name in zip(axes.ravel(), LAYOUTS):

@@ -14,7 +14,7 @@ _SOLVERS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "solvers")
 if _SOLVERS not in sys.path:
     sys.path.insert(0, _SOLVERS)
 
-from final.combined_solver import solve  # noqa: E402  (solve also records traces)
+from final.combined_solver import solve
 
 
 def solver(param, max_time):

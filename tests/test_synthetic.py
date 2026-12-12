@@ -1,4 +1,4 @@
-"""Check the synthetic instance generator in pipelines/synthetic.py."""
+"""Check the synthetic instance generator in experiments/pipelines/synthetic.py."""
 
 import sys
 import tempfile
@@ -9,8 +9,8 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-from pipelines.paths import COURSE
-from pipelines.synthetic import (
+from experiments.pipelines.paths import COURSE
+from experiments.pipelines.synthetic import (
     DELTA_PER_R, FAMILIES, generate, mirror_across_anchor_line, place_holes, position_error, to_instance, twin,
     u_region,
 )

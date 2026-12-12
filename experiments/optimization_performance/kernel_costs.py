@@ -13,7 +13,7 @@ import problem
 from core.derivatives import Model
 from optimizers.dimension_lifting import LiftedObjective
 from optimizers.height_recovery import PlanarModel
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 from .profile_solver import write_csv
 

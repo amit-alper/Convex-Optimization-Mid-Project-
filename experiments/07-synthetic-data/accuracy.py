@@ -39,7 +39,7 @@ from scipy.stats import spearmanr  # noqa: E402
 
 import problem  # noqa: E402
 from graph.structure import anchor_hops  # noqa: E402
-from pipelines.synthetic import mirror_across_anchor_line, position_error  # noqa: E402
+from experiments.pipelines.synthetic import mirror_across_anchor_line, position_error  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("suite", Path(__file__).with_name("suite.py"))
 suite = importlib.util.module_from_spec(_spec)
@@ -69,7 +69,7 @@ def instance_path(name):
     (same seed: only the noise scale differs). Twins are generated on first use."""
     path = instances_dir() / f"{name}.npz"
     if not path.exists():
-        from pipelines.synthetic import generate
+        from experiments.pipelines.synthetic import generate
         config, family, n, seed = suite.config_of(name)
         path.parent.mkdir(parents=True, exist_ok=True)
         generate(family, n, seed, noise_kind=NOISE["kind"]).save(path)

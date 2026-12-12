@@ -94,7 +94,7 @@ def initialize(param, max_time):
 
 
 def run(param, max_time, *, record=None, verbose=False):
-    """Returns (x, budget); budget.log lists every offered point (pipelines/inspect_run.py)."""
+    """Returns (x, budget); budget.log lists every offered point (experiments/pipelines/inspect_run.py)."""
     return run_recipe(param, max_time, recipe, verbose=verbose, record=record)
 
 

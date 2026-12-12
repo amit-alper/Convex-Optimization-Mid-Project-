@@ -8,7 +8,7 @@ import numpy as np
 
 import final.gnc_pipeline as gnc_v5
 import problem
-from pipelines.paths import COURSE
+from experiments.pipelines.paths import COURSE
 
 
 def main():

@@ -32,7 +32,7 @@ from final.lbfgsb_polish import run as run_lbfgsb  # noqa: E402
 from final.lifting import finish_lifting  # noqa: E402
 from optimizers.dimension_lifting import prepare_lift  # noqa: E402
 from optimizers.height_recovery import FINAL_RESERVE_S  # noqa: E402
-from pipelines.synthetic import position_error  # noqa: E402
+from experiments.pipelines.synthetic import position_error  # noqa: E402
 
 STAGES = ("init", "warmup", "gnc", "polish", "lift")
 
