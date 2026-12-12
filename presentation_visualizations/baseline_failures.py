@@ -1,7 +1,7 @@
 """Presentation figures for the typical failure of each course baseline, one PNG per state.
 
 baseline-mds-u-shape/       MDS + PGD on C_1 (a U around a hole)
-  1-good-layout.png         the team solver's layout: the U the data describe
+  1-good-layout.png         the final solver's layout: the U the data describe
   2-shortest-path.png       across the hole, the shortest path runs around the U and is much
                             longer than the straight line between its two ends
   3-mds-start.png           MDS-MAP uses that path length as the straight distance, so it pushes
@@ -12,6 +12,7 @@ baseline-lm-local-minimum/  LM from the random x0 on A_1
   1-random-start.png        almost every distance is violated
   2-lm.png                  LM stops in a fold (a local minimum): many distances stay violated
   3-mds-pgd.png             the same data with a better start: every distance fits
+  4-final.png               the final solver on the same data
 
 Each solver runs through the course runner (separate process, official budget), as in
 visualization/visualize.py. Results are cached in results/presentation-cache/, so a second run
@@ -49,7 +50,7 @@ from initialization.mds import mds_map  # noqa: E402
 CACHE = RESULTS / "presentation-cache"
 MDS_PGD = SOLVERS / "mds_pgd.py"
 LM = SOLVERS / "levenberg_marquardt.py"
-REFERENCE = SOLVERS / "gnc_v5_lbfgsb_combined_lifting.py"   # the team's reviewed solver
+REFERENCE = SOLVERS / "gnc_v5_lbfgsb_combined_lifting.py"   # the final solver
 PATH_COLOR = "#7b3fa0"
 ARMS = colormaps["coolwarm"]
 # A_1 has no wrong distances: its good layout fits every edge to within 0.005, so a fold's
@@ -188,7 +189,7 @@ def mds_u_shape_figures(budget, rerun):
     # Color every sensor by its x in the reference layout: left arm blue, right arm red.
     colors = ARMS(reference[param.free, 0])
 
-    figure, axis = panel("Team solver")
+    figure, axis = panel("Final solver")
     draw_nodes(axis, param, reference, colors)
     note(axis, f"objective {reference_value:.2e}")
     save(figure, folder, "1-good-layout.png", [ARM_HANDLE, ANCHOR_HANDLE])
@@ -210,7 +211,7 @@ def mds_u_shape_figures(budget, rerun):
     worse = 100 * (pgd_value / reference_value - 1)
     figure, axis = panel("MDS + PGD")
     draw_nodes(axis, param, pgd, colors)
-    note(axis, f"{worse:+.0f}% vs team solver", color=BAD_COLOR)
+    note(axis, f"{worse:+.0f}% vs final solver", color=BAD_COLOR)
     save(figure, folder, "4-mds-pgd.png", [ARM_HANDLE, ANCHOR_HANDLE])
 
     # The other baseline on the same network, for comparison.
@@ -218,9 +219,9 @@ def mds_u_shape_figures(budget, rerun):
     worse = 100 * (lm_value / reference_value - 1)
     figure, axis = panel("LM")
     draw_nodes(axis, param, lm, colors)
-    note(axis, f"{worse:+.0f}% vs team solver", color=BAD_COLOR)
+    note(axis, f"{worse:+.0f}% vs final solver", color=BAD_COLOR)
     save(figure, folder, "5-lm.png", [ARM_HANDLE, ANCHOR_HANDLE])
-    print(f"C_1 objectives: team {reference_value:.4e}, MDS + PGD {pgd_value:.4e}, LM {lm_value:.4e}")
+    print(f"C_1 objectives: final {reference_value:.4e}, MDS + PGD {pgd_value:.4e}, LM {lm_value:.4e}")
     print(f"C_1 tips: straight {straight:.3f}, path {path_length:.3f}, "
           f"MDS {in_mds:.3f}, MDS + PGD {in_pgd:.3f}")
 
@@ -232,6 +233,7 @@ def lm_local_minimum_figures(budget, rerun):
     start = problem.project(param.x0, param)
     lm, lm_value = solve(param, instance, LM, budget, rerun)
     good, good_value = solve(param, instance, MDS_PGD, budget, rerun)
+    final, final_value = solve(param, instance, REFERENCE, budget, rerun)
 
     m = len(param.edges)
     states = (
@@ -239,6 +241,7 @@ def lm_local_minimum_figures(budget, rerun):
         ("2-lm.png", lm, lm_value,
          "LM: stuck in a fold"),
         ("3-mds-pgd.png", good, good_value, "MDS + PGD"),
+        ("4-final.png", final, final_value, "Final solver"),
     )
     for name, x, objective, title in states:
         figure, axis = panel(title, width=6.8, left=0.35)
