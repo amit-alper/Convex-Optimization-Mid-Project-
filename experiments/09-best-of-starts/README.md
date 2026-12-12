@@ -9,8 +9,8 @@ lifting once from it.
 side and keeping the better result would split the 20 s between two complete solvers. Splitting
 lost every time it was tried: three 5 s runs lost to one 20 s run (5 better / 1 tie / 12 worse, scratch run of
 2026-12-05), and experiment 05 found that more lifting time beats more starts. GNC + lifting also beat
-`trusted_mds_lm` alone on C_1 at 20 s (`docs/integration-plan.md`). This arm pays only for one
-extra start and warm-up. This was step 4 of `docs/team-integration.md`, never run until now.
+`trusted_mds_lm` alone on C_1 at 20 s (`docs/archive/integration-plan.md`). This arm pays only for one
+extra start and warm-up. This was step 4 of `docs/archive/team-integration.md`, never run until now.
 
 **Setup.** Branch `experiments/best-of-starts`, started from `experiments/start-ideas` at `6cce4c5`
 (it carries experiments 05-08). Control: the reviewed solver

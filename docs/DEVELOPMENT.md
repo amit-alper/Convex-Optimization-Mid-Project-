@@ -1,6 +1,6 @@
 # Development guide
 
-Use `main` to run the reviewed combined solver. The shared development base is `feature/team-integration`. Every teammate creates a task-specific `experiments/<experiment-name>` branch directly from its latest remote tip. The tagged research index includes the source revisions, numerical results and reproduction instructions for past experiments. [Project landing page](../README.md) · [Team research index](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/blob/feature/team-integration/docs/research/team-integration.md)
+Use `main` to run the reviewed combined solver. The shared development base is `feature/team-integration`. Every teammate creates a task-specific `experiments/<experiment-name>` branch directly from its latest remote tip. The tagged research index includes the source revisions, numerical results and reproduction instructions for past experiments. [Project landing page](../README.md) · [Team research index](research/team-integration.md)
 
 [Setup](#environment-and-course-smoke-test) · [Experiment branches](#start-an-experiment) · [Benchmarks](#run-and-compare-solvers) · [Figures](#visualize-a-public-instance) · [Trace viewers](#record-and-animate-an-optimization-trace) · [Tests and review](#test-and-submit-a-pull-request)
 
@@ -36,7 +36,7 @@ Expect a row for `B_1.npz` with status `ok` and a finite objective. In either sh
 
 ## Start an experiment
 
-Choose an unused experiment name. From a clean checkout, the following creates a branch at the shared base and records its starting revision. The application, graph-analysis tools and experimental controls available on that branch are described in the [team research guide](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/blob/feature/team-integration/docs/research/team-integration.md#start-independent-work).
+Choose an unused experiment name. From a clean checkout, the following creates a branch at the shared base and records its starting revision. The application, graph-analysis tools and experimental controls available on that branch are described in the [team research guide](research/team-integration.md).
 
 ```sh
 git fetch origin
@@ -56,31 +56,54 @@ Copy the runnable initialization-and-PGD template to start the examples below. U
 ## Repository layout
 
 ```
+solver.py                      final submission entry point: imports solver from solvers/gnc_v5_lbfgsb_combined_lifting.py
 solvers/                       solver files: each defines solver(param, max_time)
-  gnc_v5_lbfgsb_combined_lifting.py   reviewed combined solver used by the course runner
   solver.py                    supplied-start control (returns a copy of x0)
   pgd.py                       PGD from x0
   mds_pgd.py                   baseline 1: MDS-MAP start + PGD
   levenberg_marquardt.py       baseline 2: Levenberg–Marquardt from x0
-  gnc_v5.py                    robust start + LM warm-up + GNC + polish (Adi's original solver)
+  gnc_v5.py                    robust start + LM warm-up + GNC + polish (Adi's solver, see "gnc_v5" below)
+  gnc_v5_lbfgsb_combined_lifting.py  reviewed solver with short and repeated lifting policies
   example_initialized_pgd.py   template: an initializer and an optimizer under one budget
-  optimizers/                  algorithms, one file per method: run_<method>(param, max_time, *, x0=None, record=None)
+  trust_recycle.py             trusted MDS + trust-weighted recycled LM + official LM polish
+  trusted_mds_lm.py            ablation: trusted MDS + official LM (no weighted cycles)
+  mds_lm.py                    ablation: baseline MDS + official LM (no trust anywhere)
+  optimizers/                  standalone methods and steps used in solver recipes
     pgd.py                     run_pgd: projected gradient descent with Armijo backtracking
     levenberg_marquardt.py     run_lm: damped Gauss-Newton with Huber IRLS weights
     weighted_lm.py             LM with any IRLS weight rule, sparse LU or preconditioned CG steps
+    edge_weighted_lm.py        standalone edge-weighted LM and a local solver adapter for research controls
     gnc.py                     graduated non-convexity (Geman–McClure) around weighted_lm
     bb_pgd.py                  projected gradient with Barzilai–Borwein steps
-  initialization/              starting points, one file per family; each takes param and returns a projected array
+  initialization/              standalone starts and starts for budget-based solver recipes
     baseline_initialization.py from_x0, random_start, collapsed_start, mds_start
     mds.py                     MDS-MAP steps behind mds_start
     hop_mds.py                 MDS-MAP on hop counts, with landmarks
     rubber_band.py             anchored harmonic embedding, then spread
+    trusted_mds.py             trusted_mds_start: MDS with shortest paths over lengths d / w
+    trusted_starts.py          trusted start adapters and candidate selection for recipe experiments
   core/
     derivatives.py             Model: residuals, gradient, sparse Jacobian, Huber weights
     weights.py                 IRLS weight rules (squared, Huber, Geman–McClure)
     budget.py                  Budget: internal deadline, best projected point so far, sub-budgets
     pipeline.py                run a start and a list of steps under one Budget
     features.py                anchor_spread (collinear anchors), anchor_detour (holes)
+    weighted.py                WeightedModel: Model with a fixed weight per edge
+    trust.py                   edge scoring, masks and weight rules for trust experiments
+    budget_lite.py             compatibility budget used by standalone trust and recipe tests
+  refinement/
+    recycle.py                 trust-weighted recycling schedule ending in an official polish
+    prune.py                   pruning schedule for the refinement ablations
+    steps.py                   optional trust-weighted recipe steps
+  graph/                       truth-free analysis of the measurement graph (no positions needed)
+    structure.py               triangles, components, hops to anchors, trilateration rounds
+    triangles.py               triangle-inequality slack and violated-triangle fraction per edge
+    agreement.py               displacement between solutions, residual outliers, per-edge losses
+  outliers/                    ensemble outlier score per edge (see docs/outlier-ensemble.md)
+    registry.py                DETECTORS and DEFAULT_WEIGHTS: the one place to add a detector
+    ensemble.py                score_edges -> combined score, categories, weights
+    context.py                 EdgeContext: instance, cached triangles, optional positions
+    *_detectors.py             triangle, length, and residual detectors
 pipelines/                     command-line tools that run and analyze solver files
   benchmark.py                 compare solver files on the public instances (CSV)
   record_trace.py              record a solver's convergence trace (NPZ) and render its HTML viewer
@@ -89,15 +112,19 @@ pipelines/                     command-line tools that run and analyze solver fi
   inspect_run.py               per-step objectives and residual histogram of a budget-based solver
   convergence_trace.py         the shared Trace format
   paths.py                     repository locations (ROOT, COURSE, RESULTS, SOLVERS)
+  graph_report.py              Markdown report of graph properties, optionally against solver results
+  outlier_report.py            Markdown report of each outlier detector and the ensemble
+  synthetic.py                 synthetic instances in the course format, with true positions (experiments/07)
 visualization/
   visualize.py                 static PNG of an instance and solver results
   render_trace.py              redraw a saved trace as an HTML viewer or GIF
   trace_viewer.html            viewer template
   trajectory_viewer.html       elapsed-time comparison and 3D playback template
 examples/                      artificial_trace.py and pgd_trace.py demonstrations
-tests/                         unittest suite
+experiments/                   numbered graph and trust studies, lifting and solver experiments
+tests/                         Python unittest suite and JavaScript trajectory viewer tests
 course_package/                supplied runner, official objective, projection, and public instances (use as supplied)
-results/                       outputs (ignored by Git)
+results/                       local outputs and tracked results/NN-name/ experiment archives
 ```
 
 Run every command from the repository root. Tools in `pipelines/`, `visualization/`, and `examples/` run as modules, for example `python -B -m pipelines.benchmark`. Solver files are passed as paths such as `solvers/pgd.py`.
@@ -111,6 +138,8 @@ The course runner makes the supplied course package and the solver file's own fo
 | A new optimization algorithm | `solvers/optimizers/<method>.py` | `run_<method>(param, max_time, *, x0=None, record=None)` |
 | A new starting point | `solvers/initialization/<family>.py` | a function that takes `param` and returns a projected `(param.n, param.q)` array |
 | Math shared by several optimizers | `solvers/core/` | helpers such as `Model` |
+| Analysis of the measurement graph | `solvers/graph/` | functions of `n`, `edges`, `dist` and anchors |
+| An outlier detector | `solvers/outliers/<family>_detectors.py`, listed in `registry.py` | `detector(ctx)` returning one score per edge in [0, 1] or nan |
 | A runnable method to benchmark or submit | `solvers/<name>.py` | `solver(param, max_time)`, plus `solve(param, max_time, *, record=None)` for traces |
 
 Keep the files in `solvers/` short. An entry point can choose an initializer and an optimizer and split the time budget, as `solvers/mds_pgd.py` and `solvers/example_initialized_pgd.py` do. Put the algorithm in `optimizers/` so other solver files can reuse it. Add tests in `tests/`. A test puts `SOLVERS` from `pipelines/paths.py` on `sys.path` before importing solver modules, as `tests/test_pgd.py` does.
@@ -364,6 +393,41 @@ foreach ($instance in 'A_1', 'B_1', 'C_1', 'D_1') {
 }
 ```
 
+## Measurement-graph report
+
+The public instances contain no true positions, so solvers are judged only by the official objective against the two baselines. `pipelines/graph_report.py` adds truth-free context: connectivity, hops to the anchors, trilateration chains, and triangle-inequality violations of the measured distances. An edge is *flagged* when at least half of its triangles are violated. With `--solvers`, it runs each solver through the course runner and reports which edges each solution leaves as outliers and where pairs of solutions disagree. Findings for milestone 1 are in [docs/graph-analysis.md](graph-analysis.md).
+
+```sh
+.venv/bin/python -B -m pipelines.graph_report > results/graph-report.md
+.venv/bin/python -B -m pipelines.graph_report --solvers solvers/mds_pgd.py solvers/levenberg_marquardt.py --run short > results/graph-report-short.md
+.venv/bin/python -B -m unittest tests.test_graph -v
+```
+
+Use `--only A_1.npz D_1.npz` to restrict instances, `--tolerance 0.03` to ignore relative triangle violations up to 3%, and `--flag 0.75` to change the flagging threshold. In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`. Solver files can import the analysis with `from graph.triangles import triangle_scores`.
+
+## Outlier ensemble
+
+`solvers/outliers/` scores every measured edge with several detectors and combines them into one score in [0, 1] (1 = likely wrong), a category (trusted, uncertain, suspect), and a weight for a weighted solve. How it works, how to add a detector, and the current findings are in [docs/outlier-ensemble.md](outlier-ensemble.md).
+
+```sh
+.venv/bin/python -B -m pipelines.outlier_report > results/outlier-report.md
+.venv/bin/python -B -m pipelines.outlier_report --only B_1.npz D_1.npz --solver solvers/mds_pgd.py > results/outlier-report-mds.md
+.venv/bin/python -B -m unittest tests.test_outliers -v
+```
+
+`--detectors` picks a subset, `--method max` takes the most suspicious vote instead of the weighted mean, and `--solver` supplies positions for the detectors that need them. In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`.
+
+## Trust-weighted recycling
+
+`solvers/trust_recycle.py` turns the outlier-ensemble scores into edge weights, starts from MDS whose shortest paths route around suspect edges, alternates weighted LM with re-scoring (recycling, after AlphaFold 2), polishes with LM on the official objective, and returns the stage with the lowest official objective. `trusted_mds_lm.py` and `mds_lm.py` are ablations. Method, ablation, and benchmark results are in [docs/trust-recycle.md](trust-recycle.md).
+
+```sh
+.venv/bin/python -B -m pipelines.benchmark solvers/mds_pgd.py solvers/levenberg_marquardt.py solvers/mds_lm.py solvers/trusted_mds_lm.py solvers/trust_recycle.py --run both --output results/milestone2-benchmark.csv
+.venv/bin/python -B -m unittest tests.test_trust_recycle -v
+```
+
+In PowerShell, start the same commands with `.\.venv\Scripts\python.exe`.
+
 ## Test and submit a pull request
 
 With the pinned requirements installed, run the automated checks on Linux, macOS, or WSL.
@@ -386,4 +450,4 @@ git commit -m "Add my localization solver"
 git push -u origin experiments/my-algorithm
 ```
 
-Open the pull request link printed by `git push`. If there is no link, open the repository on GitHub and choose **Pull requests** and then **New pull request**. Set the base branch to `feature/team-integration` and the compare branch to `experiments/my-algorithm`. Include the exact benchmark command, the results you observed, and any failed trials, then choose **Create pull request**. Ask another teammate to reproduce the checks and review the change. Merging requires explicit human approval. Reviewed releases reach `main` through a separate pull request. [Team workflow](../AGENTS.md)
+Open the pull request link printed by `git push`. If there is no link, open the repository on GitHub and choose **Pull requests** and then **New pull request**. Set the base branch to `feature/team-integration` and the compare branch to `experiments/my-algorithm`. Include the exact benchmark command, the results you observed, and any failed trials, then choose **Create pull request**. Ask another teammate to reproduce the checks and review the change. Merging requires explicit human approval. Reviewed releases reach `main` through a separate pull request. [Team workflow (archived)](archive/AGENTS.md)

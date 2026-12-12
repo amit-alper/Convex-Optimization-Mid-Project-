@@ -18,7 +18,7 @@ Each annotated tag identifies a permanent snapshot with the implementation, test
 | Trust-guided lifting | `research/trust-guided-lifting` | `c2b8f39` | [Fixed-work direction screen][guided-screen] · [Matched candidate-count lifting benchmark][guided] |
 | Trust and height continuation | `research/trust-height-continuation-fixed-work` | `037a8d4` | [Six matched fixed-work trials and the prepared equal-time plan][height] |
 
-The shared development base also carries the [numbered teammate studies](../../experiments/README.md), the [original integration plan](../integration-plan.md), and the [reviewed solver benchmark](../benchmarks/final-4944b15/REPORT.md).
+The shared development base also carries the [numbered teammate studies](../../experiments/README.md), the [original integration plan (archived)](../archive/integration-plan.md), and the [reviewed solver benchmark](../benchmarks/final-4944b15/REPORT.md).
 
 ## Reproduce a past experiment
 
@@ -35,21 +35,7 @@ python3.12 -m venv .venv
 
 Start with the saved CSV and JSON results and the report's analysis commands. Follow the report's CPU, dependency, and work-limit settings when rerunning a trial. Record the checkout commit, seed, protocol, elapsed time, and feasibility, and use a fresh output path for every run.
 
-The 72 large warmup NPZ frame archives are backed up locally in Liam's `/home/liam0/opt-team-integration/results/team-research-backup/`. Their per-file and tar SHA-256 checksums, JSON frame metadata, and numerical results are in the warmup tag. Exact coordinate replay from the saved arrays requires the local tar files. [Geometry inventory and restore commands][warmup-geometry]
-
-## Start independent work
-
-Every teammate creates one branch per experiment, named `experiments/<experiment-name>`. Start from the latest remote integration commit. For example, choose an unused experiment name and run the following from an existing clone.
-
-```sh
-git fetch origin
-git switch --no-track -c experiments/outlier-detector origin/feature/team-integration
-git rev-parse HEAD
-# Commit the experiment code, tests, and reproduction notes here.
-git push -u origin experiments/outlier-detector
-```
-
-Record the starting commit and the control solver in the experiment report. Target `feature/team-integration` for the experiment PR. Ask a teammate to reproduce the checks and review the change before seeking merge approval. Promote reviewed releases to `main` through a separate PR. [Project workflow](../../AGENTS.md)
+The 72 large warmup NPZ frame archives are kept in a team backup outside the repository. Their per-file and tar SHA-256 checksums, JSON frame metadata, and numerical results are in the warmup tag. Exact coordinate replay from the saved arrays requires the local tar files. [Geometry inventory and restore commands][warmup-geometry]
 
 For historical replays, `research/team-integration-checkpoint` identifies the original shared checkpoint. Older copies of the integration proposal refer to the localization solver by its former branch name. Use the tag `archive/localization-solver-9e97beb` to check out that exact baseline. [Archived localization solver](https://github.com/amit-alper/Convex-Optimization-Mid-Project-/tree/9e97beb)
 

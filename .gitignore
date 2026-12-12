@@ -8,3 +8,9 @@ __pycache__/
 /results/07-synthetic-data/positions/
 /results/07-synthetic-data/instances-additive/
 /results/07-synthetic-data/positions-additive/
+
+# Local only: IDE settings, course handouts and reference papers
+/.idea/
+/papers/
+/Project_handout.pdf
+/project handout full.pdf
