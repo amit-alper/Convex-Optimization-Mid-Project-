@@ -17,10 +17,35 @@ REPEATS=5 PYTHON=python3 bash evaluation/run_cluster.sh
 Then, anywhere with the CSVs:
 
 ```sh
-python -B evaluation/plot.py
+python -B evaluation/plot.py           # time and memory
+python -B evaluation/loss_curves.py    # loss curves, from the newest objective-vs-time-* folder
 ```
 
-About 65 minutes for 3 repeats. The SLURM header asks for 2 CPUs (runner and solver process), 4 GB and 3 hours.
+About 65 minutes for 3 repeats. For a faster run, `run_cluster_array.sh` splits the same work into a SLURM job array
+(one task per instance, 2 CPUs each) and a final job that scores the traces and draws the loss curves and the
+time and memory figure; with free nodes it takes about 10 minutes:
+
+```sh
+bash evaluation/run_cluster_array.sh             # on the login node: submits the array and the final job
+DRY_RUN=1 bash evaluation/run_cluster_array.sh   # print the sbatch commands only
+```
+
+Its tables are `tables/resources-array-<date>-<instance>-r<k>.csv`, its traces and loss curves are in
+`objective-vs-time-array-<date>/`, its time and memory summary is in `summary-array-<date>/` and its logs are in
+`logs/`. Tasks may share a node (separate cores, shared cache and memory bandwidth), so timings are a little
+noisier than in the sequential run; `EXCLUSIVE=1` gives each task a whole node.
+
+For the most uniform measurements, `ONE_NODE=1` runs everything as one job on one node of one hardware type
+(`CONSTRAINT`, default `wadi`): one reserved physical core per instance, each worker pinned with `taskset` and
+spread over the node's L3 caches and sockets (`core_layout.py`). `SPREAD=2` reserves two cores per worker so the
+workers can sit farther apart, and `EXCLUSIVE=1` takes the whole node. With `COMPARE_WITH=<tag>` the job ends by
+comparing its medians with an earlier run (`compare_runs.py`), to check that running in parallel did not change
+the measurements:
+
+```sh
+ONE_NODE=1 SPREAD=2 REPEATS=5 COMPARE_WITH=<sequential tag> bash evaluation/run_cluster_array.sh
+python -B evaluation/compare_runs.py <sequential tag> <parallel tag>    # or compare any two runs by hand
+``` The SLURM header asks for 2 CPUs (runner and solver process), 4 GB and 3 hours.
 
 ### What the remote machine needs
 
@@ -57,9 +82,37 @@ python -B evaluation/plot.py docs/benchmarks/final-4944b15/official.csv --out ev
 | `tables/resources-<tag>-r<k>.csv` | `run_cluster.sh` → `pipelines.benchmark` | one row per call: objective, `runtime_s`, `peak_memory_mb`, status |
 | `tables/machine-<tag>.txt` | `run_cluster.sh` | host, CPU, Python, NumPy and SciPy versions, commit |
 | `objective-vs-time-<tag>/objective-vs-time-{short,long}.csv` | `run_cluster.sh` → `pipelines.objective_vs_time` | objective against elapsed time per solver and instance, with PNG/PDF plots and the recorded traces |
+| `objective-vs-time-<tag>/loss-curves/type-{A,B,C,D}.png` / `.pdf` | `loss_curves.py` | loss curves per instance type: one column per instance, one row per budget; best official objective so far against time for our solver and both baselines, with our lifting stages shaded and the loss (squared, or Huber with its δ) in the title |
 | `tables/summary.csv` | `plot.py` | time and memory per instance type, budget and solver: median, min, max |
 | `tables/per-instance.csv` | `plot.py` | objective, time and memory per instance, budget and solver (median over repeats), and the objective divided by the better baseline's |
 | `figures/time-memory.png` / `.pdf` | `plot.py` | wall time and solving memory per instance type A–D, our solver against both baselines |
 
 The objective-against-time traces run in-process and copy snapshots while solving, so their timing is
 diagnostic; the resources CSVs hold the official objective, time and memory.
+
+## Loss curves
+
+`loss_curves.py` reads the objective-against-time CSVs and traces from part 2 and draws one figure per
+instance type. Each curve is the official objective of the best point found so far (what the solver
+would return), on a log scale; the dot is the returned point. Every curve starts at t = 0 from the supplied
+starting point `x0`, which every solver holds before it computes anything, and drops at the solver's first own
+point: the gap before it is the time the solver spends building its starting layout (MDS-MAP takes longest). The y-range runs from just below the best
+returned value to 20 times the worst one, so the gaps between the returned values are readable and
+earlier, higher values enter from the top. The grey band covers the time our solver spends in its
+lifting attempts (3D lift, height reductions, planar recovery); an attempt skipped for lack of time
+draws no band. A thin bottom row shows the memory each solver uses for solving on each instance: its peak
+minus that of its import-only control; the bar is the median over both budgets and all repeats and the error bar
+spans their minimum to maximum (about 2 MB). The returned objective varies far less between runs (typically
+0.015%, at most 1.4%), below a pixel on the log axes, so the curves carry no error bars. Memory comes from the same run's
+`tables/resources-<tag>-*.csv` (`--memory TAG` takes it from another run). The import footprint (Python, NumPy,
+SciPy and the solver's code) is listed in the row's heading: it differs between solvers (our solver imports more
+of our code), so peak memory alone would rank them by their imports. Without import-only controls the row shows
+peak memory, and without benchmark CSVs it is left out.
+
+```sh
+python -B evaluation/loss_curves.py evaluation/results/objective-vs-time-<tag>
+python -B evaluation/loss_curves.py DIR --record --only B_1.npz --run short   # record missing traces first
+```
+
+Record traces on a quiet machine or through `run_cluster.sh`: on a loaded machine the solvers'
+internal deadlines cut stages short (for example, the 20 s lift is skipped when less than 2 s remain).

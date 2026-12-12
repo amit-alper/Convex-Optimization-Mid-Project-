@@ -9,6 +9,9 @@
 #    and budget and writes evaluation/results/objective-vs-time-<tag>/objective-vs-time-<run>.csv
 #    (+ PNG/PDF). Traces run in-process, so their timing is diagnostic; part 1 has the official numbers.
 #
+# 3. Loss curves: loss_curves.py draws the curves of part 2, one figure per instance type, in
+#    evaluation/results/objective-vs-time-<tag>/loss-curves/.
+#
 # Afterwards, plot.py writes summary.csv and per-instance.csv and the time/memory figure.
 #
 # Run from the repository root, either directly or through SLURM:
@@ -53,7 +56,8 @@ TAG="$(hostname -s)-${SLURM_JOB_ID:-local}-$(date +%Y%m%d-%H%M%S)"
     echo "python: $("$PYTHON" --version 2>&1)"
     "$PYTHON" -c "import numpy, scipy; print('numpy:', numpy.__version__); print('scipy:', scipy.__version__)"
     echo "git: $(git rev-parse HEAD 2>/dev/null || echo unknown)"
-    echo "cpus allowed: $(nproc)"
+    # nproc would follow OMP_NUM_THREADS=1; the kernel's list is the real set.
+    echo "cpus allowed: $(awk '/^Cpus_allowed_list/ {print $2}' /proc/self/status)"
     lscpu 2>/dev/null | grep -E "Model name|^CPU\(s\)|MHz" || true
 } > "$OUT/machine-$TAG.txt"
 
@@ -80,5 +84,10 @@ for run in short long; do
         solvers/baselines/levenberg_marquardt.py --run "$run" --output "$TRACES"
 done
 
+# Loss curves from those traces: one figure per instance type in $TRACES/loss-curves/.
+echo "== loss curves"
+"$PYTHON" -B evaluation/loss_curves.py "$TRACES"
+
 echo "Done. Summarize and plot time and memory with:"
 echo "    $PYTHON -B evaluation/plot.py"
+echo "Loss curves: $TRACES/loss-curves/type-{A,B,C,D}.png"

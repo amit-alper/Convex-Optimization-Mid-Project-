@@ -13,7 +13,8 @@ projection and objective. It writes:
 
 Traces run in-process and recording costs some time, so they show the shape of each curve.
 Official objective, time and memory come from pipelines.benchmark (the course runner).
-Use --plot-only to redraw from an existing CSV.
+Use --plot-only to redraw from an existing CSV, and --record-only to record traces without scoring
+them (parallel jobs that share one output folder record, and one final call scores).
 """
 
 import argparse
@@ -130,6 +131,8 @@ def main():
     parser.add_argument("--run", choices=("short", "long"), default="long")
     parser.add_argument("--output", type=Path, required=True, help="output folder")
     parser.add_argument("--plot-only", action="store_true", help="redraw from the existing CSV")
+    parser.add_argument("--record-only", action="store_true",
+                        help="record missing traces only; write no CSV or plot")
     args = parser.parse_args()
 
     out = args.output
@@ -145,6 +148,8 @@ def main():
     for instance in instances:
         for solver in args.solvers:
             record(solver, instance, args.run, trace_path(out, solver, instance, args.run))
+    if args.record_only:
+        return
     rows = score(args.solvers, instances, args.run, out)
     write_csv(rows, csv_path)
     print(f"wrote {csv_path} ({len(rows)} rows)")
