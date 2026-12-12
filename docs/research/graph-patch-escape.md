@@ -61,7 +61,7 @@ Before benchmarking, the boundary scorer matched full objective differences to w
 From the repository root with the project's `.venv` and requirements installed:
 
 ```bash
-source experiments/lbfgsb_polish/environment.sh
+source experiments/polish/lbfgsb_polish/environment.sh
 output=results/patch-escape-repeat
 run_python -m unittest discover -s tests -p test_patch_escape.py -v
 run_python -m experiments.patch_escape.capture_incumbents "$output/incumbents"

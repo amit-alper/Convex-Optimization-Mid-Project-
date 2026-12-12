@@ -16,7 +16,7 @@ import problem
 from core import budget as clock_budget
 from core.budget import Budget
 from core.derivatives import Model
-from experiments.repeated_lifting import benchmark
+from experiments.lifting.repeated_lifting import benchmark
 from optimizers import dimension_lifting as lift
 
 

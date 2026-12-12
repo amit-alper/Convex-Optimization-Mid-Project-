@@ -14,7 +14,7 @@ sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
 from core.budget import Budget
-from experiments.lifting_continuation import recovery as trial
+from experiments.lifting.lifting_continuation import recovery as trial
 from optimizers import dimension_lifting as lift, height_recovery as recovery
 from optimizers.dimension_lifting import at_height, optimize_lifted
 

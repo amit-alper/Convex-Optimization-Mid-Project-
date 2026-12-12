@@ -12,7 +12,7 @@ sys.path.insert(0, str(COURSE))
 sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
-from experiments.lbfgsb_polish import polish_benchmark as benchmark
+from experiments.polish.lbfgsb_polish import polish_benchmark as benchmark
 
 
 class PolishBenchmarkTests(unittest.TestCase):

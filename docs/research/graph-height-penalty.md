@@ -82,7 +82,7 @@ The tests check central differences for both supported losses, the curvature ide
 Use the project environment and the previously saved input archives. Choose a fresh output directory.
 
 ```bash
-source experiments/lbfgsb_polish/environment.sh
+source experiments/polish/lbfgsb_polish/environment.sh
 starts=results/patch-escape-e0e83fe/incumbents
 output=results/graph-height-penalty-repeat
 run_python -m unittest discover -s tests -v

@@ -21,7 +21,7 @@ import problem
 from core import budget as budget_module, pipeline
 from core.budget import Budget
 from core.derivatives import Model
-from experiments.short_lifting import benchmark as matched
+from experiments.lifting.short_lifting import benchmark as matched
 from optimizers import dimension_lifting as lift, height_recovery as recovery
 
 

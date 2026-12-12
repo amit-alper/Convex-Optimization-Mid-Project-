@@ -99,9 +99,9 @@ def run_in_course_runner(solver_key, instance, budget):
 
 
 def folder(script_file):
-    """(experiment folder, tables folder, figures folder) for a run.py; outputs live in results/NN-name/."""
+    """(experiment folder, tables folder, figures folder) for a run.py; outputs live in results/<group>/NN-name/."""
     base = Path(script_file).resolve().parent
-    output = ROOT / "results" / base.name
+    output = ROOT / "results" / base.relative_to(ROOT / "experiments")
     tables, figures = output / "tables", output / "figures"
     tables.mkdir(parents=True, exist_ok=True)
     figures.mkdir(parents=True, exist_ok=True)
@@ -143,7 +143,7 @@ def read_csv(path):
         return list(csv.DictReader(handle))
 
 
-BENCHMARK_TABLE = ROOT / "results" / "03-benchmark-and-layouts" / "tables" / "benchmark.csv"
+BENCHMARK_TABLE = ROOT / "results" / "starts" / "03-benchmark-and-layouts" / "tables" / "benchmark.csv"
 
 
 def benchmark_objectives(path=BENCHMARK_TABLE):

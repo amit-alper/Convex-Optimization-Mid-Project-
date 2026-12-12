@@ -20,8 +20,8 @@ from core import budget as budget_module
 from core.budget import Budget
 from core.derivatives import Model
 from core.weighted import WeightedModel
-from experiments.fused_edge_evaluation import fused_solver
-from experiments.short_lifting import benchmark as matched
+from experiments.polish.fused_edge_evaluation import fused_solver
+from experiments.lifting.short_lifting import benchmark as matched
 from initialization.baseline_initialization import mds_start
 from optimizers import lbfgsb as optimizer
 from optimizers.dimension_lifting import at_height

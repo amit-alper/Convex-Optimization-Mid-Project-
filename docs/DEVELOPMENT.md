@@ -275,7 +275,7 @@ Recording `Trace` directly enables stage labels and the auxiliary lifting track.
 After concurrent timing work is complete, capture all three actual solver paths at the same instance and budget. The long budget is the route that can execute the second lifting attempt.
 
 ```bash
-source experiments/lbfgsb_polish/environment.sh
+source experiments/polish/lbfgsb_polish/environment.sh
 out=results/optimization-visualizations
 for solver in gnc_v5 gnc_v5_lbfgsb gnc_v5_lbfgsb_combined_lifting; do
   run_python -m experiments.pipelines.record_trace D_1.npz "solvers/$solver.py" --run long --record-only \

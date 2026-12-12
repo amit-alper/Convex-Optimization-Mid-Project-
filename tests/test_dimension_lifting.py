@@ -13,7 +13,7 @@ sys.path.insert(0, str(SOLVERS))
 import problem
 from core import budget as budget_module
 from core.derivatives import Model
-from experiments.dimension_lifting import benchmark
+from experiments.lifting.dimension_lifting import benchmark
 from optimizers import dimension_lifting as lift
 
 

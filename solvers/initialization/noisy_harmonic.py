@@ -12,7 +12,7 @@ exactly the reviewed start. To first order a weight change moves the free sensor
 jittered_harmonic_start is the control: the same rubber band and spread, but white noise is added to
 the rubber-band positions instead. It separates "random weights" from "any random perturbation".
 
-Experiment: experiments/11-harmonic-weight-ensemble.
+Experiment: experiments/starts/11-harmonic-weight-ensemble.
 """
 
 import numpy as np

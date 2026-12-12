@@ -1,13 +1,18 @@
 /.venv/
 /references/
 /results/*
-# Experiment outputs are tracked: results/NN-name/ (see experiments/README.md)
-!/results/[0-9][0-9]-*/
+# Experiment outputs are tracked: results/<group>/NN-name/ (see experiments/README.md)
+!/results/graph-and-outliers/
+!/results/starts/
+!/results/polish/
+!/results/lifting/
+!/results/validation/
+!/results/speed/
 __pycache__/
-/results/07-synthetic-data/instances/
-/results/07-synthetic-data/positions/
-/results/07-synthetic-data/instances-additive/
-/results/07-synthetic-data/positions-additive/
+/results/validation/07-synthetic-data/instances/
+/results/validation/07-synthetic-data/positions/
+/results/validation/07-synthetic-data/instances-additive/
+/results/validation/07-synthetic-data/positions-additive/
 
 # Local only: IDE settings, course handouts and reference papers
 /.idea/

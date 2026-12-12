@@ -2,7 +2,7 @@
 
 Each chart shows what the experiment does, one section per part (<part>.py), step by step, and
 which file each branch writes. Box color is the step type (legend at the bottom); a dashed frame with a return arrow is
-a repeated block (recycling). Output: results/NN-name/figures/process.png.
+a repeated block (recycling). Output: results/<group>/NN-name/figures/process.png.
 
     python -B experiments/flowcharts.py          # all experiments
     python -B experiments/flowcharts.py 02 04    # only these
@@ -476,6 +476,12 @@ CHARTS = {
 }
 
 
+# Folder of each experiment: experiments/<group>/NN-name/, outputs in results/<group>/NN-name/.
+GROUP = {"01-graph-and-outliers": "graph-and-outliers", "02-refinement-ablations": "graph-and-outliers",
+         "03-benchmark-and-layouts": "starts", "04-a-optimality": "validation",
+         "07-synthetic-data": "validation", "08-start-ideas": "starts"}
+
+
 def main(selected):
     for name, (title, parts) in CHARTS.items():
         if selected and name[:2] not in selected:
@@ -483,7 +489,7 @@ def main(selected):
         chart = Chart(title, SUBTITLE)
         for label, build in parts:
             chart.part(label, build)
-        path = ROOT / "results" / name / "figures" / "process.png"
+        path = ROOT / "results" / GROUP[name] / name / "figures" / "process.png"
         chart.draw(path)
         print(path.relative_to(ROOT))
 
