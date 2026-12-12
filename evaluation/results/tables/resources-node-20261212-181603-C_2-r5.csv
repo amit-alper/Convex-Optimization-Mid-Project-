@@ -1,0 +1,13 @@
+solver,instance,run,budget_s,seed,status,objective,runtime_s,peak_memory_mb,error,git_commit,git_dirty,python_version,numpy_version,platform
+solver.py,C_2.npz,short,5.0,0,ok,1.4296753350709106e-05,4.225934743182734,100.546875,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+solvers/baselines/mds_pgd.py,C_2.npz,short,5.0,0,ok,2.0524610017323153e-05,4.402213127817959,111.09375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+solvers/baselines/levenberg_marquardt.py,C_2.npz,short,5.0,0,ok,1.7454834736560627e-05,4.128363202093169,87.0625,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/final_imports.py,C_2.npz,short,5.0,0,ok,0.0011541489423588366,1.0359799489378929e-05,70.78515625,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/mds_pgd_imports.py,C_2.npz,short,5.0,0,ok,0.0011541489423588366,1.088995486497879e-05,56.5390625,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/levenberg_marquardt_imports.py,C_2.npz,short,5.0,0,ok,0.0011541489423588366,1.0069925338029861e-05,56.56640625,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+solver.py,C_2.npz,long,20.0,0,ok,1.4153476050028846e-05,14.534844853915274,101.7578125,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+solvers/baselines/mds_pgd.py,C_2.npz,long,20.0,0,ok,1.8625788426849678e-05,17.22735006082803,110.8984375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+solvers/baselines/levenberg_marquardt.py,C_2.npz,long,20.0,0,ok,1.6550168752339745e-05,17.62047189497389,86.96484375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/final_imports.py,C_2.npz,long,20.0,0,ok,0.0011541489423588366,1.0309973731637001e-05,71.734375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/mds_pgd_imports.py,C_2.npz,long,20.0,0,ok,0.0011541489423588366,1.0630115866661072e-05,55.7734375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41
+evaluation/import_only/levenberg_marquardt_imports.py,C_2.npz,long,20.0,0,ok,0.0011541489423588366,1.0829884558916092e-05,56.49609375,,ba5aade113f545b0a67cac8566800b29f1a2f1ff,True,3.13.5,2.2.4,Linux-6.18.60-aufs-1-x86_64-with-glibc2.41

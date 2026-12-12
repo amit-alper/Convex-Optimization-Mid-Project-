@@ -1,0 +1,42 @@
+== worker 6: C_1.npz on cpus 21,85
+== C_1.npz, repeat 1/5: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+C_1.npz      short        5  1.269545513e-05              1.594904802e-05                          1.553053126e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.266834499e-05              1.486430693e-05                          1.437773844e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+CSV written to evaluation/results/tables/resources-node-20261212-181603-C_1-r1.csv
+== C_1.npz, repeat 2/5: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+C_1.npz      short        5  1.267465801e-05              1.594695083e-05                          1.551652118e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.267394697e-05              1.486108723e-05                          1.437400325e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+CSV written to evaluation/results/tables/resources-node-20261212-181603-C_1-r2.csv
+== C_1.npz, repeat 3/5: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+C_1.npz      short        5  1.269394948e-05              1.594695083e-05                          1.551652118e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.266845477e-05              1.485965492e-05                          1.437164361e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+CSV written to evaluation/results/tables/resources-node-20261212-181603-C_1-r3.csv
+== C_1.npz, repeat 4/5: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+C_1.npz      short        5  1.270790891e-05              1.594309211e-05                          1.551652118e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20   1.26845687e-05              1.486216118e-05                          1.437400325e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+CSV written to evaluation/results/tables/resources-node-20261212-181603-C_1-r4.csv
+== C_1.npz, repeat 5/5: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+C_1.npz      short        5  1.269823652e-05              1.594394597e-05                          1.551652118e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.266106005e-05              1.486108723e-05                          1.437400325e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+CSV written to evaluation/results/tables/resources-node-20261212-181603-C_1-r5.csv
+== C_1.npz: trace, short budget
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-short.npz
+Saved 23 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-short.npz
+Included 71 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-short.npz
+Saved 25 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-short.npz
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-short.npz
+Saved 17 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-short.npz
+== C_1.npz: trace, long budget
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-long.npz
+Saved 29 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-long.npz
+Included 184 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-long.npz
+Saved 34 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-long.npz
+record evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-long.npz
+Saved 24 snapshots to evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-long.npz

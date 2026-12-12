@@ -1,0 +1,127 @@
+48 allowed logical CPUs; 12 worker core(s):
+  worker  0: cpus [4, 68]  core 4  socket 0  L3 1
+  worker  1: cpus [32, 96]  core 32  socket 1  L3 16
+  worker  2: cpus [8, 72]  core 8  socket 0  L3 2
+  worker  3: cpus [36, 100]  core 36  socket 1  L3 17
+  worker  4: cpus [12, 76]  core 12  socket 0  L3 3
+  worker  5: cpus [16, 80]  core 16  socket 0  L3 4
+  worker  6: cpus [21, 85]  core 21  socket 0  L3 5
+  worker  7: cpus [24, 88]  core 24  socket 0  L3 6
+  worker  8: cpus [28, 92]  core 28  socket 0  L3 7
+  worker  9: cpus [33, 97]  core 33  socket 1  L3 16
+  worker 10: cpus [9, 73]  core 9  socket 0  L3 2
+  worker 11: cpus [15, 79]  core 15  socket 0  L3 3
+== node-20261212-181603 on wadi-05: 12 instance(s) on 12 worker core(s), REPEATS=5
+== all workers finished
+== node-20261212-181603: 60 of 60 benchmark CSVs
+== objective against time, short budget
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_1-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_2-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_3-short.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_3-short.npz
+wrote evaluation/results/objective-vs-time-node-20261212-181603/objective-vs-time-short.csv (848 rows)
+wrote evaluation/results/objective-vs-time-node-20261212-181603/objective-vs-time-short.png and .pdf
+== objective against time, long budget
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-A_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-A_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-A_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-B_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-B_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-B_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-C_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-C_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-C_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_1-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_2-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/final-D_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/mds_pgd-D_3-long.npz
+keep  evaluation/results/objective-vs-time-node-20261212-181603/traces/levenberg_marquardt-D_3-long.npz
+wrote evaluation/results/objective-vs-time-node-20261212-181603/objective-vs-time-long.csv (1038 rows)
+wrote evaluation/results/objective-vs-time-node-20261212-181603/objective-vs-time-long.png and .pdf
+== loss curves
+wrote evaluation/results/objective-vs-time-node-20261212-181603/loss-curves/type-A.png and .pdf
+wrote evaluation/results/objective-vs-time-node-20261212-181603/loss-curves/type-B.png and .pdf
+wrote evaluation/results/objective-vs-time-node-20261212-181603/loss-curves/type-C.png and .pdf
+wrote evaluation/results/objective-vs-time-node-20261212-181603/loss-curves/type-D.png and .pdf
+== time and memory
+720 ok calls from 60 file(s); 0 not ok
+wrote evaluation/results/summary-node-20261212-181603/tables/summary.csv
+wrote evaluation/results/summary-node-20261212-181603/tables/per-instance.csv
+wrote evaluation/results/summary-node-20261212-181603/figures/time-memory.png and .pdf
+Done. Loss curves: evaluation/results/objective-vs-time-node-20261212-181603/loss-curves/type-{A,B,C,D}.png
+      Time and memory: evaluation/results/summary-node-20261212-181603/figures/time-memory.png and tables/
+== comparison with wadi-05-32916625-20261212-173607
+432 ok calls from 3 file(s); 0 not ok
+720 ok calls from 60 file(s); 0 not ok
+A = wadi-05-32916625-20261212-173607
+B = node-20261212-181603
+72 (instance, budget, solver) groups in both runs
+objective    ranges overlap in 55/72;  |B/A - 1|: median 0.02%, max 0.51%;  course ties 33/72, B lower 11, B higher 28
+wall time    ranges overlap in 66/72;  |B/A - 1|: median 0.06%, max 18.05%
+peak memory  ranges overlap in 70/72;  |B/A - 1|: median 0.28%, max 1.55%
+
+largest objective differences (B/A - 1):
+  B_1  short Our solver                    +0.506%   wall time  +2.75%   memory  +0.27%
+  B_2  short Our solver                    -0.466%   wall time  +1.41%   memory  -0.31%
+  B_1  short Baseline 2: LM from x0        +0.373%   wall time  -0.03%   memory  +1.18%   (ranges apart)
+  B_3  short Our solver                    +0.356%   wall time  +0.87%   memory  -0.80%
+  B_1  long  Baseline 2: LM from x0        +0.282%   wall time  +0.01%   memory  +0.19%   (ranges apart)
+  B_3  long  Baseline 2: LM from x0        +0.249%   wall time  +0.01%   memory  +0.07%   (ranges apart)
+  B_3  long  Our solver                    -0.213%   wall time  +1.61%   memory  -1.45%
+  B_1  long  Our solver                    +0.202%   wall time  +0.00%   memory  -0.14%
+
+wrote evaluation/results/compare-wadi-05-32916625-20261212-173607-vs-node-20261212-181603.csv

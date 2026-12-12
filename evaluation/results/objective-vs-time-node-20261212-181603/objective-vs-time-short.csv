@@ -1,0 +1,849 @@
+solver,instance,run,budget_s,iteration,elapsed_s,objective,stage
+final (solver.py),A_1.npz,short,5.0,0,0.0030303839594125748,0.0003426668778114644,init
+final (solver.py),A_1.npz,short,5.0,1,0.004619925981387496,2.4011655800981222e-05,polish lm
+final (solver.py),A_1.npz,short,5.0,2,0.006119578145444393,1.3969385784980322e-06,polish lm
+final (solver.py),A_1.npz,short,5.0,3,0.007914989022538066,1.2697349224188459e-06,polish lm
+final (solver.py),A_1.npz,short,5.0,4,0.009954259032383561,1.228597558626407e-06,polish lm
+final (solver.py),A_1.npz,short,5.0,5,0.011484271148219705,1.1053012051542213e-06,polish lm
+final (solver.py),A_1.npz,short,5.0,7,0.01447043614462018,9.715896108083565e-07,polish lm
+final (solver.py),A_1.npz,short,5.0,9,0.018373755970969796,9.71580215943704e-07,polish lm
+final (solver.py),A_1.npz,short,5.0,12,0.02211982710286975,9.715802159262871e-07,polish lm
+final (solver.py),A_1.npz,short,5.0,13,0.022557805059477687,9.715802159262871e-07,polish lbfgsb
+final (solver.py),A_1.npz,short,5.0,14,0.02317451103590429,9.715802159262871e-07,Returned solution
+mds_pgd,A_1.npz,short,5.0,0,0.0026399558410048485,0.0003426668778114644,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,1,0.003027563914656639,0.00017997665027043956,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,2,0.0033438317477703094,4.6202405536337864e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,3,0.003525911830365658,3.973988215052364e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,4,0.0038136697839945555,2.4404274949142656e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,5,0.004009378841146827,2.3522061808694396e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,7,0.00452983588911593,1.4566271337328476e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,9,0.004995033843442798,1.1251940278952557e-05,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,12,0.00560742081142962,8.3674821195862e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,15,0.006340986816212535,6.250894288837351e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,19,0.007228292757645249,4.6465026215847504e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,24,0.008286806754767895,3.569583438033434e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,30,0.009616039926186204,2.6983777603234714e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,38,0.011387460865080357,2.0306413180833792e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,48,0.01359600992873311,1.575378027680441e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,60,0.016243455931544304,1.2969118968660543e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,75,0.019529299810528755,1.1426453674506476e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,94,0.023753157816827297,1.053166309548793e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,118,0.028951161773875356,1.009456100006517e-06,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,148,0.03550441772677004,9.8836695873482e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,185,0.04359473683871329,9.78068137537369e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,232,0.053844534792006016,9.737491559435585e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,290,0.06652710982598364,9.721304466610816e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,363,0.08256938890554011,9.716816418462233e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,454,0.10251720692031085,9.71592647849028e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,568,0.12740090978331864,9.715811163682294e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,710,0.1584593818988651,9.715802495677238e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,888,0.1972240738105029,9.715802164898067e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,1110,0.24549639783799648,9.715802159295802e-07,Recorded iterate
+mds_pgd,A_1.npz,short,5.0,1293,0.2869116268120706,9.715802159263373e-07,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,0,0.0,0.09200443127584725,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,1,0.0026070158928632736,0.016228216895763144,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,2,0.004106598906219006,0.005501918893463807,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,3,0.005547970999032259,0.0033331792150780816,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,4,0.006956683937460184,0.0023699059824083333,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,5,0.008392296964302659,0.0014933393535389169,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,7,0.011181851848959923,0.0008980441216697948,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,9,0.013915498973801732,0.0007734504395802917,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,12,0.01800308795645833,0.0005636150873690259,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,15,0.022088206838816404,0.00042202928311592397,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,19,0.027520498959347606,0.0004014713777821693,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,24,0.03431269503198564,0.0003797768741812404,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,30,0.04245732305571437,0.0002328903912173366,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,38,0.05321614793501794,0.0002293088999666822,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,48,0.08732438390143216,0.00022832351273305792,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,60,0.10797073901630938,0.00022811367260613217,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,75,0.13415468600578606,0.00022805405315502432,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,94,0.16697148885577917,0.000228023739174006,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,118,0.2086319860536605,0.0002280046751469733,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,148,0.26008441392332315,0.00022799273423210954,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,185,0.3230137228965759,0.0002279850512351932,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,232,0.403572172857821,0.0002279799380740346,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,290,0.5021590599790215,0.00022797629954694762,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,363,0.6270839038770646,0.00022797370826897078,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,454,0.7817371760029346,0.00022797181442434824,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,568,0.9760303748771548,0.00022797048176575416,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,710,1.2173182459082454,0.00022796952003958825,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,888,1.5201922620180994,0.0002279688071443229,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,1110,1.897563569014892,0.00022796827865698577,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,1388,2.3694981038570404,0.00022796788333664554,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,1735,2.9587876808363944,0.0002279675836357077,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,2169,3.696073913946748,0.0002279673582732371,Recorded iterate
+levenberg_marquardt,A_1.npz,short,5.0,2628,4.475009423913434,0.00022796721066771052,Recorded iterate
+final (solver.py),A_2.npz,short,5.0,0,0.003263073042035103,0.00022000337448311005,init
+final (solver.py),A_2.npz,short,5.0,1,0.00502160401083529,4.846450044278133e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,2,0.006719365017488599,1.2613590060188438e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,3,0.008711475180462003,1.2541314431341398e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,4,0.010959364008158445,1.254128682644594e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,5,0.012827804079279304,1.2541286715009778e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,7,0.01597377797588706,1.254128671194565e-06,polish lm
+final (solver.py),A_2.npz,short,5.0,9,0.016533195972442627,1.254128671194565e-06,polish lbfgsb
+final (solver.py),A_2.npz,short,5.0,10,0.01716939196921885,1.254128671194565e-06,Returned solution
+mds_pgd,A_2.npz,short,5.0,0,0.0028784049209207296,0.00022000337448311005,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,1,0.0032743827905505896,0.00010451817409063007,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,2,0.0035329218953847885,9.452555198310107e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,3,0.003821189748123288,3.787967208496321e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,4,0.004050708841532469,3.014303909090478e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,5,0.004236967768520117,2.6344215444025434e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,7,0.004677135962992907,2.1174824555090867e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,9,0.005184902809560299,1.4884483182302242e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,12,0.0058375997468829155,1.1137000011175775e-05,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,15,0.006466826889663935,9.13858452079224e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,19,0.00739131192676723,7.040550675834007e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,24,0.008478335803374648,5.773062476047147e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,30,0.00978086981922388,4.86479486039367e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,38,0.011533410754054785,4.0443407285326235e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,48,0.013629029737785459,3.33964690174218e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,60,0.01626442582346499,2.7176662758656567e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,75,0.01959767984226346,2.2166074664238674e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,94,0.02366941887885332,1.7963145667283081e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,118,0.028864361811429262,1.5168744484106554e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,148,0.035292928805574775,1.3610034454969685e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,185,0.04319045878946781,1.2901842016338726e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,232,0.053263897774741054,1.2636921379471595e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,290,0.06581041379831731,1.2562403897737659e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,363,0.0814435938373208,1.2545287464939802e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,454,0.1010207247454673,1.2541886839524889e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,568,0.12549408990889788,1.254135165473146e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,710,0.1558400047942996,1.2541290997831213e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,888,0.19414770975708961,1.2541286854930206e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,1110,0.24181600683368742,1.254128671401002e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,1388,0.30122793396003544,1.2541286711953789e-06,Recorded iterate
+mds_pgd,A_2.npz,short,5.0,1483,0.3229452238883823,1.2541286711945174e-06,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,0,0.0,0.08280803079730524,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,1,0.0026299958117306232,0.009739568597582099,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,2,0.004055278841406107,0.00388249454507949,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,3,0.005439661908894777,0.0015111917853033554,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,4,0.006809504935517907,0.0007477658316498452,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,5,0.008176067844033241,0.0004954596475795939,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,7,0.01085401396267116,0.0004214540261533313,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,9,0.013541510794311762,0.00039908057864421247,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,12,0.017502899980172515,0.00033942800854803654,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,15,0.02144719986245036,0.00025595000001886584,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,19,0.03384925681166351,0.0002511792849870024,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,24,0.04410619498230517,0.0002466465505540896,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,30,0.05404721386730671,0.00024551318228940524,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,38,0.06728435680270195,0.00023465947820190116,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,48,0.084543228847906,0.00023331987907410914,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,60,0.10531049291603267,0.00023303917977815015,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,75,0.12992913788184524,0.00023287059092953424,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,94,0.16166776581667364,0.0002327369693909307,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,118,0.20201965980231762,0.00023262065633117935,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,148,0.25149510777555406,0.0002325208051602927,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,185,0.3122266288846731,0.0002324358089431012,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,232,0.38989287288859487,0.0002323615195958202,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,290,0.48471044888719916,0.00023230215607655837,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,363,0.6044803787954152,0.00023225343146561814,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,454,0.7547052428126335,0.00023221453451603236,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,568,0.9419813689310104,0.00023218387160758326,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,710,1.174116725800559,0.00023216120335285822,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,888,1.4645544060040265,0.00023214441263607962,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,1110,1.827456495957449,0.00023213261355363053,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,1388,2.2831044939812273,0.00023212418445588473,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,1735,2.850919860880822,0.000232118375850986,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,2169,3.559591559926048,0.0002321143901481134,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,2712,4.443611423950642,0.00023211165784864666,Recorded iterate
+levenberg_marquardt,A_2.npz,short,5.0,2731,4.475410861894488,0.00023211158782308425,Recorded iterate
+final (solver.py),A_3.npz,short,5.0,0,0.003151543904095888,3.097126902685169e-05,init
+final (solver.py),A_3.npz,short,5.0,1,0.004751825938001275,1.3143922420646522e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,2,0.006442947080358863,1.25493340974611e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,3,0.008329287869855762,1.2549098490939792e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,4,0.010414737043902278,1.2549098404284618e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,5,0.012207587948068976,1.254909840410143e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,7,0.01385734905488789,1.2549098404100929e-06,polish lm
+final (solver.py),A_3.npz,short,5.0,8,0.014292177045717835,1.2549098404100929e-06,polish lbfgsb
+final (solver.py),A_3.npz,short,5.0,9,0.01492430386133492,1.2549098404100929e-06,Returned solution
+mds_pgd,A_3.npz,short,5.0,0,0.0027679160702973604,3.097126902685169e-05,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,1,0.0032597030512988567,9.664167005253679e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,2,0.003542152000591159,6.5156596429725125e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,3,0.0037861610762774944,5.172321689358134e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,4,0.00402734917588532,4.422582034360941e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,5,0.004266778007149696,3.932492513935192e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,7,0.004747156053781509,3.3961213974556834e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,9,0.005203754175454378,3.209851510815522e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,12,0.005846620071679354,2.1335178126682372e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,15,0.006597965955734253,2.0296055203292533e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,19,0.007506530964747071,1.8420025111930015e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,24,0.008648926159366965,1.7237232959868641e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,30,0.010009919060394168,1.6114538898073957e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,38,0.011816200101748109,1.5234429342182094e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,48,0.014060358051210642,1.4245694218344825e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,60,0.01675258413888514,1.357565030184755e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,75,0.020103397080674767,1.314156207248593e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,94,0.024357696063816547,1.278888261091737e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,118,0.029703598003834486,1.26365438489744e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,148,0.03637875407002866,1.2573513963846325e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,185,0.04459543200209737,1.2554072028226568e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,232,0.055004899157211185,1.2549779187418603e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,290,0.0678411431144923,1.2549156811807275e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,363,0.08414041111245751,1.2549101136744042e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,454,0.10442952695302665,1.2549098464914057e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,568,0.1297632979694754,1.2549098404677906e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,710,0.16138605610467494,1.254909840410282e-06,Recorded iterate
+mds_pgd,A_3.npz,short,5.0,765,0.17493709712289274,1.2549098404100943e-06,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,0,0.0,0.09258093867454607,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,1,0.0026069169398397207,0.012420929468837598,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,2,0.004121018806472421,0.004394933867656321,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,3,0.005613921908661723,0.0031533065243981645,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,4,0.0070455840323120356,0.0022321121054160917,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,5,0.008488836931064725,0.0014348765098144592,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,7,0.011286492925137281,0.0007741666645719887,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,9,0.01408323785290122,0.0005770790998919847,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,12,0.018279657000675797,0.0005121765170430038,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,15,0.022444155998528004,0.00048468572233419875,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,19,0.028006816981360316,0.00046828657825056245,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,24,0.03490159194916487,0.0004644149384675288,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,30,0.04321225988678634,0.0004629681480375484,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,38,0.054227622924372554,0.0004629372998187559,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,48,0.06792865297757089,0.00046293701488738274,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,60,0.08449206897057593,0.0004629370133188996,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,75,0.10518236295320094,0.0004629370133156886,Recorded iterate
+levenberg_marquardt,A_3.npz,short,5.0,81,0.1590613778680563,0.00046293701331568717,Recorded iterate
+final (solver.py),B_1.npz,short,5.0,0,0.23405227111652493,1.2828135958874792e-05,init
+final (solver.py),B_1.npz,short,5.0,1,0.24257487710565329,6.645660453098789e-06,warmup
+final (solver.py),B_1.npz,short,5.0,2,0.25067111593671143,5.463118315779288e-06,warmup
+final (solver.py),B_1.npz,short,5.0,3,0.26080357492901385,5.106641389155271e-06,warmup
+final (solver.py),B_1.npz,short,5.0,4,0.27091264398768544,4.928699155592744e-06,warmup
+final (solver.py),B_1.npz,short,5.0,5,0.2807194229681045,4.82968124258699e-06,warmup
+final (solver.py),B_1.npz,short,5.0,6,0.28113057208247483,4.82968124258699e-06,warmup (squared)
+final (solver.py),B_1.npz,short,5.0,7,0.29056260408833623,4.654630714555861e-06,gnc mu=317
+final (solver.py),B_1.npz,short,5.0,9,0.3101839739829302,4.577441502928106e-06,gnc mu=317
+final (solver.py),B_1.npz,short,5.0,12,0.3390031070448458,4.510863655268437e-06,gnc mu=226
+final (solver.py),B_1.npz,short,5.0,15,0.3680086201056838,4.404068769191683e-06,gnc mu=162
+final (solver.py),B_1.npz,short,5.0,19,0.40527489106170833,4.258556471434632e-06,gnc mu=82.4
+final (solver.py),B_1.npz,short,5.0,24,0.4525923600886017,4.145769978530688e-06,gnc mu=58.9
+final (solver.py),B_1.npz,short,5.0,30,0.5182080869562924,3.963272384980306e-06,gnc mu=30
+final (solver.py),B_1.npz,short,5.0,38,0.6083599789999425,3.874408537847055e-06,gnc mu=10.9
+final (solver.py),B_1.npz,short,5.0,48,0.7085881689563394,3.881857890621162e-06,gnc mu=3.99
+final (solver.py),B_1.npz,short,5.0,60,0.8732650119345635,3.936480471402258e-06,gnc mu=1.04
+final (solver.py),B_1.npz,short,5.0,75,1.0494250480551273,3.838017040837942e-06,polish lm
+final (solver.py),B_1.npz,short,5.0,94,1.2640433569904417,3.7534250748408166e-06,polish lm
+final (solver.py),B_1.npz,short,5.0,118,1.5914961129892617,3.746410499419692e-06,polish lm
+final (solver.py),B_1.npz,short,5.0,142,1.9110020301304758,3.744807849207006e-06,polish lbfgsb
+final (solver.py),B_1.npz,short,5.0,172,2.5942547880113125,3.7347362472869814e-06,lift incumbent
+final (solver.py),B_1.npz,short,5.0,173,4.073509952053428,3.638533137283634e-06,lift recovery
+final (solver.py),B_1.npz,short,5.0,174,4.073575311107561,3.638533137283634e-06,Returned solution
+mds_pgd,B_1.npz,short,5.0,0,0.8525272679980844,9.31308578223372e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,1,0.8569459351710975,7.50052172834824e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,2,0.8600611190777272,7.322102885780131e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,3,0.8630601242184639,7.125001580175053e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,4,0.866052569122985,7.049141565237082e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,5,0.8690346740186214,7.031310148367198e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,7,0.8757426391821355,5.419038333304667e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,9,0.8824432450346649,4.784249777643149e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,12,0.8915705890394747,4.620518708936187e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,15,0.9013393002096564,4.472455539836271e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,19,0.9130179102066904,4.431756668744416e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,24,0.928873980185017,4.367560683318256e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,30,0.9476662140805274,4.330228294629459e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,38,0.9720559401903301,4.295188636881908e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,48,1.0025236860383302,4.261800482575171e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,60,1.0393080480862409,4.23203156445692e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,75,1.0851124559994787,4.203379037337602e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,94,1.1431482911575586,4.174190055977564e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,118,1.2162112300284207,4.145686850079441e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,148,1.3076777551323175,4.121117874930536e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,185,1.4205591620411724,4.096121536581851e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,232,1.563872013008222,4.0677298659619315e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,290,1.7460971970576793,4.032813476872665e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,363,1.9714336430188268,4.011456555617063e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,454,2.2500847571063787,3.9973760692707375e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,568,2.613019743002951,3.9851266161804826e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,710,3.057429825188592,3.974383216723095e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,888,3.597868589218706,3.957148903658632e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,1110,4.274402852170169,3.942579202795125e-06,Recorded iterate
+mds_pgd,B_1.npz,short,5.0,1124,4.3181191890034825,3.941658474009265e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,0,0.0,0.0005966885430155108,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,1,0.031495500123128295,1.6479331807057964e-05,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,2,0.058633482083678246,1.1228157104601289e-05,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,3,0.10466046794317663,9.635222848925433e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,4,0.15080561395734549,8.040586757654085e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,5,0.17488381103612483,7.784258826631931e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,7,0.22310907603241503,7.36518337706929e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,9,0.31038537295535207,6.187302774910152e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,12,0.42009031493216753,5.52293212748302e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,15,0.5713657869491726,5.295360645124463e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,19,0.72414615098387,5.141979841312144e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,24,0.9208623610902578,5.132861259573193e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,30,1.1178633810486645,5.1259080670790985e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,38,1.3668819349259138,5.107182224893208e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,48,1.7186879480723292,5.066876486578881e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,60,2.128586614970118,5.025450270615521e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,75,2.6416217589285225,4.9773750776206745e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,94,3.2615827389527112,4.899553929744022e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,118,4.042619782034308,4.764684785889415e-06,Recorded iterate
+levenberg_marquardt,B_1.npz,short,5.0,127,4.358064878964797,4.7291761876103555e-06,Recorded iterate
+final (solver.py),B_2.npz,short,5.0,0,0.23312725499272346,1.105124919358475e-05,init
+final (solver.py),B_2.npz,short,5.0,1,0.2422056389041245,7.042104047192587e-06,warmup
+final (solver.py),B_2.npz,short,5.0,2,0.2502418679650873,5.801110629304152e-06,warmup
+final (solver.py),B_2.npz,short,5.0,3,0.268470044946298,5.726684011509358e-06,warmup
+final (solver.py),B_2.npz,short,5.0,4,0.27437690482474864,5.551619668866235e-06,warmup
+final (solver.py),B_2.npz,short,5.0,5,0.2799710768740624,5.39146649205454e-06,warmup
+final (solver.py),B_2.npz,short,5.0,6,0.28041117498651147,5.39146649205454e-06,warmup (squared)
+final (solver.py),B_2.npz,short,5.0,7,0.2908102120272815,5.212541289263321e-06,gnc mu=8.27e+03
+final (solver.py),B_2.npz,short,5.0,9,0.31062311097048223,5.0538307639371485e-06,gnc mu=8.27e+03
+final (solver.py),B_2.npz,short,5.0,12,0.3441765608731657,4.950294723739354e-06,gnc mu=5.91e+03
+final (solver.py),B_2.npz,short,5.0,15,0.37735785194672644,4.915706382292685e-06,gnc mu=4.22e+03
+final (solver.py),B_2.npz,short,5.0,19,0.4226511118467897,4.8851564494243255e-06,gnc mu=2.15e+03
+final (solver.py),B_2.npz,short,5.0,24,0.48347682296298444,4.856632627642264e-06,gnc mu=1.54e+03
+final (solver.py),B_2.npz,short,5.0,30,0.5543058428447694,4.8161404374076985e-06,gnc mu=785
+final (solver.py),B_2.npz,short,5.0,38,0.651192010845989,4.711199565410204e-06,gnc mu=286
+final (solver.py),B_2.npz,short,5.0,48,0.7621606069151312,4.507322101077512e-06,gnc mu=104
+final (solver.py),B_2.npz,short,5.0,60,0.8914507399313152,4.241191148823935e-06,gnc mu=27.1
+final (solver.py),B_2.npz,short,5.0,75,1.0662621420342475,4.151993293187446e-06,gnc mu=5.05
+final (solver.py),B_2.npz,short,5.0,94,1.2895933969412,4.226671252853351e-06,gnc mu=1
+final (solver.py),B_2.npz,short,5.0,102,1.3503662280272692,4.119191346237372e-06,polish lm
+final (solver.py),B_2.npz,short,5.0,128,1.5623450810089707,4.018797332941797e-06,polish lm
+final (solver.py),B_2.npz,short,5.0,160,1.78215614403598,4.005372232792452e-06,polish lm
+final (solver.py),B_2.npz,short,5.0,200,2.0476633948273957,3.999621718835654e-06,polish lm
+final (solver.py),B_2.npz,short,5.0,201,2.062671518884599,3.999621581320669e-06,polish lbfgsb
+final (solver.py),B_2.npz,short,5.0,230,2.7453582398593426,3.972088066105676e-06,lift incumbent
+final (solver.py),B_2.npz,short,5.0,231,4.224286654964089,3.830793174701998e-06,lift recovery
+final (solver.py),B_2.npz,short,5.0,232,4.224343184847385,3.830793174701998e-06,Returned solution
+mds_pgd,B_2.npz,short,5.0,0,0.8603756888769567,9.720436600346434e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,1,0.8649397657718509,7.893316175679792e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,2,0.8681250589434057,7.545844808942017e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,3,0.8712025738786906,7.486715634998275e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,4,0.8742775379214436,7.251535753984747e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,5,0.8779935888014734,5.898080710329079e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,7,0.8847969248890877,5.3000865228079435e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,9,0.8910919819027185,5.153685856092637e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,12,0.9004264248069376,5.094921066878604e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,15,0.9097311177756637,5.0453330073290695e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,19,0.9221548449713737,4.996513103360753e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,24,0.93827353278175,4.794386340160935e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,30,0.9571853368543088,4.738348914856554e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,38,0.9822640889324248,4.699988774875502e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,48,1.0137293299194425,4.668533604385877e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,60,1.0512909679673612,4.6319155407865375e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,75,1.0986217379104346,4.59463849605071e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,94,1.1583688438404351,4.555400427523322e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,118,1.2341299389954656,4.5158210565033825e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,148,1.3288932878058404,4.470046297055019e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,185,1.4450079777743667,4.440493498293531e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,232,1.5921109509654343,4.411368074499968e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,290,1.7737344978377223,4.389249014396301e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,363,2.002050937851891,4.369242311449436e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,454,2.286367332795635,4.341765345875426e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,568,2.644068755907938,4.316499094115338e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,710,3.09083211584948,4.284961187854314e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,888,3.6500745047815144,4.264694374249288e-06,Recorded iterate
+mds_pgd,B_2.npz,short,5.0,1101,4.319529412779957,4.242069770658907e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,0,0.0,0.0006288746047973055,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,1,0.03004869702272117,2.280683273831632e-05,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,2,0.055705557111650705,1.3956028850897987e-05,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,3,0.10140958405099809,1.2505830780925609e-05,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,4,0.14612899697385728,1.0555241862472441e-05,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,5,0.19112171907909214,8.068965970023669e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,7,0.26175907999277115,6.915667208381539e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,9,0.33283512899652123,6.112751831237848e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,12,0.4271199000068009,5.705183919679922e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,15,0.5415851881261915,5.462426592361292e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,19,0.6799217050429434,5.269147507517112e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,24,0.8438714721705765,5.0946495473820455e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,30,1.0933772951830178,4.9614581797005935e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,38,1.3294225160498172,4.845624172946839e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,48,1.738533697091043,4.717594027357615e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,60,2.198354941094294,4.659098314615785e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,75,2.7279594901483506,4.646315606768289e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,94,3.379018952138722,4.611058852498644e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,118,4.226225138176233,4.606195273262072e-06,Recorded iterate
+levenberg_marquardt,B_2.npz,short,5.0,122,4.365288752131164,4.605159085393263e-06,Recorded iterate
+final (solver.py),B_3.npz,short,5.0,0,0.2188548978883773,1.0287184893224972e-05,init
+final (solver.py),B_3.npz,short,5.0,1,0.22699689585715532,6.540743788970291e-06,warmup
+final (solver.py),B_3.npz,short,5.0,2,0.23428262886591256,5.089019995651848e-06,warmup
+final (solver.py),B_3.npz,short,5.0,3,0.24371925089508295,4.625145622094463e-06,warmup
+final (solver.py),B_3.npz,short,5.0,4,0.2528554948512465,4.455744197340667e-06,warmup
+final (solver.py),B_3.npz,short,5.0,5,0.2617910897824913,4.401295168654955e-06,warmup
+final (solver.py),B_3.npz,short,5.0,6,0.26217279792763293,4.401295168654955e-06,warmup (squared)
+final (solver.py),B_3.npz,short,5.0,7,0.27120315190404654,4.295343466044461e-06,gnc mu=1.68e+03
+final (solver.py),B_3.npz,short,5.0,9,0.2907185929361731,4.222494855891394e-06,gnc mu=1.68e+03
+final (solver.py),B_3.npz,short,5.0,12,0.3192286479752511,4.1871389047437e-06,gnc mu=1.2e+03
+final (solver.py),B_3.npz,short,5.0,15,0.3487011177930981,4.097942390346894e-06,gnc mu=859
+final (solver.py),B_3.npz,short,5.0,19,0.39282953389920294,4.032303978824022e-06,gnc mu=438
+final (solver.py),B_3.npz,short,5.0,24,0.44236497185193,3.946284132782579e-06,gnc mu=313
+final (solver.py),B_3.npz,short,5.0,30,0.5094141107983887,3.828379598470399e-06,gnc mu=160
+final (solver.py),B_3.npz,short,5.0,38,0.6001189399976283,3.650390013471947e-06,gnc mu=58.2
+final (solver.py),B_3.npz,short,5.0,48,0.7201983898412436,3.5123210490986203e-06,gnc mu=21.2
+final (solver.py),B_3.npz,short,5.0,60,0.8540472697932273,3.462091022752815e-06,gnc mu=5.52
+final (solver.py),B_3.npz,short,5.0,75,1.0281476348172873,3.5341231881228634e-06,gnc mu=1.03
+final (solver.py),B_3.npz,short,5.0,90,1.166892679873854,3.4523887603986756e-06,polish lm
+final (solver.py),B_3.npz,short,5.0,113,1.3466187468729913,3.348759678601688e-06,polish lm
+final (solver.py),B_3.npz,short,5.0,142,1.553325466811657,3.342083618161187e-06,polish lm
+final (solver.py),B_3.npz,short,5.0,178,1.7984859209973365,3.3392650594472532e-06,polish lm
+final (solver.py),B_3.npz,short,5.0,203,1.9674036619253457,3.3389021959437077e-06,polish lbfgsb
+final (solver.py),B_3.npz,short,5.0,235,2.6754051249008626,3.3358975295967283e-06,lift incumbent
+final (solver.py),B_3.npz,short,5.0,236,4.154434288851917,3.2488913955531957e-06,lift recovery
+final (solver.py),B_3.npz,short,5.0,237,4.1544903088361025,3.2488913955531957e-06,Returned solution
+mds_pgd,B_3.npz,short,5.0,0,0.8093678571749479,7.856898235162327e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,1,0.8134864962194115,6.501077296875093e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,2,0.8162957523018122,6.28287087926318e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,3,0.819670214317739,5.051114234369889e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,4,0.8224552802275866,4.75645917734309e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,5,0.8252221362199634,4.751654320710195e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,7,0.8313716051634401,4.2344937045787555e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,9,0.8370154462754726,4.189850565965898e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,12,0.8454266041517258,4.164510012282647e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,15,0.853780051227659,4.12779770588093e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,19,0.8649145942181349,4.081750899581646e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,24,0.8787755041848868,4.039851024040015e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,30,0.895468429196626,3.996690115140184e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,38,0.9185034523252398,3.7674268210833835e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,48,0.9467059292364866,3.7346848742166215e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,60,0.9805516472551972,3.7065204737143135e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,75,1.022571133216843,3.683262192407318e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,94,1.0757228033617139,3.6610804529981006e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,118,1.1447200032416731,3.6379398220409225e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,148,1.2305100271478295,3.612780973787518e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,185,1.3356086432468146,3.5870572791073865e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,232,1.469318293267861,3.5681963104252096e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,290,1.6344190342351794,3.550352346622525e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,363,1.8435165223199874,3.5369175943149904e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,454,2.1015574913471937,3.514100940720071e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,568,2.4163345913402736,3.5001330995567493e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,710,2.8075426432769746,3.4858425794697705e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,888,3.3074264542665333,3.4791606004339937e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,1110,3.9157498322892934,3.468007106873207e-06,Recorded iterate
+mds_pgd,B_3.npz,short,5.0,1255,4.31662583630532,3.4631643392485348e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,0,0.0,0.0005805509370950955,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,1,0.026242617052048445,2.204257816682437e-05,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,2,0.04842700413428247,1.432357805799534e-05,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,3,0.08730775699950755,1.0901829474469304e-05,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,4,0.1270643339958042,8.259772954520688e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,5,0.147784129017964,7.335773914940272e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,7,0.2079371539875865,6.989751536708135e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,9,0.2852141810581088,5.554549222720931e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,12,0.39954057009890676,4.850092371638396e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,15,0.4622689310926944,4.571511377790881e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,19,0.580595790175721,4.343466933678726e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,24,0.7205088990740478,4.2088897044369085e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,30,0.8986428841017187,4.064966199274766e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,38,1.1524219950661063,3.957147452542647e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,48,1.4613920249976218,3.876370759914011e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,60,1.857692011166364,3.82472492253211e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,75,2.305966753978282,3.805454594444812e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,94,2.8192082261666656,3.74579399727783e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,118,3.5602351010311395,3.7042015526237442e-06,Recorded iterate
+levenberg_marquardt,B_3.npz,short,5.0,144,4.357401861110702,3.681296263845439e-06,Recorded iterate
+final (solver.py),C_1.npz,short,5.0,0,0.651368540013209,1.4256107113177588e-05,init
+final (solver.py),C_1.npz,short,5.0,1,0.6647603919263929,1.64274674392092e-05,warmup
+final (solver.py),C_1.npz,short,5.0,2,0.6913082269020379,1.5955087332026978e-05,warmup
+final (solver.py),C_1.npz,short,5.0,3,0.7001150220166892,1.5870183768400903e-05,warmup
+final (solver.py),C_1.npz,short,5.0,4,0.7100951119791716,1.5816782276541995e-05,warmup
+final (solver.py),C_1.npz,short,5.0,5,0.7204707490745932,1.576138803219814e-05,warmup
+final (solver.py),C_1.npz,short,5.0,6,0.7210522859822959,1.576138803219814e-05,warmup (squared)
+final (solver.py),C_1.npz,short,5.0,7,0.7356359020341188,1.5305920572795575e-05,gnc mu=311
+final (solver.py),C_1.npz,short,5.0,9,0.7803026048932225,1.5148626806496295e-05,gnc mu=311
+final (solver.py),C_1.npz,short,5.0,12,0.830328461015597,1.4919459838852631e-05,gnc mu=217
+final (solver.py),C_1.npz,short,5.0,15,0.8802221270743757,1.4675106913769498e-05,gnc mu=155
+final (solver.py),C_1.npz,short,5.0,19,0.9523174311034381,1.4261221319917533e-05,gnc mu=79.1
+final (solver.py),C_1.npz,short,5.0,24,1.0409707811195403,1.3864704963952787e-05,gnc mu=56.5
+final (solver.py),C_1.npz,short,5.0,30,1.1553772289771587,1.3469563333467082e-05,gnc mu=28.8
+final (solver.py),C_1.npz,short,5.0,38,1.294321842957288,1.3198015764839143e-05,gnc mu=10.5
+final (solver.py),C_1.npz,short,5.0,48,1.4657321320846677,1.3250817552970333e-05,gnc mu=3.83
+final (solver.py),C_1.npz,short,5.0,60,1.6479316460900009,1.3476032150667593e-05,gnc mu=1
+final (solver.py),C_1.npz,short,5.0,72,1.826005520997569,1.3108325325223323e-05,polish lm
+final (solver.py),C_1.npz,short,5.0,90,2.0897341719828546,1.2834797086961793e-05,polish lm
+final (solver.py),C_1.npz,short,5.0,105,2.307389435125515,1.2826951992977666e-05,polish lbfgsb
+final (solver.py),C_1.npz,short,5.0,119,2.746748463017866,1.2788891444213367e-05,lift incumbent
+final (solver.py),C_1.npz,short,5.0,120,4.225902036996558,1.272057673572707e-05,lift recovery
+final (solver.py),C_1.npz,short,5.0,121,4.225964556913823,1.272057673572707e-05,Returned solution
+mds_pgd,C_1.npz,short,5.0,0,2.4534685341641307,3.4025052546452866e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,1,2.459586543031037,2.998920807402189e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,2,2.464145010104403,2.700033851702976e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,3,2.4686902270186692,2.692232568277083e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,4,2.4731907441746444,2.6362592524677644e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,5,2.477733370149508,2.6269771802701084e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,7,2.4877564790658653,2.1803026923299068e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,9,2.4968016741331667,2.0668210934999007e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,12,2.511295140022412,1.931133480449298e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,15,2.5248977611772716,1.911811252178519e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,19,2.5429461791645736,1.890370454318933e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,24,2.5655304840765893,1.8658807294973058e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,30,2.592899454990402,1.84184752321612e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,38,2.6293189499992877,1.8125828753812464e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,48,2.674425821052864,1.784506051643666e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,60,2.7287356650922447,1.762781429479091e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,75,2.7968409589957446,1.7430860671451725e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,94,2.8833021700847894,1.7244334009033352e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,118,2.992959473049268,1.6629350296245078e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,148,3.131608948111534,1.6484022078231848e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,185,3.2999207130633295,1.6337785927191602e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,232,3.515673977090046,1.6211196857035306e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,290,3.7812878470867872,1.6120025397031773e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,363,4.114463925128803,1.6019461630389e-05,Recorded iterate
+mds_pgd,C_1.npz,short,5.0,424,4.398617141181603,1.594309210726408e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,0,0.0,0.0010961348901892232,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,1,0.04914946015924215,6.576701257149202e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,2,0.09323253598995507,5.1532105199277506e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,3,0.13558598118834198,4.440061094023472e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,4,0.25099109509028494,3.183327469449674e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,5,0.2923508551903069,3.013278963591703e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,7,0.41104912105947733,2.730034378523983e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,9,0.5668226301204413,2.140530959388495e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,12,0.7639732391107827,1.91864440507061e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,15,0.9239104760345072,1.86126229403844e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,19,1.1593420300632715,1.8161634611842047e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,24,1.5080434081610292,1.7064804818046356e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,30,1.8607403161004186,1.653326150380468e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,38,2.297208249103278,1.6223278600643695e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,48,2.9599575821775943,1.5918940711928174e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,60,3.667792646214366,1.565404142847591e-05,Recorded iterate
+levenberg_marquardt,C_1.npz,short,5.0,67,4.134521195199341,1.553053126097564e-05,Recorded iterate
+final (solver.py),C_2.npz,short,5.0,0,0.6312443518545479,1.5365111533837927e-05,init
+final (solver.py),C_2.npz,short,5.0,1,0.6423485849518329,1.8274104711918788e-05,warmup
+final (solver.py),C_2.npz,short,5.0,2,0.6538668570574373,1.7708932549214533e-05,warmup
+final (solver.py),C_2.npz,short,5.0,3,0.6686665918678045,1.768875888552766e-05,warmup
+final (solver.py),C_2.npz,short,5.0,4,0.7030979068949819,1.7683752588808418e-05,warmup
+final (solver.py),C_2.npz,short,5.0,5,0.7114214738830924,1.7676555662789525e-05,warmup
+final (solver.py),C_2.npz,short,5.0,6,0.7148276870138943,1.7676555662789525e-05,warmup (squared)
+final (solver.py),C_2.npz,short,5.0,7,0.7316140418406576,1.72612070286359e-05,gnc mu=461
+final (solver.py),C_2.npz,short,5.0,9,0.7581526970025152,1.718100128669308e-05,gnc mu=461
+final (solver.py),C_2.npz,short,5.0,12,0.797469147015363,1.6996829524413384e-05,gnc mu=329
+final (solver.py),C_2.npz,short,5.0,15,0.8359109018929303,1.677931837370539e-05,gnc mu=235
+final (solver.py),C_2.npz,short,5.0,19,0.8863373149652034,1.630498571909176e-05,gnc mu=120
+final (solver.py),C_2.npz,short,5.0,24,0.9507742079440504,1.5897003536406235e-05,gnc mu=85.8
+final (solver.py),C_2.npz,short,5.0,30,1.0291622299700975,1.5280220772103736e-05,gnc mu=43.8
+final (solver.py),C_2.npz,short,5.0,38,1.1359127569012344,1.4770677391368752e-05,gnc mu=15.9
+final (solver.py),C_2.npz,short,5.0,48,1.2835827569942921,1.468436663037524e-05,gnc mu=5.81
+final (solver.py),C_2.npz,short,5.0,60,1.4905007348861545,1.4866326042619105e-05,gnc mu=1.51
+final (solver.py),C_2.npz,short,5.0,75,1.7140794289298356,1.4957239171415194e-05,gnc mu=1
+final (solver.py),C_2.npz,short,5.0,78,1.740172215970233,1.4557155761351748e-05,polish lm
+final (solver.py),C_2.npz,short,5.0,98,2.010360282845795,1.436402016620106e-05,polish lm
+final (solver.py),C_2.npz,short,5.0,119,2.2633759069722146,1.4344535516400964e-05,polish lbfgsb
+final (solver.py),C_2.npz,short,5.0,133,2.7459562048316,1.4327510183578547e-05,lift incumbent
+final (solver.py),C_2.npz,short,5.0,134,4.225451594917104,1.4311431657883698e-05,lift recovery
+final (solver.py),C_2.npz,short,5.0,135,4.225507004885003,1.4311431657883698e-05,Returned solution
+mds_pgd,C_2.npz,short,5.0,0,2.516355031868443,4.140592676302409e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,1,2.5230573578737676,3.8595029268748895e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,2,2.527096458012238,3.80247131389965e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,3,2.5310190280433744,3.714004160389762e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,4,2.5349473680835217,3.532128339648741e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,5,2.539886822924018,3.041378977972716e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,7,2.5507800879422575,2.6529538076660298e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,9,2.5606508469209075,2.5398412528180625e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,12,2.57543311198242,2.4325328017987685e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,15,2.591384060913697,2.3830631310103112e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,19,2.611318049952388,2.354649383477637e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,24,2.636273802956566,2.3276096073069044e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,30,2.6661235010251403,2.3019555343278776e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,38,2.70597734907642,2.274682556007326e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,48,2.7556891259737313,2.249561995941577e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,60,2.8153833230026066,2.2280481301824676e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,75,2.8900034038815647,2.2083532485649224e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,94,2.984862301964313,2.190584263979353e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,118,3.1042474650312215,2.174128160319265e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,148,3.2538418050389737,2.1576736208276916e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,185,3.438644065055996,2.1393236481235022e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,232,3.6727730659767985,2.1147037895266988e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,290,3.9626403630245477,2.0980818153581083e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,363,4.329156769905239,2.0546571051428908e-05,Recorded iterate
+mds_pgd,C_2.npz,short,5.0,377,4.401293534087017,2.0523839757484155e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,0,0.0,0.0011541489423588366,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,1,0.05841944320127368,6.973363406870343e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,2,0.1113199251703918,4.8918388450006355e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,3,0.16246781405061483,4.2790173377572046e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,4,0.2590215040836483,3.921192457482292e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,5,0.35402635112404823,3.486287754235222e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,7,0.4986066061537713,3.1219254577806224e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,9,0.6401917170733213,2.9445886894037306e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,12,0.8772421621251851,2.2842528872196677e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,15,1.1170582741033286,2.130646220815419e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,19,1.3609972840640694,2.066134407644934e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,24,1.7435122900642455,1.9859857469606916e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,30,2.17598827322945,1.955842178147259e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,38,2.7967591180931777,1.8257899955672947e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,48,3.6061337462160736,1.7568890812289716e-05,Recorded iterate
+levenberg_marquardt,C_2.npz,short,5.0,55,4.136254872195423,1.7454834736560627e-05,Recorded iterate
+final (solver.py),C_3.npz,short,5.0,0,0.6122590280137956,1.535853412736577e-05,init
+final (solver.py),C_3.npz,short,5.0,1,0.6266288650222123,1.802214840875072e-05,warmup
+final (solver.py),C_3.npz,short,5.0,2,0.6416315890382975,1.7728065215833822e-05,warmup
+final (solver.py),C_3.npz,short,5.0,3,0.6571303601376712,1.7657254274723978e-05,warmup
+final (solver.py),C_3.npz,short,5.0,4,0.6721678641624749,1.7659962016793156e-05,warmup
+final (solver.py),C_3.npz,short,5.0,5,0.6872623472008854,1.76412369829236e-05,warmup
+final (solver.py),C_3.npz,short,5.0,6,0.6879137640353292,1.76412369829236e-05,warmup (squared)
+final (solver.py),C_3.npz,short,5.0,7,0.699791083112359,1.7134914291952903e-05,gnc mu=313
+final (solver.py),C_3.npz,short,5.0,9,0.7284519081003964,1.696044145170859e-05,gnc mu=313
+final (solver.py),C_3.npz,short,5.0,12,0.7676313491538167,1.666642407414923e-05,gnc mu=224
+final (solver.py),C_3.npz,short,5.0,15,0.808571401052177,1.63603837199853e-05,gnc mu=160
+final (solver.py),C_3.npz,short,5.0,19,0.8611408839933574,1.584103105084954e-05,gnc mu=81.6
+final (solver.py),C_3.npz,short,5.0,24,0.9381034120451659,1.541352218151239e-05,gnc mu=58.3
+final (solver.py),C_3.npz,short,5.0,30,1.0133668601047248,1.4897412090351057e-05,gnc mu=29.7
+final (solver.py),C_3.npz,short,5.0,38,1.11757752019912,1.4555600653031625e-05,gnc mu=10.8
+final (solver.py),C_3.npz,short,5.0,48,1.2793017691001296,1.4573059877702762e-05,gnc mu=3.95
+final (solver.py),C_3.npz,short,5.0,60,1.4974201400764287,1.4772371520989022e-05,gnc mu=1.03
+final (solver.py),C_3.npz,short,5.0,75,1.714333888143301,1.441553480703479e-05,polish lm
+final (solver.py),C_3.npz,short,5.0,94,1.9679867490194738,1.4216128386129863e-05,polish lm
+final (solver.py),C_3.npz,short,5.0,117,2.2489420811180025,1.4175453434736272e-05,polish lbfgsb
+final (solver.py),C_3.npz,short,5.0,131,2.745942824985832,1.4121394728752987e-05,lift incumbent
+final (solver.py),C_3.npz,short,5.0,132,4.2251999280415475,1.4053063684100922e-05,lift recovery
+final (solver.py),C_3.npz,short,5.0,133,4.225257138023153,1.4053063684100922e-05,Returned solution
+mds_pgd,C_3.npz,short,5.0,0,2.5415830248966813,4.011699575011975e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,1,2.5483774908352643,3.561831622338863e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,2,2.5534300548024476,3.0924297255495986e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,3,2.558392870007083,3.0589976243439415e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,4,2.563577063847333,2.9742808774834018e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,5,2.569641421781853,2.590787111335529e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,7,2.579678441863507,2.4546975993854913e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,9,2.590717654908076,2.3441172265534802e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,12,2.6058902088552713,2.292541128887194e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,15,2.6210641709621996,2.271396756862521e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,19,2.641238178825006,2.2465570388295514e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,24,2.6666564499028027,2.2177368122938038e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,30,2.6970181048382074,2.18851489232286e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,38,2.7374494299292564,2.1562021803842526e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,48,2.7878618037793785,2.1300960073305774e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,60,2.8484963458031416,2.1068014350416802e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,75,2.9241277808323503,2.084451799346494e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,94,3.02153308596462,2.0344754860578027e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,118,3.143338637892157,2.0191004684415572e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,148,3.295898161828518,2.0043387187769647e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,185,3.4831135109998286,1.9902138946605852e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,232,3.722816202789545,1.9754783267073696e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,290,4.020127641968429,1.9602110186988483e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,363,4.392249920871109,1.9417038872165006e-05,Recorded iterate
+mds_pgd,C_3.npz,short,5.0,364,4.402433299925178,1.9413605557279514e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,0,0.0,0.001145116070413657,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,1,0.054219485027715564,8.447471787938332e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,2,0.10443785996176302,6.801163457023112e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,3,0.1519262280780822,4.915804467389119e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,4,0.2810420219320804,3.866161982888982e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,5,0.3285281709395349,3.483275940712023e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,7,0.46422707103192806,2.919292976843766e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,9,0.5995076440740377,2.609079439007439e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,12,0.8217729348689318,2.424713024007535e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,15,1.0425218930467963,2.227967730715261e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,19,1.3505582180805504,2.0879928177702328e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,24,1.70341407507658,2.003180022724307e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,30,2.144023695960641,1.9517989637951655e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,38,2.6749328579753637,1.929812415537784e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,48,3.343721130862832,1.8818443834891435e-05,Recorded iterate
+levenberg_marquardt,C_3.npz,short,5.0,60,4.1036200588569045,1.8395257167227884e-05,Recorded iterate
+final (solver.py),D_1.npz,short,5.0,0,0.36666825599968433,4.7989896914439004e-05,init
+final (solver.py),D_1.npz,short,5.0,1,0.38092234288342297,5.1610108966441646e-05,warmup
+final (solver.py),D_1.npz,short,5.0,2,0.38723781099542975,5.146827875302224e-05,warmup
+final (solver.py),D_1.npz,short,5.0,3,0.3934755998197943,5.156509939699941e-05,warmup
+final (solver.py),D_1.npz,short,5.0,4,0.4000335659366101,5.098577228417635e-05,warmup
+final (solver.py),D_1.npz,short,5.0,5,0.4076180278789252,5.0790272743162656e-05,warmup
+final (solver.py),D_1.npz,short,5.0,6,0.40802487498149276,5.0790272743162656e-05,warmup (squared)
+final (solver.py),D_1.npz,short,5.0,7,0.416264183819294,5.004888805723086e-05,gnc mu=1.25e+03
+final (solver.py),D_1.npz,short,5.0,9,0.43563384492881596,4.998901378634685e-05,gnc mu=1.25e+03
+final (solver.py),D_1.npz,short,5.0,12,0.461395283928141,4.97874018965611e-05,gnc mu=896
+final (solver.py),D_1.npz,short,5.0,15,0.48917304282076657,4.9321857531291084e-05,gnc mu=640
+final (solver.py),D_1.npz,short,5.0,19,0.5273916388396174,4.8819480499339584e-05,gnc mu=327
+final (solver.py),D_1.npz,short,5.0,24,0.5788201468531042,4.823933172213225e-05,gnc mu=233
+final (solver.py),D_1.npz,short,5.0,30,0.6447193520143628,4.7092318866125916e-05,gnc mu=119
+final (solver.py),D_1.npz,short,5.0,38,0.719805140979588,4.55086391876316e-05,gnc mu=43.4
+final (solver.py),D_1.npz,short,5.0,48,0.8034790949895978,4.4591318979731545e-05,gnc mu=15.8
+final (solver.py),D_1.npz,short,5.0,60,0.9013144278433174,4.4949056270311266e-05,gnc mu=4.12
+final (solver.py),D_1.npz,short,5.0,75,1.0290182288736105,4.590823365062836e-05,gnc mu=1
+final (solver.py),D_1.npz,short,5.0,87,1.123731286963448,4.460855897064131e-05,polish lm
+final (solver.py),D_1.npz,short,5.0,109,1.3154744519852102,4.335785428641385e-05,polish lm
+final (solver.py),D_1.npz,short,5.0,137,1.5372490738518536,4.324364808294718e-05,polish lm
+final (solver.py),D_1.npz,short,5.0,172,1.785479751881212,4.3211883224628956e-05,polish lm
+final (solver.py),D_1.npz,short,5.0,197,1.9488085720222443,4.320780935906768e-05,polish lbfgsb
+final (solver.py),D_1.npz,short,5.0,219,2.433182869805023,4.312450607726817e-05,lift incumbent
+final (solver.py),D_1.npz,short,5.0,220,3.9119820008054376,4.271708554420429e-05,lift recovery
+final (solver.py),D_1.npz,short,5.0,221,3.9120418108068407,4.271708554420429e-05,Returned solution
+mds_pgd,D_1.npz,short,5.0,0,0.9227345790714025,7.861034214010762e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,1,0.9265340901911259,6.789910832116758e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,2,0.9295086050406098,6.198056431807839e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,3,0.9325454891659319,5.9874245408002225e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,4,0.9354924140498042,5.987015623896744e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,5,0.9384660790674388,5.967310706642112e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,7,0.9443175590131432,5.9244783271135185e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,9,0.9508078161161393,5.1428396751716424e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,12,0.9602872082032263,4.8599641632589155e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,15,0.9692818732000887,4.805292168107565e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,19,0.9813775611110032,4.771179551881557e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,24,0.9963519051671028,4.741654310349981e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,30,1.0145076632034034,4.713958147757218e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,38,1.0385503701400012,4.684528278933507e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,48,1.0685514882206917,4.6523458297648267e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,60,1.1044478451367468,4.622077669403659e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,75,1.1493435071315616,4.597937722158312e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,94,1.2066617161035538,4.572722459650864e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,118,1.278826389228925,4.550876324470128e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,148,1.3690731301903725,4.531856848459422e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,185,1.48063174309209,4.5092262818370895e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,232,1.621808995027095,4.4956981812883104e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,290,1.7970346941147,4.45891451120513e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,363,2.015410034218803,4.449812452899452e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,454,2.288490336155519,4.4405256020128253e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,568,2.6320709290448576,4.429206625196161e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,710,3.055404087062925,4.420276000900288e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,888,3.585102975135669,4.411030277944359e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,1110,4.247862895019352,4.404622997190083e-05,Recorded iterate
+mds_pgd,D_1.npz,short,5.0,1134,4.321453361073509,4.404242396205934e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,0,0.0,0.001710103787522177,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,1,0.03991391696035862,0.0001462867418154452,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,2,0.07535707694478333,0.0001075918083992967,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,3,0.10991590097546577,9.719409493016111e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,4,0.1743583739735186,9.408768619907785e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,5,0.23922779387794435,8.86074488263413e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,7,0.3381985209416598,8.333423009482163e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,9,0.4693213540595025,6.83675298369361e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,12,0.6043798278551549,6.30191699096437e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,15,0.8012519869953394,5.645668087353897e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,19,1.0002718549221754,5.426870805783766e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,24,1.2320658268872648,5.188444715531528e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,30,1.529557493980974,5.041218635524328e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,38,1.9876811259891838,4.951354298323417e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,48,2.481952812988311,4.9123466876221e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,60,3.1084863578435034,4.845290318406524e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,75,3.7460592270363122,4.802875941999745e-05,Recorded iterate
+levenberg_marquardt,D_1.npz,short,5.0,85,4.363617548020557,4.774074594664217e-05,Recorded iterate
+final (solver.py),D_2.npz,short,5.0,0,0.34612369001843035,4.108284317980378e-05,init
+final (solver.py),D_2.npz,short,5.0,1,0.36262077605351806,4.1205421898044945e-05,warmup
+final (solver.py),D_2.npz,short,5.0,2,0.3674765720497817,4.150685586045882e-05,warmup
+final (solver.py),D_2.npz,short,5.0,3,0.3722163380589336,4.216823453233752e-05,warmup
+final (solver.py),D_2.npz,short,5.0,4,0.37712393305264413,4.32051246903311e-05,warmup
+final (solver.py),D_2.npz,short,5.0,5,0.3821710168849677,4.3698397614741094e-05,warmup
+final (solver.py),D_2.npz,short,5.0,6,0.38252836489118636,4.3698397614741094e-05,warmup (squared)
+final (solver.py),D_2.npz,short,5.0,7,0.3913147300481796,4.246401645596895e-05,gnc mu=285
+final (solver.py),D_2.npz,short,5.0,9,0.40776474704034626,4.168651986094383e-05,gnc mu=285
+final (solver.py),D_2.npz,short,5.0,12,0.43492570891976357,4.109965189132388e-05,gnc mu=203
+final (solver.py),D_2.npz,short,5.0,15,0.4655675529502332,4.059612068261886e-05,gnc mu=145
+final (solver.py),D_2.npz,short,5.0,19,0.49683528393507004,3.9746812990646445e-05,gnc mu=74.1
+final (solver.py),D_2.npz,short,5.0,24,0.5333503279834986,3.903894697319051e-05,gnc mu=52.9
+final (solver.py),D_2.npz,short,5.0,30,0.5780050409957767,3.834093318241787e-05,gnc mu=27
+final (solver.py),D_2.npz,short,5.0,38,0.6373540500644594,3.806994354961157e-05,gnc mu=9.84
+final (solver.py),D_2.npz,short,5.0,48,0.7228288550395519,3.8579637300947134e-05,gnc mu=3.59
+final (solver.py),D_2.npz,short,5.0,60,0.8206140380352736,3.9535708624282896e-05,gnc mu=1
+final (solver.py),D_2.npz,short,5.0,72,0.914929267950356,3.829219445739471e-05,polish lm
+final (solver.py),D_2.npz,short,5.0,90,1.0688918558880687,3.708819761125225e-05,polish lm
+final (solver.py),D_2.npz,short,5.0,113,1.236976730870083,3.700018223477842e-05,polish lm
+final (solver.py),D_2.npz,short,5.0,142,1.4291998739354312,3.6978081874659495e-05,polish lm
+final (solver.py),D_2.npz,short,5.0,178,1.6450575268827379,3.6971506736271734e-05,polish lm
+final (solver.py),D_2.npz,short,5.0,211,1.8437882759608328,3.697045250844913e-05,polish lbfgsb
+final (solver.py),D_2.npz,short,5.0,230,2.2394402648787946,3.6939421652249005e-05,lift incumbent
+final (solver.py),D_2.npz,short,5.0,231,3.7160312980413437,3.669000538710393e-05,lift recovery
+final (solver.py),D_2.npz,short,5.0,232,3.7160828979685903,3.669000538710393e-05,Returned solution
+mds_pgd,D_2.npz,short,5.0,0,0.8935228970367461,7.172649127103757e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,1,0.8969579099211842,6.107964636564245e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,2,0.8996326359920204,5.5850588263745376e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,3,0.9023475719150156,5.441295398338564e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,4,0.9049893890041858,5.379628312918754e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,5,0.9076263851020485,5.3631883896880996e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,7,0.9128947891294956,5.2912771489379526e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,9,0.9181573521345854,5.179704539218639e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,12,0.9266502091195434,4.338776588544029e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,15,0.9351990760769695,4.170818865635645e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,19,0.9459993210621178,4.1309987508839356e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,24,0.9593630330637097,4.106691383142925e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,30,0.9754243809729815,4.084458649953056e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,38,0.9968570119235665,4.059710218346387e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,48,1.0235060669947416,4.035170242193645e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,60,1.0554542639292777,4.010265154824196e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,75,1.0956371300853789,3.987297029579075e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,94,1.1464482911396772,3.9643639066486036e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,118,1.2106336951255798,3.940955372308412e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,148,1.2909918469376862,3.920320767748052e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,185,1.3897545749787241,3.899216107623783e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,232,1.5153196461033076,3.884483551645543e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,290,1.6705865170806646,3.846884338554026e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,363,1.8658049451187253,3.837530983212074e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,454,2.107451826101169,3.829153305052084e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,568,2.4094983409158885,3.820691707645655e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,710,2.785108590964228,3.8068692786579726e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,888,3.258147896034643,3.795074247025001e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,1110,3.849962558131665,3.786479492906647e-05,Recorded iterate
+mds_pgd,D_2.npz,short,5.0,1286,4.31987911905162,3.779867313794597e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,0,0.0,0.0016306040100494106,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,1,0.03929415997117758,0.00014453886417529498,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,2,0.07428366201929748,0.00011014662230747061,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,3,0.10735162394121289,9.07390714412241e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,4,0.2032963871024549,7.335141924961306e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,5,0.23717997409403324,6.817687164087905e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,7,0.33470095903612673,6.262756342958819e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,9,0.4624789389781654,5.552975425745666e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,12,0.5935825321357697,5.2398589192347955e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,15,0.7852265979163349,4.886665409046e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,19,0.9820792980026454,4.711507133644192e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,24,1.2391047310084105,4.560031461930959e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,30,1.5622275290079415,4.4786362225505376e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,38,1.9515179700683802,4.4268581556173115e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,48,2.4672076581045985,4.372512938678393e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,60,3.048765481915325,4.3374581808267784e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,75,3.764278825139627,4.285465616552849e-05,Recorded iterate
+levenberg_marquardt,D_2.npz,short,5.0,88,4.381401618011296,4.254735205708343e-05,Recorded iterate
+final (solver.py),D_3.npz,short,5.0,0,0.3410822569858283,3.8562419291896316e-05,init
+final (solver.py),D_3.npz,short,5.0,1,0.3557739017996937,3.8876791861530576e-05,warmup
+final (solver.py),D_3.npz,short,5.0,2,0.3621845389716327,3.901628472908451e-05,warmup
+final (solver.py),D_3.npz,short,5.0,3,0.3676076219417155,3.9099576771573725e-05,warmup
+final (solver.py),D_3.npz,short,5.0,4,0.3720101888757199,3.91638478070453e-05,warmup
+final (solver.py),D_3.npz,short,5.0,5,0.376393626909703,3.946431378792507e-05,warmup
+final (solver.py),D_3.npz,short,5.0,6,0.3767384449020028,3.946431378792507e-05,warmup (squared)
+final (solver.py),D_3.npz,short,5.0,7,0.3873207818251103,4.003220317850177e-05,gnc mu=487
+final (solver.py),D_3.npz,short,5.0,9,0.4024658049456775,3.888392313269412e-05,gnc mu=487
+final (solver.py),D_3.npz,short,5.0,12,0.43067328189499676,3.8079245800170534e-05,gnc mu=348
+final (solver.py),D_3.npz,short,5.0,15,0.45752636482939124,3.7354217370088755e-05,gnc mu=248
+final (solver.py),D_3.npz,short,5.0,19,0.5020007488783449,3.651031858845555e-05,gnc mu=127
+final (solver.py),D_3.npz,short,5.0,24,0.5485899217892438,3.577502373300621e-05,gnc mu=90.5
+final (solver.py),D_3.npz,short,5.0,30,0.6079505810048431,3.4883510553499385e-05,gnc mu=46.2
+final (solver.py),D_3.npz,short,5.0,38,0.695622214814648,3.4193649756343005e-05,gnc mu=16.8
+final (solver.py),D_3.npz,short,5.0,48,0.7961787038948387,3.4309850461463236e-05,gnc mu=6.13
+final (solver.py),D_3.npz,short,5.0,60,0.924658261006698,3.51077056885517e-05,gnc mu=1.6
+final (solver.py),D_3.npz,short,5.0,75,1.062951048836112,3.538886214625889e-05,gnc mu=1
+final (solver.py),D_3.npz,short,5.0,78,1.0879072218667716,3.424247977061921e-05,polish lm
+final (solver.py),D_3.npz,short,5.0,98,1.2178475018590689,3.3113309692664653e-05,polish lm
+final (solver.py),D_3.npz,short,5.0,123,1.3517318908125162,3.3064019653259604e-05,polish lm
+final (solver.py),D_3.npz,short,5.0,154,1.5138849068898708,3.303610706077447e-05,polish lm
+final (solver.py),D_3.npz,short,5.0,193,1.7151963638607413,3.301923112903882e-05,polish lm
+final (solver.py),D_3.npz,short,5.0,234,1.9299769029021263,3.3008680526318064e-05,polish lbfgsb
+final (solver.py),D_3.npz,short,5.0,262,2.503071050858125,3.27731728111633e-05,lift incumbent
+final (solver.py),D_3.npz,short,5.0,263,3.982964101014659,3.258222793266345e-05,lift recovery
+final (solver.py),D_3.npz,short,5.0,264,3.983021510997787,3.258222793266345e-05,Returned solution
+mds_pgd,D_3.npz,short,5.0,0,0.8617430517915636,6.372472812425311e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,1,0.8648630056995898,5.639221961668473e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,2,0.8672972137574106,5.289866199422263e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,3,0.8697294006124139,5.2309395446664065e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,4,0.8721592486836016,5.064761939001821e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,5,0.8751452136784792,4.3090554830262526e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,7,0.8799832586664706,4.098866706556136e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,9,0.8852959817741066,3.883840813477982e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,12,0.8926266548223794,3.8053825738460874e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,15,0.8999444777145982,3.771590387411654e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,19,0.9097649876493961,3.7372920722537526e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,24,0.9219474657438695,3.702606439004495e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,30,0.9365577118005604,3.673208759566943e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,38,0.9562446516938508,3.642238943146151e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,48,0.9805799876339734,3.578677273910297e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,60,1.0098556787706912,3.5526276426929034e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,75,1.0470159207470715,3.529148646317411e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,94,1.093430504668504,3.5071977376937904e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,118,1.1519005477894098,3.4869704593420665e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,148,1.2249619856011122,3.4722565241632495e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,185,1.3148991086054593,3.4579146103948766e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,232,1.4292504377663136,3.44366314475122e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,290,1.5697996236849576,3.4317540725227604e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,363,1.7477435597684234,3.420809845808478e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,454,1.968814826803282,3.4075833837878825e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,568,2.245081312721595,3.396791736131879e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,710,2.5884500886313617,3.3835220400900415e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,888,3.020019605755806,3.3753400334623437e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,1110,3.556538009783253,3.368184803553792e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,1388,4.226277086650953,3.3624841042243873e-05,Recorded iterate
+mds_pgd,D_3.npz,short,5.0,1425,4.318166869692504,3.362071851159597e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,0,0.0,0.0015861065437162403,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,1,0.031278111040592194,0.00012532170684228356,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,2,0.05839964305050671,0.00010464584880337336,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,3,0.08423657203093171,8.800412105034776e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,4,0.13207823899574578,8.243511643132192e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,5,0.1579062279779464,7.623845292327703e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,7,0.23091974714770913,7.355000352761825e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,9,0.32685997895896435,6.596482101864297e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,12,0.4491036180406809,5.3925108864423616e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,15,0.5920768519863486,4.560742847137297e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,19,0.7393216141499579,4.4042677050813725e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,24,0.9557303041219711,4.168968634437215e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,30,1.15385976806283,4.101232020110801e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,38,1.4682840900495648,4.044828056265723e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,48,1.8429951160214841,3.994298211359904e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,60,2.313898644177243,3.9324583635987844e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,75,2.8614452620968223,3.9021596440399326e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,94,3.5792988950852305,3.8582867375901746e-05,Recorded iterate
+levenberg_marquardt,D_3.npz,short,5.0,115,4.374008627142757,3.822239432404051e-05,Recorded iterate

@@ -1,0 +1,257 @@
+== repeat 1/3: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+A_1.npz      short        5  9.715802159e-07              9.715802159e-07                          0.0002279672086                           0.09200443128                             0.09200443128                                         0.09200443128
+A_1.npz      long        20  9.715802159e-07              9.715802159e-07                          0.0002279667619                           0.09200443128                             0.09200443128                                         0.09200443128
+A_2.npz      short        5  1.254128671e-06              1.254128671e-06                          0.0002321115839                            0.0828080308                              0.0828080308                                          0.0828080308
+A_2.npz      long        20  1.254128671e-06              1.254128671e-06                          0.0002321064211                            0.0828080308                              0.0828080308                                          0.0828080308
+A_3.npz      short        5   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+A_3.npz      long        20   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+B_1.npz      short        5  3.614176418e-06              3.943587938e-06                          4.721314239e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_1.npz      long        20  3.603734612e-06              3.873437397e-06                          4.186599983e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_2.npz      short        5  3.865995861e-06              4.240468244e-06                          4.603983545e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_2.npz      long        20   3.84625417e-06                4.1494301e-06                          4.480550306e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_3.npz      short        5  3.233541638e-06              3.462356307e-06                          3.677654536e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+B_3.npz      long        20  3.214462061e-06               3.42317799e-06                          3.592220215e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+C_1.npz      short        5  1.269858792e-05              1.593210113e-05                          1.549147313e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.268773904e-05              1.485141938e-05                          1.435646205e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_2.npz      short        5  1.428909596e-05              2.051743081e-05                          1.745483474e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_2.npz      long        20  1.415347605e-05              1.860654923e-05                          1.654727669e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_3.npz      short        5  1.403417329e-05              1.938409106e-05                          1.836551262e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+C_3.npz      long        20   1.39980119e-05              1.758313051e-05                          1.611737315e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+D_1.npz      short        5  4.274535699e-05              4.403507522e-05                          4.772915103e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_1.npz      long        20  4.278789452e-05              4.382066686e-05                          4.659186843e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_2.npz      short        5  3.674674419e-05              3.783288842e-05                          4.265876475e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_2.npz      long        20  3.662982321e-05              3.748806399e-05                          3.956619833e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_3.npz      short        5  3.254205223e-05              3.363605285e-05                          3.825020297e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+D_3.npz      long        20   3.24854692e-05              3.350821381e-05                          3.657065772e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+CSV written to evaluation/results/tables/resources-wadi-05-32916625-20261212-173607-r1.csv
+== repeat 2/3: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+A_1.npz      short        5  9.715802159e-07              9.715802159e-07                          0.0002279672448                           0.09200443128                             0.09200443128                                         0.09200443128
+A_1.npz      long        20  9.715802159e-07              9.715802159e-07                          0.0002279667692                           0.09200443128                             0.09200443128                                         0.09200443128
+A_2.npz      short        5  1.254128671e-06              1.254128671e-06                          0.0002321120726                            0.0828080308                              0.0828080308                                          0.0828080308
+A_2.npz      long        20  1.254128671e-06              1.254128671e-06                          0.0002321064715                            0.0828080308                              0.0828080308                                          0.0828080308
+A_3.npz      short        5   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+A_3.npz      long        20   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+B_1.npz      short        5  3.630107324e-06              3.940437955e-06                          4.721314239e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_1.npz      long        20  3.624982781e-06              3.873438493e-06                           4.18595426e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_2.npz      short        5  3.843184388e-06              4.240385634e-06                          4.604491078e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_2.npz      long        20  3.847513131e-06              4.149540701e-06                          4.481122063e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_3.npz      short        5  3.237785662e-06              3.462232693e-06                           3.67819351e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+B_3.npz      long        20  3.214020392e-06               3.42320972e-06                            3.5977422e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+C_1.npz      short        5  1.270359213e-05              1.593569121e-05                          1.547935883e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.268456864e-05               1.48509736e-05                          1.435350897e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_2.npz      short        5  1.428673056e-05              2.051743081e-05                          1.745483474e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_2.npz      long        20  1.415347605e-05              1.859711682e-05                          1.654727669e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_3.npz      short        5  1.402933477e-05              1.940449881e-05                          1.839525717e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+C_3.npz      long        20  1.399670462e-05              1.762613243e-05                          1.613305053e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+D_1.npz      short        5  4.277831729e-05              4.404103806e-05                          4.774074595e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_1.npz      long        20  4.278789452e-05              4.382094466e-05                          4.659812279e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_2.npz      short        5  3.669241194e-05              3.780701547e-05                          4.257502613e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_2.npz      long        20  3.662982321e-05              3.748661871e-05                          3.953934479e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_3.npz      short        5  3.251525117e-05              3.361950705e-05                          3.820405435e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+D_3.npz      long        20   3.25178503e-05               3.35030358e-05                          3.654259418e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+CSV written to evaluation/results/tables/resources-wadi-05-32916625-20261212-173607-r2.csv
+== repeat 3/3: official objective, time and memory
+instance     run   budget_s        solver.py solvers/baselines/mds_pgd.py solvers/baselines/levenberg_marquardt.py evaluation/import_only/final_imports.py evaluation/import_only/mds_pgd_imports.py evaluation/import_only/levenberg_marquardt_imports.py
+A_1.npz      short        5  9.715802159e-07              9.715802159e-07                          0.0002279671975                           0.09200443128                             0.09200443128                                         0.09200443128
+A_1.npz      long        20  9.715802159e-07              9.715802159e-07                          0.0002279667618                           0.09200443128                             0.09200443128                                         0.09200443128
+A_2.npz      short        5  1.254128671e-06              1.254128671e-06                          0.0002321115813                            0.0828080308                              0.0828080308                                          0.0828080308
+A_2.npz      long        20  1.254128671e-06              1.254128671e-06                          0.0002321064225                            0.0828080308                              0.0828080308                                          0.0828080308
+A_3.npz      short        5   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+A_3.npz      long        20   1.25490984e-06               1.25490984e-06                          0.0004629370133                           0.09258093867                             0.09258093867                                         0.09258093867
+B_1.npz      short        5  3.629058918e-06              3.940238302e-06                          4.721314239e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_1.npz      long        20  3.610962547e-06              3.873549461e-06                          4.185763255e-06                          0.000596688543                            0.000596688543                                        0.000596688543
+B_2.npz      short        5  3.872567829e-06              4.241054898e-06                          4.603983545e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_2.npz      long        20  3.845716414e-06              4.149517476e-06                          4.481122063e-06                         0.0006288746048                           0.0006288746048                                       0.0006288746048
+B_3.npz      short        5  3.240582694e-06              3.462244594e-06                          3.679586401e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+B_3.npz      long        20  3.205632057e-06               3.42317799e-06                          3.594246108e-06                         0.0005805509371                           0.0005805509371                                       0.0005805509371
+C_1.npz      short        5  1.271462093e-05              1.593290432e-05                          1.549147313e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_1.npz      long        20  1.268197493e-05              1.485444761e-05                           1.43562891e-05                           0.00109613489                             0.00109613489                                         0.00109613489
+C_2.npz      short        5  1.422123062e-05              2.053446763e-05                          1.745483474e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_2.npz      long        20  1.415347605e-05              1.863183115e-05                          1.655167892e-05                          0.001154148942                            0.001154148942                                        0.001154148942
+C_3.npz      short        5  1.401501983e-05              1.942261926e-05                          1.839525717e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+C_3.npz      long        20  1.401367276e-05              1.761493553e-05                          1.611737315e-05                           0.00114511607                             0.00114511607                                         0.00114511607
+D_1.npz      short        5  4.270364646e-05              4.403896649e-05                          4.774074595e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_1.npz      long        20  4.278789452e-05              4.382072257e-05                          4.656370228e-05                          0.001710103788                            0.001710103788                                        0.001710103788
+D_2.npz      short        5   3.66691037e-05               3.77920386e-05                          4.254735206e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_2.npz      long        20  3.662982321e-05               3.74839804e-05                          3.950327178e-05                           0.00163060401                             0.00163060401                                         0.00163060401
+D_3.npz      short        5  3.255055124e-05              3.361819831e-05                          3.820405435e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+D_3.npz      long        20  3.250033959e-05               3.35026453e-05                          3.653345182e-05                          0.001586106544                            0.001586106544                                        0.001586106544
+CSV written to evaluation/results/tables/resources-wadi-05-32916625-20261212-173607-r3.csv
+== objective against time, short budget
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_1-short.npz
+Saved 11 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_1-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_1-short.npz
+Saved 33 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_2-short.npz
+Saved 9 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_2-short.npz
+Saved 31 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_2-short.npz
+Saved 34 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_3-short.npz
+Saved 9 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_3-short.npz
+Saved 28 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_3-short.npz
+Saved 18 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_1-short.npz
+Saved 25 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_1-short.npz
+Included 78 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_1-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_1-short.npz
+Saved 20 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_2-short.npz
+Saved 27 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_2-short.npz
+Included 78 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_2-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_2-short.npz
+Saved 20 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_3-short.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_3-short.npz
+Included 79 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_3-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_3-short.npz
+Saved 20 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_1-short.npz
+Saved 23 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_1-short.npz
+Included 70 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_1-short.npz
+Saved 25 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_1-short.npz
+Saved 17 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_2-short.npz
+Saved 24 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_2-short.npz
+Included 70 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_2-short.npz
+Saved 25 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_2-short.npz
+Saved 16 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_3-short.npz
+Saved 23 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_3-short.npz
+Included 70 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_3-short.npz
+Saved 24 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_3-short.npz
+Saved 17 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_1-short.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_1-short.npz
+Included 79 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_1-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_1-short.npz
+Saved 18 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_1-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_2-short.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_2-short.npz
+Included 79 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_2-short.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_2-short.npz
+Saved 18 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_2-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_3-short.npz
+Saved 27 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_3-short.npz
+Included 81 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_3-short.npz
+Saved 31 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_3-short.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_3-short.npz
+Saved 19 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_3-short.npz
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/objective-vs-time-short.csv (850 rows)
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/objective-vs-time-short.png and .pdf
+== objective against time, long budget
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_1-long.npz
+Saved 11 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_1-long.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_1-long.npz
+Saved 40 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_2-long.npz
+Saved 9 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_2-long.npz
+Saved 31 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_2-long.npz
+Saved 40 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_3-long.npz
+Saved 9 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-A_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_3-long.npz
+Saved 28 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-A_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_3-long.npz
+Saved 18 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-A_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_1-long.npz
+Saved 29 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_1-long.npz
+Included 206 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_1-long.npz
+Saved 36 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_1-long.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_2-long.npz
+Saved 35 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_2-long.npz
+Included 198 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_2-long.npz
+Saved 36 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_2-long.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_3-long.npz
+Saved 31 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-B_3-long.npz
+Included 208 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_3-long.npz
+Saved 37 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-B_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_3-long.npz
+Saved 27 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-B_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_1-long.npz
+Saved 29 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_1-long.npz
+Included 186 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_1-long.npz
+Saved 34 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_1-long.npz
+Saved 24 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_2-long.npz
+Saved 29 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_2-long.npz
+Included 190 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_2-long.npz
+Saved 34 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_2-long.npz
+Saved 23 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_3-long.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-C_3-long.npz
+Included 177 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_3-long.npz
+Saved 34 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-C_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_3-long.npz
+Saved 23 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-C_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_1-long.npz
+Saved 28 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_1-long.npz
+Included 188 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_1-long.npz
+Saved 37 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_1-long.npz
+Saved 24 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_1-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_2-long.npz
+Saved 30 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_2-long.npz
+Included 194 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_2-long.npz
+Saved 37 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_2-long.npz
+Saved 25 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_2-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_3-long.npz
+Saved 38 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/final-D_3-long.npz
+Included 194 lifting and recovery snapshots
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_3-long.npz
+Saved 38 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/mds_pgd-D_3-long.npz
+record evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_3-long.npz
+Saved 26 snapshots to evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/traces/levenberg_marquardt-D_3-long.npz
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/objective-vs-time-long.csv (1042 rows)
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/objective-vs-time-long.png and .pdf
+== loss curves
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/loss-curves/type-A.png and .pdf
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/loss-curves/type-B.png and .pdf
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/loss-curves/type-C.png and .pdf
+wrote evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/loss-curves/type-D.png and .pdf
+Done. Summarize and plot time and memory with:
+    python3 -B evaluation/plot.py
+Loss curves: evaluation/results/objective-vs-time-wadi-05-32916625-20261212-173607/loss-curves/type-{A,B,C,D}.png

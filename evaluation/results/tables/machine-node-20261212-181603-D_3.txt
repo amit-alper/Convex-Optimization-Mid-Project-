@@ -1,0 +1,14 @@
+tag: node-20261212-181603
+instance: D_3.npz (task 11, job 32916975)
+date: 2026-12-12T18:16:04+02:00
+host: wadi-05
+python: Python 3.13.5
+numpy: 2.2.4
+scipy: 1.15.3
+git: ba5aade113f545b0a67cac8566800b29f1a2f1ff
+cpus allowed: 15,79
+CPU(s):                                  128
+Model name:                              AMD EPYC 7452 32-Core Processor
+CPU(s) scaling MHz:                      79%
+CPU max MHz:                             3364.3550
+CPU min MHz:                             1500.0000
