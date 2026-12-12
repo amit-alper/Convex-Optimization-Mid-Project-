@@ -86,6 +86,7 @@ python -B evaluation/plot.py docs/benchmarks/final-4944b15/official.csv --out ev
 | `tables/summary.csv` | `plot.py` | time and memory per instance type, budget and solver: median, min, max |
 | `tables/per-instance.csv` | `plot.py` | objective, time and memory per instance, budget and solver (median over repeats), and the objective divided by the better baseline's |
 | `figures/time-memory.png` / `.pdf` | `plot.py` | wall time and solving memory per instance type A–D, our solver against both baselines |
+| `final-positions-{short,long}/{A,B,C,D}_1.pdf` | `final_positions.py` | final sensor positions on A_1, B_1, C_1 and D_1, one panel per solver (both baselines, our solver), titled with the official loss; `positions-*.npz` keeps the returned positions |
 
 The objective-against-time traces run in-process and copy snapshots while solving, so their timing is
 diagnostic; the resources CSVs hold the official objective, time and memory.
@@ -116,3 +117,19 @@ python -B evaluation/loss_curves.py DIR --record --only B_1.npz --run short   # 
 
 Record traces on a quiet machine or through `run_cluster.sh`: on a loaded machine the solvers'
 internal deadlines cut stages short (for example, the 20 s lift is skipped when less than 2 s remain).
+
+## Final sensor positions
+
+`final_positions.py` runs both baselines and our solver once through the course runner (as in grading) on the
+first instance of each type and writes one PDF per instance: one panel per solver with the projected positions
+it returned (sensors as dots, anchors as black diamonds, the box [0, 1]² as a thin frame), titled with the
+solver's name and the official loss of those positions to three significant digits (squared, or Huber with
+the instance's δ, as named in the figure title). The returned positions are saved next to the PDFs, so a
+later call only redraws them; `--rerun` runs the solvers again. Run it on a quiet machine, for the same reason
+as the traces.
+
+```sh
+python -B evaluation/final_positions.py                 # 20 s budget -> evaluation/results/final-positions-long/
+python -B evaluation/final_positions.py --run short     # 5 s budget  -> evaluation/results/final-positions-short/
+srun --cpus-per-task=2 --mem=4G python3 -B evaluation/final_positions.py --rerun   # on a cluster node
+```
