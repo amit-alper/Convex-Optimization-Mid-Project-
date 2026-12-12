@@ -1,3 +1,4 @@
+# The solver needs only NumPy and SciPy; matplotlib is used by the experiment and evaluation plots.
 numpy==2.5.5
 scipy==1.18.1
 matplotlib==3.10.8

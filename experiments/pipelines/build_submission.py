@@ -2,9 +2,9 @@
 
 Packs every file tracked by Git (working-tree contents), except the course package and its
 instances, the course handouts, the third-party papers, the experiment outputs (results/), docs/,
-examples/, tests/ and every Markdown file. From evaluation/results/ it packs the final evaluation of
-the submitted solver against the baselines (objective against time, loss curves, time and memory
-tables and figures), without the raw trace snapshots, the cluster logs or the archived older benchmark.
+examples/, tests/, the Git config files (.gitignore, .gitattributes) and every Markdown file.
+From evaluation/results/ it packs the final evaluation of the submitted solver against the
+baselines (objective against time, loss curves, time and memory tables and figures), without the raw trace snapshots, the cluster logs or the archived older benchmark.
 The handout asks for solver.py, the files it imports, requirements.txt, the experiment code, and slides.pdf.
 
     python -B -m experiments.pipelines.build_submission GROUP [--slides path/to/slides.pdf] [--output DIR]
@@ -23,7 +23,7 @@ from experiments.pipelines.paths import ROOT
 EXCLUDED_PREFIXES = ("course_package/", "papers/", "results/", "docs/", "examples/", "tests/",
                      "evaluation/results/logs/", "evaluation/results/archive-")
 EXCLUDED_FOLDERS = ("/traces/",)   # raw per-iteration snapshots (about 260 MB); the CSVs and figures hold the results
-EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf"}
+EXCLUDED_FILES = {"Project_handout.pdf", "project handout full.pdf", ".gitignore", ".gitattributes"}
 EXCLUDED_SUFFIXES = (".md",)
 REQUIRED = ("solver.py", "requirements.txt", "solvers/final/combined_solver.py")
 
